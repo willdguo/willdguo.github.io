@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An offline algebraic complexity term balancer with source-checked 2026 matrix multiplication bounds.">
+<title>Complexity Term Balancer · 2026</title>
+<style>
+:root{color-scheme:light;--ink:#20263b;--muted:#687187;--accent:#4657c7;--line:#dce1ed;--paper:#fff;--back:#f5f6fa;--soft:#eef0ff;--good:#23755d;--warn:#8e571c;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1150px;margin:auto;padding:46px 28px 26px}header{margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:750;color:var(--accent)}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.045em;line-height:1.15;margin:9px 0 14px;font-weight:700}h2{font-size:17px;margin:0 0 12px;letter-spacing:-.02em}p{margin:9px 0}.intro{max-width:760px;color:var(--muted);font-size:16px}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);background:white;border-radius:20px;padding:4px 11px;font-size:12px;margin:13px 6px 0 0;color:#4d5670}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.card{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:24px;box-shadow:0 3px 9px #25366a04}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}label{font-size:13px;font-weight:600}textarea,input,button{font:inherit}textarea{display:block;resize:vertical;min-height:170px;max-height:650px;width:100%;padding:15px;border:1px solid #cbd2e1;border-radius:9px;background:#fbfcff;color:var(--ink);font:14px/1.8 var(--mono);margin:12px 0}input[type=text],input[type=number]{min-width:0;border:1px solid #cbd2e1;border-radius:7px;padding:8px 10px;background:#fbfcff;color:var(--ink)}:focus-visible{outline:3px solid #99a6ee;outline-offset:3px}fieldset{border:0;margin:19px 0 12px;padding:0}legend{font-size:12px;color:var(--muted);padding:0 0 7px}.methods{display:flex;gap:16px;flex-wrap:wrap}.methods label{display:flex;align-items:center;gap:5px;font-weight:500}input[type=radio]{accent-color:var(--accent)}.bound-row{display:flex;align-items:center;gap:9px;margin:16px 0;flex-wrap:wrap}.bound-row input{width:115px;font-size:13px}.primary{background:var(--accent);color:white;border-color:var(--accent)}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font-size:13px;padding:8px 13px;font-weight:600}button:hover{border-color:var(--accent);box-shadow:0 2px 6px #4657c71a}button:disabled{opacity:.6;cursor:wait}.primary:hover{background:#3949b4}.hint{font-size:12px;color:var(--muted);margin-top:14px}code{font: .93em var(--mono);overflow-wrap:anywhere}.result-head{font-size:12px;color:var(--muted)}#complexityValue{font-size:50px;line-height:1.5;letter-spacing:-.04em;margin:13px 0 16px;color:#303e9a;font-family:Georgia,"Times New Roman",serif}#complexityValue sup{font-size:23px;letter-spacing:-.02em}#complexityArg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.parameter{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:#f9faff;font:12px/1.5 var(--mono)}.status{border-radius:8px;padding:10px 12px;font-size:12px;background:var(--soft);color:#404e9a}.status.good{background:#edf8f2;color:var(--good)}.status.warn{background:#fff5e8;color:var(--warn)}.status.error{background:#fff0f0;color:#ab3030}.term-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:12px}.term-table th{text-align:left;color:var(--muted);font-size:11px;font-weight:500;padding:0 0 8px;border-bottom:1px solid var(--line)}.term-table td{padding:9px 0;border-bottom:1px solid #edf0f6;vertical-align:top;overflow-wrap:anywhere}.term-table td:last-child,.term-table th:last-child{text-align:right;white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}.term-table tr.active td:last-child{color:var(--accent);font-weight:700}.dot{font-size:9px;margin-left:5px}.direct-link{margin-top:22px}.direct-link input{width:100%;font:11px/1.6 var(--mono);margin-top:6px}.examples{margin-top:24px}.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.example{padding:13px;text-align:left;min-height:73px;border-radius:9px;font-weight:600;line-height:1.5}.example small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}details{margin-top:20px;border:1px solid var(--line);border-radius:11px;padding:15px 19px;background:#fff}summary{cursor:pointer;font-weight:600;font-size:13px}details p,details li{font-size:13px;color:#505a71}details ul{padding-left:20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}.formula{overflow:auto;padding:15px 0;font-size:18px}.formula math{min-width:420px}.sources{display:grid;grid-template-columns:1fr 1fr;gap:25px}.test-log{font:12px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}footer{font-size:11px;color:var(--muted);margin-top:26px;padding-top:17px;border-top:1px solid var(--line)}[hidden]{display:none!important}@media(max-width:760px){main{padding:25px 16px}.workspace,.sources{grid-template-columns:1fr}.card{padding:18px}.example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#complexityValue{font-size:44px}.intro{font-size:14px}}@media(max-width:390px){.example-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#definitions{min-height:90px;margin-bottom:8px}#definedArg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}#definedArg .parameter{background:#f7f8fb;color:#505a71}.definition-editor{margin-top:20px}
+.term-table td{padding:12px 0}.term-table td:last-child{font-size:13px;padding-left:18px}.term-main{display:block;font:14px/1.6 var(--mono);color:var(--ink);overflow-wrap:anywhere}.term-original{display:block;margin-top:4px;font:12px/1.55 var(--mono);color:var(--muted);overflow-wrap:anywhere}#termViewHint{margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Algebraic algorithms · 2026 edition</div>
+<h1>Complexity Term Balancer</h1>
+<p class="intro">Write one exponent per line. Balance the terms to minimize their maximum, using the 2026 bounds for rectangular matrix multiplication.</p>
+<div><span class="pill">ω(1, 1, 1) ≤ 2.25</span><span class="pill">ω(1, ½, 1) = 2</span><span class="pill">Works offline · No dependencies</span></div>
+</header>
+<div class="workspace">
+<section class="card" aria-labelledby="input-title">
+<div class="row"><h2 id="input-title">Complexity terms</h2><span class="small">One exponent per line</span></div>
+<label for="complexity" class="small">Sum of powers of n</label>
+<textarea id="complexity" spellcheck="false" aria-describedby="syntax-hint">1+x
+omega(1,1,x)-x</textarea>
+<p id="syntax-hint" class="small">Use <code>omega(a,b,c)</code> or <code>ω(a,b,c)</code>. Add comments after <code>#</code>, on their own line or after an expression.</p>
+<div class="definition-editor">
+<div class="row"><label for="definitions">Variable definitions</label><span class="small">Optional · one per line</span></div>
+<textarea id="definitions" spellcheck="false" rows="3" placeholder="s = 1-x/2" aria-describedby="definitions-hint"></textarea>
+<p id="definitions-hint" class="small">Set <code>s = 0.5</code> to fix its value, or <code>s = 1-x/2</code> to reuse an expression. Editing it here updates every use of <code>s</code>. Only free parameters are optimized. Use <code>#</code> for comments here too.</p>
+</div>
+<fieldset><legend>Optimization method</legend><div class="methods">
+<label><input type="radio" id="algebraic" name="method" value="algebraic" checked> Algebraic / convex</label>
+<label><input type="radio" id="numeric" name="method" value="numeric"> Numeric</label>
+</div></fieldset>
+<div class="bound-row"><label for="upper">Free parameters ≥ 0; optional upper bound</label><input id="upper" type="number" min="0" step="any" value="1" placeholder="Unbounded" aria-label="Optional upper bound for every free parameter"></div>
+<p class="small">Results update automatically. <kbd>Ctrl</kbd> + <kbd>/</kbd> toggles comments on selected lines in either box, or the current line. <kbd>Cmd</kbd> + <kbd>/</kbd> also works on Mac.</p>
+<p class="small" id="saveStatus" role="status"></p>
+<p class="hint">Free parameters default to [0, 1]. Clear the upper bound for an unbounded domain. Definitions are substituted as written and are not subject to this bound. Negative arguments of <code>omega</code> are clamped to zero, as in the original.</p>
+<div class="direct-link"><label for="copybox" class="small">Direct link · includes terms, definitions, method and domain</label><input id="copybox" type="text" readonly aria-label="Direct link"><p class="small">Local file links work on this computer. To share, send this HTML together with your terms and definitions.</p></div>
+</section>
+<section class="card" id="result" aria-labelledby="result-title" aria-live="polite" aria-busy="false">
+<div class="row"><h2 id="result-title">Balanced complexity</h2><span id="elapsed" class="small"></span></div>
+<div class="result-head" id="complexityInput">Exponent of the implemented bound model</div>
+<div id="complexityValue">—</div>
+<div id="complexityArg"></div>
+<div id="definedValues" hidden><div class="small">Defined values at the solution</div><div id="definedArg"></div></div>
+<div id="warning" class="status">Ready to balance.</div>
+<div id="certificate" class="hint"></div>
+<table class="term-table" id="termTable" hidden><thead><tr><th scope="col">Term</th><th scope="col">Exponent</th></tr></thead><tbody id="termBody"></tbody></table>
+<p class="hint" id="termViewHint" hidden>Definitions are substituted in the main expression. The original appears underneath; free variables stay symbolic.</p>
+<p class="hint" id="activeHint" hidden>● Active terms attain the maximum to the displayed precision.</p>
+</section>
+</div>
+<section class="examples" aria-labelledby="examples-title"><h2 id="examples-title">Examples</h2><div class="example-grid" id="examples"></div></section>
+<details><summary>Bounds, sources and optimization</summary>
+<div class="sources"><div>
+<p>For sorted dimensions <i>a</i> ≥ <i>b</i> ≥ <i>c</i> ≥ 0, <code>omega(a,b,c)</code> evaluates the bound <i>B</i> below, in constant time:</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>=</mo><mo>{</mo><mtable columnalign="left" rowspacing="0.6em"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mtext>if </mtext><mi>c</mi><mo>≤</mo><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></mtd></mtr><mtr><mtd><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>(</mo><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mi>c</mi></mfrac><mo>+</mo><mfrac><mrow><mi>a</mi><mi>c</mi></mrow><mi>b</mi></mfrac><mo>+</mo><mfrac><mrow><mi>b</mi><mi>c</mi></mrow><mi>a</mi></mfrac><mo>)</mo></mtd><mtd><mtext>otherwise.</mtext></mtd></mtr></mtable></mrow></math></div>
+<p>The all-zero case is 0. This replaces the old table interpolation and also improves asymmetric shapes. Bounds apply over characteristic-zero fields; exponents suppress <i>o</i>(1).</p>
+<p>Sources checked 20 October 2026: <a href="https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/README.md" target="_blank" rel="noopener noreferrer">OpenAI, 2 October 2026</a> (square exponent 9/4), and <a href="https://arxiv.org/html/2610.10494v2" target="_blank" rel="noopener noreferrer">Uznański, arXiv:2610.10494v2, Theorem 1.1</a> (11 October 2026; full rectangular bound). These are the cited preprint bounds, not an assertion of independent proof verification.</p>
+</div><div>
+<p><b>Algebraic / convex:</b> affine expressions and supported convex combinations use a linear program with successively added supporting planes. The displayed numerical gap compares a feasible solution, including an evaluation margin, with a global lower bound for the minimax problem. It concerns the implemented <i>B</i>, not the unknown true exponent ω.</p>
+<p><b>Numeric:</b> deterministic starting points and local searches handle other expressions. Results are candidates, with no global optimality guarantee. Unsupported convex syntax also uses this fallback.</p>
+<p>Supported syntax: <code>+ - * / ^ **</code>, parentheses, implicit multiplication such as <code>3(1-y)</code>, <code>omega</code>, <code>max</code>, <code>min</code>, <code>abs</code>, <code>sqrt</code>, <code>log</code>/<code>ln</code>, <code>exp</code>, <code>sin</code>, <code>cos</code>, <code>pi</code> and <code>e</code>. Both input boxes accept <code>#</code> comments, including after an expression; everything from <code>#</code> to the end of the line is ignored. Blank lines are ignored. Use variable names without spaces.</p>
+<p><b>Definitions:</b> enter assignments in the definitions box, such as <code>s = 1-x/2</code> and <code>r = s/2</code>. Definitions may refer to each other in any order. Each name may be defined once, and circular references are rejected. Unused definitions do not add free parameters. Results show the values of the definitions used in your terms.</p>
+<p><b>APSP examples:</b> <a href="https://doi.org/10.1145/567112.567114" target="_blank" rel="noopener noreferrer">Zwick (2002)</a> uses the directed unweighted tradeoff. <a href="https://arxiv.org/html/2511.04775v1#S3.SS2" target="_blank" rel="noopener noreferrer">JKSV26, Theorem 1.1</a> uses the main five-term bound for randomized +2 approximation. In that example, <code>d &lt; b</code> and <code>b+z ≤ 1</code>; its computed optimum satisfies both. Comments document these relations but do not enforce constraints.</p>
+<p>Every occurrence of <code>omega</code> means <i>B</i>. Subtracting it, or using it in a decreasing expression, does not automatically give an upper bound for a formula involving the true ω.</p>
+</div></div>
+</details>
+<details><summary>Run the built-in regression checks</summary><p>Checks include reference exponents, symmetry, scaling, convexity, variable definitions and exact minimax examples. They run entirely on this device.</p><button type="button" id="testButton">Run checks</button><pre id="testResults" class="test-log" aria-live="polite">Checks have not run in this session.</pre></details>
+<footer>Interface adapted from <a href="https://faculty.cc.gatech.edu/~vdbrand/complexity/" target="_blank" rel="noopener noreferrer">Jan van den Brand’s Complexity Term Balancer</a>. Standalone 2026 edition: plain JavaScript, no network requests or external libraries.</footer>
+</main>
+<script>
+/* 2026 matrix multiplication upper bound, evaluated in constant time.
+ * Source: Uznański, arXiv:2610.10494v2, Theorem 1.1 (11 Oct 2026).
+ * Sort a >= b >= c >= 0. B = a+b if c <= ab/(a+b), otherwise
+ * B = (a+b+c)/2 + (ab/c+ac/b+bc/a)/4.
+ * This is a convex support function, not a claim that the true omega is known.
+ * B(1,1,1)=9/4, also OpenAI (2 Oct 2026); field: characteristic zero.
+ * Legacy convention: dimensions with negative exponents are clipped to n^0.
+ */
+function omegaDetail(a,b,c) {
+  const raw=[a,b,c];
+  if (!raw.every(Number.isFinite)) throw new Error('omega needs three finite arguments.');
+  const order=[0,1,2].sort((i,j)=>raw[j]-raw[i]);
+  const dims=order.map(i=>Math.max(0,raw[i]));
+  const scale=dims[0], gradient=[0,0,0];
+  if (scale===0) return {value:0,gradient};
+  const y=dims[1]/scale, z=dims[2]/scale;
+  let value, g;
+  if (z<=y/(1+y)) {
+    value=scale*(1+y); g=[1,1,0];
+  } else {
+    const delta=z*(1+y)-y;
+    value=scale*(1+y+delta*delta/(4*y*z));
+    g=[.5+.25*(y/z+z/y-y*z),
+       .5+.25*(1/z+z-z/(y*y)),
+       .5+.25*(1/y+y-y/(z*z))];
+  }
+  for(let k=0;k<3;k++) gradient[order[k]]=raw[order[k]]>0?g[k]:0;
+  if (!Number.isFinite(value)) throw new Error('The exponent is too large to evaluate.');
+  return {value,gradient};
+}
+function omega(a,b,c) { return omegaDetail(a,b,c).value; }
+
+
+/* Safe arithmetic parser and conservative convexity certificates. No dynamic code. */
+const Expressions = (() => {
+  'use strict';
+  const limits = Object.freeze({ text: 16000, lines: 100, nodes: 1200, depth: 80, variables: 40,
+    definitions: 100, graphNodes: 16000, work: 250000, display: 2000 });
+  const functions = new Set(['omega', 'max', 'min', 'abs', 'sqrt', 'log', 'ln', 'exp', 'sin', 'cos']);
+  const reservedNames = new Set([...functions, 'ω', 'pi', 'PI', 'π', 'e', 'Infinity', 'NaN', 'undefined', 'null']);
+  const finite = (v, label = 'Expression') => {
+    if (!Number.isFinite(v)) throw new Error(label + ' is undefined or not finite at this point.');
+    return v;
+  };
+  const constant = (value, valueError = Number.isSafeInteger(value) ? 0 : Number.EPSILON * Math.abs(value)) =>
+    ({ op: 'constant', value: finite(value), valueError, args: [], constant: true, affine: true, convex: true, concave: true });
+
+  // A conservative arithmetic reliability estimate, not an interval-gradient
+  // proof. Keep operand magnitudes through cancellation and constant folding.
+  // Infinity is intentional: it tells the solver not to certify that point.
+  function operationError(op, a, errors, value) {
+    const [x, y] = a, [ex = 0, ey = 0] = errors;
+    const round = 8 * Number.EPSILON;
+    const magnitude = Math.abs(value);
+    let propagated = 0, rounding = round * magnitude;
+    switch (op) {
+      case 'neg': return ex;
+      case '+': case '-':
+        propagated = ex + ey;
+        rounding = round * (Math.abs(x) + Math.abs(y) + magnitude); break;
+      case '*':
+        propagated = Math.abs(y) * ex + Math.abs(x) * ey + ex * ey; break;
+      case '/': {
+        const gap = Math.abs(y) - ey;
+        propagated = gap > 0 ? (ex + magnitude * ey) / gap : Infinity; break;
+      }
+      case 'omega':
+        // Every coordinate slope of this support-function bound is at most one;
+        // two leaves margin for the floating-point evaluation of its formula.
+        propagated = 2 * errors.reduce((s, e) => s + e, 0);
+        rounding = 32 * Number.EPSILON * (a.reduce((s, z) => s + Math.abs(z), 0) + magnitude); break;
+      case 'min': case 'max': propagated = Math.max(...errors); rounding = 0; break;
+      case 'abs': propagated = ex; rounding = 0; break;
+      case 'sqrt':
+        propagated = ex === 0 ? 0 : x - ex < 0 ? Infinity : ex / Math.sqrt(x - ex); break;
+      case 'log': case 'ln':
+        propagated = ex === 0 ? 0 : x - ex <= 0 ? Infinity : ex / (x - ex);
+        rounding = round * (1 + magnitude); break;
+      case 'exp': propagated = ex === 0 ? 0 : Math.exp(x + ex) * ex; break;
+      case 'sin': case 'cos': propagated = ex; rounding = round * (1 + magnitude); break;
+      case '^': {
+        if (ex === 0 && ey === 0) break;
+        if (ey === 0 && Number.isInteger(y)) {
+          if (y === 0) { propagated = 0; break; }
+          if (y < 0 && x - ex <= 0 && x + ex >= 0) { propagated = Infinity; break; }
+          const candidates = [Math.pow(x - ex, y), Math.pow(x + ex, y)];
+          if (y > 0 && x - ex <= 0 && x + ex >= 0) candidates.push(0);
+          propagated = Math.max(...candidates.map(v => Math.abs(v - value)));
+        } else if (x - ex > 0) {
+          const logs = [Math.log(x - ex), Math.log(x + ex)], powers = [y - ey, y + ey];
+          propagated = Math.max(...logs.flatMap(l => powers.map(p => Math.abs(Math.exp(l * p) - value))));
+          rounding += round * (1 + Math.abs(y)) * magnitude;
+        } else propagated = Infinity;
+        break;
+      }
+    }
+    const result = propagated + rounding;
+    return Number.isFinite(result) ? Math.max(0, result) : Infinity;
+  }
+
+  function scalar(op, a) {
+    let v;
+    switch (op) {
+      case 'neg': v = -a[0]; break;
+      case '+': v = a[0] + a[1]; break;
+      case '-': v = a[0] - a[1]; break;
+      case '*': v = a[0] * a[1]; break;
+      case '/': v = a[0] / a[1]; break;
+      case '^': v = Math.pow(a[0], a[1]); break;
+      case 'omega': v = omegaDetail(a[0], a[1], a[2]).value; break;
+      case 'max': v = Math.max(...a); break;
+      case 'min': v = Math.min(...a); break;
+      case 'abs': v = Math.abs(a[0]); break;
+      case 'sqrt': v = Math.sqrt(a[0]); break;
+      case 'log': case 'ln': v = Math.log(a[0]); break;
+      case 'exp': v = Math.exp(a[0]); break;
+      case 'sin': v = Math.sin(a[0]); break;
+      case 'cos': v = Math.cos(a[0]); break;
+      default: throw new Error('Unknown arithmetic operation.');
+    }
+    return finite(v);
+  }
+
+  function make(op, args) {
+    if (args.every(a => a.constant)) {
+      const values = args.map(a => a.value), value = scalar(op, values);
+      return constant(value, operationError(op, values, args.map(a => a.valueError), value));
+    }
+    if (op === '^' && args[1].constant && args[1].valueError === 0 && args[1].value === 0) return constant(1);
+    if (op === '^' && args[1].constant && args[1].valueError === 0 && args[1].value === 1) return args[0];
+    if ((op === 'max' || op === 'min') && args.length === 1) return args[0];
+    const node = { op, args, constant: false, affine: false, convex: false, concave: false };
+    const [a, b] = args;
+    if (op === '+') {
+      node.affine = a.affine && b.affine;
+      node.convex = a.convex && b.convex;
+      node.concave = a.concave && b.concave;
+    } else if (op === '-') {
+      node.affine = a.affine && b.affine;
+      node.convex = a.convex && b.concave;
+      node.concave = a.concave && b.convex;
+    } else if (op === 'neg') {
+      node.affine = a.affine; node.convex = a.concave; node.concave = a.convex;
+    } else if ((op === '*' && (a.constant || b.constant)) || (op === '/' && b.constant)) {
+      const child = op === '/' || b.constant ? a : b;
+      const factor = op === '/' ? 1 / b.value : (a.constant ? a.value : b.value);
+      finite(factor, 'Constant factor');
+      if (factor === 0 && (a.constant ? a.valueError : b.valueError) === 0) return constant(0);
+      node.affine = child.affine;
+      node.convex = factor > 0 ? child.convex : child.concave;
+      node.concave = factor > 0 ? child.concave : child.convex;
+    } else if (op === 'omega') {
+      // omegaDetail is the convex, coordinatewise-monotone support-function bound,
+      // including its documented clipping of negative dimension exponents.
+      node.convex = args.every(a => a.affine);
+    } else if (op === 'max') {
+      node.convex = args.every(a => a.convex);
+    } else if (op === 'min') {
+      node.concave = args.every(a => a.concave);
+    } else if (op === 'abs') {
+      node.convex = a.affine;
+    } else if (op === '^') {
+      node.convex = b.constant && b.value === 2 && a.affine;
+    } else if (op === 'exp') {
+      node.convex = a.convex;
+    }
+    return node;
+  }
+
+  function tokenize(source) {
+    const result = [];
+    let pos = 0;
+    while (pos < source.length) {
+      if (/\s/.test(source[pos])) { pos++; continue; }
+      const tail = source.slice(pos);
+      let match = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(tail);
+      if (match) {
+        result.push({ type: 'number', value: finite(Number(match[0]), 'Number'), pos });
+        pos += match[0].length;
+      } else if ((match = /^(?:[A-Za-z_][A-Za-z_0-9]*|ω|π)/.exec(tail))) {
+        result.push({ type: 'identifier', value: match[0] === 'ω' ? 'omega' : match[0], pos });
+        pos += match[0].length;
+      } else if (tail.startsWith('**')) {
+        result.push({ type: '^', pos }); pos += 2;
+      } else if ('+-*/^(),'.includes(source[pos])) {
+        result.push({ type: source[pos], pos }); pos++;
+      } else {
+        throw new Error('Unexpected character “' + source[pos] + '” at column ' + (pos + 1) + '.');
+      }
+      if (result.length > limits.nodes * 3) throw new Error('Expression is too long.');
+    }
+    result.push({ type: 'end', pos });
+    return result;
+  }
+
+  function countWork(budget) {
+    if (++budget.work > limits.work) throw new Error('Input requires too much work; simplify the terms or definitions.');
+  }
+
+  function parseLine(source, variableNames, budget) {
+    const tokens = tokenize(source);
+    let cursor = 0, depth = 0, count = 0;
+    const peek = () => tokens[cursor].type;
+    const error = message => new Error(message + ' (column ' + (tokens[cursor].pos + 1) + ').');
+    const enter = fn => {
+      if (++depth > limits.depth) throw error('Expression is nested too deeply');
+      const result = fn(); --depth; return result;
+    };
+    const record = node => {
+      if (++budget.nodes > limits.graphNodes) throw error('Input has too many expression nodes');
+      return node;
+    };
+    const build = (op, args) => {
+      if (++count > limits.nodes) throw error('Expression has too many operations');
+      // Keep the raw references until dependency validation. In particular,
+      // folding 0*a here would conceal a cycle in the definition a = 0*a.
+      return record({ op, args });
+    };
+    function sum() {
+      let left = product();
+      while (peek() === '+' || peek() === '-') {
+        const op = tokens[cursor++].type;
+        left = build(op, [left, product()]);
+      }
+      return left;
+    }
+    function product() {
+      let left = unary();
+      for (;;) {
+        const type = peek();
+        if (type === '*' || type === '/') {
+          cursor++; left = build(type, [left, unary()]);
+        } else if (type === 'identifier' || type === '(' || (type === 'number' && tokens[cursor - 1]?.type === ')')) {
+          left = build('*', [left, unary()]);
+        } else break;
+      }
+      return left;
+    }
+    function unary() {
+      return enter(() => {
+        if (peek() === '+') { cursor++; return unary(); }
+        if (peek() === '-') { cursor++; return build('neg', [unary()]); }
+        return power();
+      });
+    }
+    function power() {
+      let left = primary();
+      if (peek() === '^') { cursor++; left = build('^', [left, unary()]); }
+      return left;
+    }
+    function primary() {
+      const token = tokens[cursor];
+      if (token.type === 'number') { cursor++; return record(constant(token.value)); }
+      if (token.type === '(') {
+        cursor++;
+        const inner = sum();
+        if (peek() !== ')') throw error('Expected a closing parenthesis');
+        cursor++; return inner;
+      }
+      if (token.type === 'identifier') {
+        cursor++;
+        const name = token.value;
+        if (peek() === '(') {
+          if (!functions.has(name)) throw error('Unknown function “' + name + '”');
+          cursor++;
+          const args = [];
+          if (peek() !== ')') {
+            args.push(sum());
+            while (peek() === ',') { cursor++; args.push(sum()); }
+          }
+          if (peek() !== ')') throw error('Expected a comma or closing parenthesis');
+          cursor++;
+          if (name === 'omega' && args.length !== 3) throw error('omega requires exactly three arguments');
+          if ((name === 'min' || name === 'max') && args.length < 1) throw error(name + ' requires at least one argument');
+          if (!['omega', 'min', 'max'].includes(name) && args.length !== 1) throw error(name + ' requires exactly one argument');
+          return build(name, args);
+        }
+        if (name === 'pi' || name === 'PI' || name === 'π') return record(constant(Math.PI));
+        if (name === 'e') return record(constant(Math.E));
+        if (name === 'Infinity' || name === 'NaN' || name === 'undefined' || name === 'null') throw error('Invalid number or variable “' + name + '”');
+        if (functions.has(name)) throw error('Function “' + name + '” needs parentheses');
+        variableNames.add(name);
+        return record({ op: 'variable', name, args: [], constant: false, affine: true, convex: true, concave: true });
+      }
+      throw error('Expected a number, variable, or parenthesized expression');
+    }
+    const root = sum();
+    if (peek() !== 'end') throw error('Unexpected token; an arithmetic operator may be missing');
+    return root;
+  }
+
+  function formatSubstitution(nodes, rootIndex, source) {
+    // Work over the compiled DAG, retaining at most display characters per node.
+    // Repeated aliases can therefore never cause exponential string expansion.
+    const formatted = [];
+    const compose = (parts, precedence, operator = null) => {
+      let length = 0;
+      for (const part of parts) {
+        length += part.length;
+        if (length > limits.display) return null;
+      }
+      const text = parts.join('');
+      return { text, precedence, operator, negative: text.startsWith('-') };
+    };
+    const parenthesize = (part, needed) => needed ? '(' + part.text + ')' : part.text;
+    const negate = part => compose(['-', parenthesize(part, part.precedence < 3 || part.negative)], 3, 'neg');
+    const isNumber = text => /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text);
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i], args = node.args.map(k => formatted[k]);
+      if (args.some(a => a === null)) { formatted.push(null); continue; }
+      if (node.op === 'constant') {
+        // Shortest round-trip text preserves tiny values and distinctions between
+        // nearby coefficients; rounding these could change cancellation or domains.
+        const text = String(node.value);
+        formatted.push(compose([text], node.value < 0 ? 3 : 5));
+      } else if (node.op === 'variable') formatted.push(compose([node.name], 5));
+      else if (node.op === 'neg') {
+        formatted.push(negate(args[0]));
+      } else if (node.op === '+' || node.op === '-') {
+        const [a, b] = args;
+        formatted.push(compose([a.text, ' ' + node.op + ' ',
+          parenthesize(b, b.precedence <= 1 || b.negative)], 1));
+      } else if (node.op === '*') {
+        const leftNode = nodes[node.args[0]], rightNode = nodes[node.args[1]];
+        if (leftNode.constant && Math.abs(leftNode.value) === 1) {
+          formatted.push(leftNode.value === 1 ? args[1] : negate(args[1]));
+          continue;
+        }
+        if (rightNode.constant && Math.abs(rightNode.value) === 1) {
+          formatted.push(rightNode.value === 1 ? args[0] : negate(args[0]));
+          continue;
+        }
+        // Put scalar coefficients first. Other products retain their order and
+        // grouping; spaces keep x y distinct from the single identifier xy.
+        const [a, b] = rightNode.constant ? [args[1], args[0]] : args;
+        let left = parenthesize(a, a.precedence < 2 || a.operator === '/');
+        let right = parenthesize(b, b.precedence <= 2 || b.negative);
+        // A numeric-leading power is still a whole factor: x 2^y would be
+        // rejected by the input grammar, so show (x)(2^y) instead.
+        if (/^(?:\d|\.)/.test(right)) right = '(' + right + ')';
+        // x(...) is a named call in the input grammar. Parenthesize that left
+        // factor, including a variable exponent at its end: (x^y)(z + 1).
+        if (right.startsWith('(') && !isNumber(left) && /[A-Za-z_][A-Za-z_0-9]*$/.test(left)) {
+          left = '(' + left + ')';
+        }
+        let separator = ' ';
+        if (left.endsWith(')') || right.startsWith('(')) separator = '';
+        else if (isNumber(left) && /^[A-Za-z_]/.test(right) && !/^[eE]\d/.test(right)) separator = '';
+        formatted.push(compose([left, separator, right], 2, '*'));
+      } else if (node.op === '/') {
+        const [a, b] = args;
+        formatted.push(compose([parenthesize(a, a.precedence < 2), '/',
+          parenthesize(b, b.precedence <= 2 || b.negative)], 2, '/'));
+      } else if (node.op === '^') {
+        const [a, b] = args;
+        // Powers associate right; a powered or negative base needs parentheses.
+        formatted.push(compose([parenthesize(a, a.precedence <= 4), '^',
+          parenthesize(b, b.precedence < 4)], 4));
+      } else {
+        const parts = [node.op, '('];
+        for (let k = 0; k < args.length; k++) {
+          if (k) parts.push(', ');
+          parts.push(args[k].text);
+        }
+        parts.push(')');
+        formatted.push(compose(parts, 5));
+      }
+    }
+    const result = formatted[rootIndex];
+    return { substitutedSource: result ? result.text : source, substitutionTruncated: result === null };
+  }
+
+  function compile(root, variables, source, line, budget, location = 'Line ' + line) {
+    // A definition may occur many times. Compile each shared AST node once,
+    // using an explicit stack so long dependency chains cannot exhaust JS's stack.
+    const nodes = [], indices = new Map(), pending = [[root, false]];
+    while (pending.length) {
+      countWork(budget);
+      const [node, ready] = pending.pop();
+      if (indices.has(node)) continue;
+      if (!ready) {
+        pending.push([node, true]);
+        for (let k = node.args.length - 1; k >= 0; k--) {
+          if (!indices.has(node.args[k])) pending.push([node.args[k], false]);
+        }
+      } else {
+        indices.set(node, nodes.length);
+        nodes.push({ ...node, args: node.args.map(a => indices.get(a)),
+          variableIndex: node.op === 'variable' ? variables.indexOf(node.name) : -1 });
+      }
+    }
+    const rootIndex = indices.get(root), n = variables.length;
+    function evaluate(x, withGradient) {
+      try {
+        if (!x || x.length !== n) throw new Error('Expected ' + n + ' variable values.');
+        for (let j = 0; j < n; j++) finite(x[j], 'Variable “' + variables[j] + '”');
+        const values = new Float64Array(nodes.length);
+        const gradients = withGradient ? new Float64Array(nodes.length * n) : null;
+        const errors = withGradient ? new Float64Array(nodes.length) : null;
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i], offset = i * n, args = node.args;
+          if (node.op === 'constant') {
+            values[i] = node.value;
+            if (withGradient) errors[i] = node.valueError;
+            continue;
+          }
+          if (node.op === 'variable') {
+            values[i] = x[node.variableIndex];
+            if (withGradient) gradients[offset + node.variableIndex] = 1;
+            continue;
+          }
+          const av = args.map(k => values[k]);
+          let coefficients;
+          if (node.op === 'omega') {
+            const answer = omegaDetail(av[0], av[1], av[2]);
+            values[i] = finite(answer.value);
+            if (withGradient) coefficients = answer.gradient;
+          } else {
+            values[i] = scalar(node.op, av);
+            if (withGradient) {
+              const [a, b] = av;
+              switch (node.op) {
+                case 'neg': coefficients = [-1]; break;
+                case '+': coefficients = [1, 1]; break;
+                case '-': coefficients = [1, -1]; break;
+                case '*': coefficients = [b, a]; break;
+                case '/': coefficients = [1 / b, -a / (b * b)]; break;
+                case '^': {
+                  const exponentConstant = nodes[args[1]].constant;
+                  const da = b === 0 ? 0 : b * Math.pow(a, b - 1);
+                  const db = exponentConstant ? 0 : a > 0 ? values[i] * Math.log(a) : NaN;
+                  coefficients = [da, db]; break;
+                }
+                case 'abs': coefficients = [a === 0 ? 0 : Math.sign(a)]; break;
+                case 'sqrt': coefficients = [0.5 / values[i]]; break;
+                case 'log': case 'ln': coefficients = [1 / a]; break;
+                case 'exp': coefficients = [values[i]]; break;
+                case 'sin': coefficients = [Math.cos(a)]; break;
+                case 'cos': coefficients = [-Math.sin(a)]; break;
+                case 'min': case 'max': {
+                  coefficients = new Array(args.length).fill(0);
+                  coefficients[av.indexOf(values[i])] = 1; break;
+                }
+              }
+            }
+          }
+          if (withGradient) {
+            errors[i] = operationError(node.op, av, args.map(k => errors[k]), values[i]);
+            if (!coefficients || coefficients.length !== args.length) throw new Error('Invalid gradient returned by ' + node.op + '.');
+            for (let k = 0; k < args.length; k++) {
+              const coefficient = finite(coefficients[k], 'Derivative');
+              if (coefficient === 0) continue;
+              const argumentOffset = args[k] * n;
+              for (let j = 0; j < n; j++) gradients[offset + j] += coefficient * gradients[argumentOffset + j];
+            }
+            for (let j = 0; j < n; j++) finite(gradients[offset + j], 'Derivative');
+          }
+        }
+        return withGradient ? { value: values[rootIndex], gradient: Array.from(gradients.subarray(rootIndex * n, (rootIndex + 1) * n)), valueError: errors[rootIndex] } : values[rootIndex];
+      } catch (error) {
+        throw new Error(location + ': ' + error.message);
+      }
+    }
+    return Object.freeze({ source, ...formatSubstitution(nodes, rootIndex, source), line, convex: root.convex, affine: root.affine,
+      value: x => evaluate(x, false), valueGradient: x => evaluate(x, true) });
+  }
+
+  function parse(text, definitionsText = '') {
+    if (typeof text !== 'string') throw new Error('Enter one exponent per line.');
+    if (typeof definitionsText !== 'string') throw new Error('Enter one definition per line, such as s = 0.5.');
+    if (text.length > limits.text) throw new Error('Input is too long; use at most ' + limits.text + ' characters.');
+    if (definitionsText.length > limits.text) throw new Error('Definitions are too long; use at most ' + limits.text + ' characters.');
+    const budget = { nodes: 0, work: 0 }, definitions = new Map(), definitionLines = definitionsText.split(/\r\n?|\n/);
+    for (let i = 0; i < definitionLines.length; i++) {
+      const source = definitionLines[i].replace(/#.*/, '').trim();
+      if (!source) continue;
+      const location = 'Definition line ' + (i + 1);
+      try {
+        const match = /^([A-Za-z_][A-Za-z_0-9]*|ω|π)\s*=\s*(.+)$/.exec(source);
+        if (!match) throw new Error('Use name = expression, with one definition per line.');
+        const name = match[1], expression = match[2].trim();
+        if (reservedNames.has(name)) throw new Error('“' + name + '” is reserved and cannot be defined.');
+        if (definitions.has(name)) throw new Error('Duplicate definition for “' + name + '”.');
+        if (definitions.size >= limits.definitions) throw new Error('Use at most ' + limits.definitions + ' definitions.');
+        const references = new Set(), root = parseLine(expression, references, budget);
+        definitions.set(name, { name, source: expression, root, references, line: i + 1, location });
+      } catch (error) { throw new Error(location + ': ' + error.message); }
+    }
+    // Validate every dependency, including unused definitions. This traversal is
+    // bounded by the number of definitions, independent of textual substitution.
+    const states = new Map(), order = [], path = [];
+    function visit(name) {
+      countWork(budget);
+      if (states.get(name) === 2) return;
+      if (states.get(name) === 1) {
+        const cycle = path.slice(path.indexOf(name)).concat(name);
+        throw new Error(definitions.get(name).location + ': Circular definitions: ' + cycle.join(' → ') + '.');
+      }
+      states.set(name, 1); path.push(name);
+      for (const reference of definitions.get(name).references) {
+        if (definitions.has(reference)) visit(reference);
+      }
+      path.pop(); states.set(name, 2); order.push(name);
+    }
+    for (const name of definitions.keys()) visit(name);
+
+    const lines = text.split(/\r\n?|\n/), parsed = [];
+    for (let i = 0; i < lines.length; i++) {
+      const source = lines[i].replace(/#.*/, '').trim();
+      if (!source) continue;
+      if (parsed.length >= limits.lines) throw new Error('Use at most ' + limits.lines + ' exponents.');
+      try {
+        const references = new Set();
+        parsed.push({ root: parseLine(source, references, budget), references, source, line: i + 1 });
+      }
+      catch (error) { throw new Error('Line ' + (i + 1) + ': ' + error.message); }
+    }
+    if (!parsed.length) throw new Error('Enter at least one exponent.');
+
+    const names = new Set(), used = new Set(), references = parsed.flatMap(p => [...p.references]);
+    while (references.length) {
+      countWork(budget);
+      const name = references.pop();
+      if (definitions.has(name)) {
+        if (used.has(name)) continue;
+        used.add(name);
+        for (const dependency of definitions.get(name).references) references.push(dependency);
+      } else names.add(name);
+    }
+    if (names.size > limits.variables) throw new Error('Use at most ' + limits.variables + ' free variables after applying definitions.');
+    const variables = [...names].sort();
+    const resolved = new Map(), definedRoots = new Map(), freeVariables = new Map();
+    function resolve(root, location) {
+      try {
+        const pending = [[root, false]];
+        while (pending.length) {
+          countWork(budget);
+          const [node, ready] = pending.pop();
+          if (resolved.has(node)) continue;
+          if (node.op === 'constant') resolved.set(node, node);
+          else if (node.op === 'variable') {
+            if (definedRoots.has(node.name)) resolved.set(node, definedRoots.get(node.name));
+            else {
+              if (!freeVariables.has(node.name)) freeVariables.set(node.name, node);
+              resolved.set(node, freeVariables.get(node.name));
+            }
+          } else if (!ready) {
+            pending.push([node, true]);
+            for (let k = node.args.length - 1; k >= 0; k--) {
+              if (!resolved.has(node.args[k])) pending.push([node.args[k], false]);
+            }
+          } else resolved.set(node, make(node.op, node.args.map(a => resolved.get(a))));
+        }
+        return resolved.get(root);
+      } catch (error) { throw new Error(location + ': ' + error.message); }
+    }
+    // Only used definitions are folded or evaluated. An unused definition can
+    // legitimately mention variables absent from this optimization problem.
+    for (const name of order) {
+      if (used.has(name)) {
+        const definition = definitions.get(name);
+        definedRoots.set(name, resolve(definition.root, definition.location));
+      }
+    }
+    const expressions = parsed.map(p => compile(resolve(p.root, 'Line ' + p.line), variables, p.source, p.line, budget));
+    const usedDefinitions = [...definitions.values()].filter(d => used.has(d.name)).map(d => Object.freeze({
+      name: d.name, ...compile(definedRoots.get(d.name), variables, d.source, d.line, budget, d.location)
+    }));
+    return Object.freeze({ variables, expressions, definitions: usedDefinitions,
+      convex: expressions.every(e => e.convex), affine: expressions.every(e => e.affine) });
+  }
+  return Object.freeze({ parse, limits });
+})();
+
+
+/* Dependency-free minimax optimization.  The simplex solves max c.x subject to
+   A.x <= b, x >= 0.  A certified minimax result uses valid supporting planes
+   over the complete requested domain; a temporary search box is never a
+   certificate for an unbounded domain. */
+const Optimizer = (() => {
+  'use strict';
+  const EPS = 1e-13;
+  const finite = Number.isFinite;
+  const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  const clamp = (v, upper) => Math.max(0, Math.min(upper, v));
+
+  function solveLP(A, b, c) {
+    const m = b.length, n = c.length;
+    if (A.length !== m || A.some(r => r.length !== n) ||
+        !b.every(finite) || !c.every(finite) || !A.every(r => r.every(finite)))
+      return {status: 'invalid', x: null, value: NaN};
+    if (!n) return {status: b.every(v => v >= -EPS) ? 'optimal' : 'infeasible', x: [], value: 0};
+    const B = Array(m), N = Array(n + 1);
+    const D = Array.from({length: m + 2}, () => new Float64Array(n + 2));
+    for (let i = 0; i < m; i++) {
+      for (let j = 0; j < n; j++) D[i][j] = A[i][j];
+      B[i] = n + i; D[i][n] = -1; D[i][n + 1] = b[i];
+    }
+    for (let j = 0; j < n; j++) {N[j] = j; D[m][j] = -c[j];}
+    N[n] = -1; D[m + 1][n] = 1;
+    let pivots = 0;
+    function pivot(r, s) {
+      const inv = 1 / D[r][s];
+      for (let i = 0; i < m + 2; i++) if (i !== r) {
+        const factor = D[i][s] * inv;
+        if (factor) for (let j = 0; j < n + 2; j++) if (j !== s) D[i][j] -= D[r][j] * factor;
+      }
+      for (let j = 0; j < n + 2; j++) if (j !== s) D[r][j] *= inv;
+      for (let i = 0; i < m + 2; i++) if (i !== r) D[i][s] *= -inv;
+      D[r][s] = inv;
+      const tmp = B[r]; B[r] = N[s]; N[s] = tmp; pivots++;
+    }
+    function simplex(phase) {
+      const row = phase === 1 ? m + 1 : m;
+      for (let iteration = 0; iteration < 20000; iteration++) {
+        let s = -1;
+        for (let j = 0; j <= n; j++) {
+          if (phase === 2 && N[j] === -1) continue;
+          if (s === -1 || D[row][j] < D[row][s] - EPS ||
+              (Math.abs(D[row][j] - D[row][s]) <= EPS && N[j] < N[s])) s = j;
+        }
+        if (s === -1 || D[row][s] >= -EPS) return 'optimal';
+        let r = -1;
+        for (let i = 0; i < m; i++) {
+          if (D[i][s] <= EPS) continue;
+          const ratio = D[i][n + 1] / D[i][s];
+          const previous = r < 0 ? Infinity : D[r][n + 1] / D[r][s];
+          if (r < 0 || ratio < previous - EPS || (Math.abs(ratio - previous) <= EPS && B[i] < B[r])) r = i;
+        }
+        if (r < 0) return 'unbounded';
+        pivot(r, s);
+      }
+      return 'iteration_limit';
+    }
+    let r = -1;
+    for (let i = 0; i < m; i++) if (r < 0 || D[i][n + 1] < D[r][n + 1]) r = i;
+    if (r >= 0 && D[r][n + 1] < -EPS) {
+      pivot(r, n);
+      const phase = simplex(1);
+      if (phase !== 'optimal') return {status: phase === 'unbounded' ? 'infeasible' : phase, x: null, value: NaN, pivots};
+      if (D[m + 1][n + 1] < -EPS || Math.abs(D[m + 1][n + 1]) > 1e-7)
+        return {status: 'infeasible', x: null, value: NaN, pivots};
+      for (let i = 0; i < m; i++) if (B[i] === -1) {
+        let s = -1;
+        for (let j = 0; j <= n; j++) if (N[j] !== -1 && Math.abs(D[i][j]) > EPS &&
+            (s < 0 || N[j] < N[s])) s = j;
+        if (s >= 0) pivot(i, s);
+      }
+    }
+    const status = simplex(2);
+    if (status !== 'optimal') return {status, x: null, value: status === 'unbounded' ? Infinity : NaN, pivots};
+    const x = Array(n).fill(0);
+    for (let i = 0; i < m; i++) if (B[i] >= 0 && B[i] < n) x[B[i]] = Math.max(0, D[i][n + 1]);
+    const value = dot(c, x);
+    const violation = A.reduce((v, row, i) => Math.max(v, dot(row, x) - b[i]), 0);
+    if (!x.every(finite) || !finite(value) || violation > 1e-7 * (1 + Math.max(0, ...b.map(Math.abs))))
+      return {status: 'numerical_error', x, value, pivots};
+    const dual = Array(m).fill(0);
+    for (let j = 0; j <= n; j++) if (N[j] >= n && N[j] < n + m) dual[N[j] - n] = D[m][j];
+    return {status, x, value, dual, pivots};
+  }
+
+  function solve(model, options = {}) {
+    const expressions = model.expressions || [], n = (model.variables || []).length;
+    const upper = options.upper === undefined || options.upper === Infinity ? Infinity : Number(options.upper);
+    const tolerance = Math.max(1e-11, finite(options.tolerance) && options.tolerance > 0 ? options.tolerance : 1e-8);
+    const maxIterations = Math.max(10, Math.min(1000, options.maxIterations || 220));
+    let evaluations = 0;
+    function evaluate(x) {
+      evaluations++;
+      try {
+        const values = expressions.map(e => e.value(x));
+        if (!values.every(finite)) return {x: x.slice(), value: Infinity, values};
+        return {x: x.slice(), value: Math.max(...values), values};
+      } catch (_) {return {x: x.slice(), value: Infinity, values: []};}
+    }
+    function finish(point, extras) {
+      const p = evaluate(point ? point.x : Array(n).fill(0));
+      const out = Object.assign({x: p.x, value: p.value, values: p.values, method: 'numeric', certified: false,
+        lowerBound: null, gap: null, iterations: 0, status: 'heuristic', message: 'Numerical search; global optimality is not certified.'}, extras);
+      // The displayed objective and terms always come from the original expressions.
+      out.x = p.x; out.value = p.value; out.values = p.values;
+      if (out.status === 'unbounded' || out.status === 'invalid') {
+        out.x = null; out.value = out.status === 'unbounded' ? -Infinity : NaN; out.values = [];
+      }
+      out.valueError = point && typeof point.valueError === 'number' && point.valueError >= 0 ? point.valueError : 0;
+      out.upperBound = finite(out.value) ? out.value + out.valueError : out.value;
+      if (finite(out.lowerBound) && finite(out.value)) out.gap = Math.max(0, out.upperBound - out.lowerBound);
+      out.evaluations = evaluations;
+      return out;
+    }
+    if (!(upper >= 0) || !expressions.length || n > 40)
+      return finish(null, {status: 'invalid', message: !expressions.length ? 'Enter at least one term.' : n > 40 ? 'At most 40 variables are supported.' : 'The upper bound must be nonnegative.'});
+    if (!n || upper === 0) {
+      const p = evaluate(Array(n).fill(0));
+      const errors = expressions.map(e => {
+        try {const d = e.valueGradient(p.x); return typeof d.valueError === 'number' && d.valueError >= 0 ? d.valueError : 0;}
+        catch (_) {return Infinity;}
+      });
+      const lower = Math.max(...p.values.map((v, k) => v - errors[k]));
+      p.upperBound = Math.max(...p.values.map((v, k) => v + errors[k]));
+      p.valueError = finite(p.value) ? Math.max(0, p.upperBound - p.value) : Infinity;
+      const certified = finite(p.value) && finite(lower) && p.upperBound - lower <= tolerance * (1 + Math.abs(p.value));
+      return finish(p, {method: 'constant', certified, lowerBound: finite(lower) ? lower : null,
+        status: !finite(p.value) ? 'invalid' : certified ? 'optimal' : 'limit',
+        message: !finite(p.value) ? 'The expressions are not finite.' : !certified ? 'Evaluation uncertainty exceeds the requested tolerance.' : n ? 'All variables are fixed at zero.' : 'Constant objective.'});
+    }
+    const algebraic = options.method !== 'numeric' && model.convex;
+    if (algebraic) {
+      const cuts = [], seen = new Set(), covered = new Set();
+      let best = null, lowerBound = -Infinity, iterations = 0;
+      function observe(x) {
+        const p = evaluate(x.map(v => clamp(v, upper)));
+        if (finite(p.value)) {
+          p.derivatives = expressions.map(e => {try {return e.valueGradient(p.x);} catch (_) {return null;}});
+          p.upperBound = Math.max(...p.values.map((v, k) => v + Math.max(0, p.derivatives[k] && typeof p.derivatives[k].valueError === 'number' && p.derivatives[k].valueError >= 0 ? p.derivatives[k].valueError : 0)));
+          p.valueError = Math.max(0, p.upperBound - p.value);
+          if (!best || p.upperBound < best.upperBound) best = p;
+        }
+        return p;
+      }
+      function addCuts(p, threshold = -Infinity) {
+        let count = 0;
+        if (!finite(p.value)) return 0;
+        for (let k = 0; k < expressions.length; k++) {
+          if (p.values[k] < threshold) continue;
+          let vg;
+          try {vg = p.derivatives ? p.derivatives[k] : expressions[k].valueGradient(p.x);} catch (_) {continue;}
+          if (!vg || !finite(vg.value) || !Array.isArray(vg.gradient) || vg.gradient.length !== n || !vg.gradient.every(finite)) continue;
+          const a = vg.gradient.slice(), valueError = typeof vg.valueError === 'number' && vg.valueError >= 0 ? vg.valueError : 0;
+          const b = dot(a, p.x) - vg.value + valueError;
+          if (!finite(b)) continue;
+          covered.add(k);
+          // Suppress identical affine pieces without merging nearby distinct cuts.
+          const key = a.map(v => Object.is(v, -0) ? '0' : v.toPrecision(15)).join(',') + ':' + b.toPrecision(15);
+          if (seen.has(key)) continue;
+          seen.add(key); cuts.push({a, b}); count++;
+        }
+        return count;
+      }
+      function epigraph(box) {
+        const A = cuts.map(cut => cut.a.concat([-1, 1])), b = cuts.map(cut => cut.b);
+        if (finite(box)) for (let i = 0; i < n; i++) {
+          const row = Array(n + 2).fill(0); row[i] = 1; A.push(row); b.push(box);
+        }
+        const c = Array(n + 2).fill(0); c[n] = -1; c[n + 1] = 1;
+        const lp = solveLP(A, b, c);
+        if (lp.status === 'optimal') {
+          // Reconstruct a convex combination of actual supporting planes.
+          // In particular, never discard a tiny negative slope on [0,infinity).
+          const weights = lp.dual.slice(0, cuts.length).map(v => Math.max(0, v));
+          const total = weights.reduce((s, v) => s + v, 0);
+          let bound = null;
+          if (total > EPS) {
+            let intercept = 0, normalizedTotal = total;
+            const slopes = Array(n).fill(0);
+            function aggregate() {
+              intercept = 0; slopes.fill(0);
+              for (let k = 0; k < cuts.length; k++) {
+                const w = weights[k] / normalizedTotal;
+                intercept -= w * cuts[k].b;
+                for (let j = 0; j < n; j++) slopes[j] += w * cuts[k].a[j];
+              }
+            }
+            aggregate();
+            if (!finite(box) && slopes.some(v => v < 0)) {
+              // Repair with genuine nonnegative supporting slopes, never by
+              // rounding a negative recession coefficient up to zero.
+              for (let pass = 0; pass < 3 && slopes.some(v => v < 0); pass++) {
+                let changed = false;
+                for (let j = 0; j < n; j++) if (slopes[j] < 0) {
+                  let index = -1;
+                  for (let k = 0; k < cuts.length; k++) if (cuts[k].a[j] > 0 && cuts[k].a.every(v => v >= 0) &&
+                      (index < 0 || cuts[k].a[j] > cuts[index].a[j])) index = k;
+                  if (index >= 0) {
+                    const increment = normalizedTotal * Math.max(2e-14, -2 * slopes[j] / cuts[index].a[j]);
+                    weights[index] += increment; normalizedTotal += increment; changed = true;
+                  }
+                }
+                if (!changed) break;
+                aggregate();
+              }
+            }
+            if (!finite(box) && slopes.some(v => v < 0)) {
+              // A single nonnegative cut need not exist even when a strictly
+              // nonnegative convex combination does. Find a repair direction
+              // with a small auxiliary LP, then verify its actual slopes.
+              const scale = Math.max(...cuts.map(cut => Math.max(...cut.a.map(Math.abs))));
+              const active = Array.from({length: n}, (_, j) => j).filter(j => cuts.some(cut => cut.a[j] !== 0));
+              const negative = active.filter(j => slopes[j] < 0);
+              for (const targets of [active, negative]) {
+                if (!targets.length || !(scale > 0)) continue;
+                const targetSet = new Set(targets), count = cuts.length;
+                const repairA = active.map(j => cuts.map(cut => -cut.a[j] / scale).concat([targetSet.has(j) ? 1 : 0]));
+                const repairB = active.map(() => 0);
+                repairA.push(Array(count).fill(1).concat([0])); repairB.push(1);
+                const repairC = Array(count + 1).fill(0); repairC[count] = 1;
+                const repair = solveLP(repairA, repairB, repairC);
+                if (repair.status !== 'optimal' || !(repair.value > 1e-11)) continue;
+                const mix = repair.x.slice(0, count), mixTotal = mix.reduce((s, v) => s + v, 0);
+                if (!(mixTotal > 0)) continue;
+                for (let k = 0; k < count; k++) mix[k] /= mixTotal;
+                const mixSlopes = Array(n).fill(0);
+                for (let k = 0; k < count; k++) for (let j = 0; j < n; j++) mixSlopes[j] += mix[k] * cuts[k].a[j];
+                if (!mixSlopes.every(v => v >= 0) || !negative.every(j => mixSlopes[j] > 0)) continue;
+                const amount = normalizedTotal * Math.max(2e-13, ...negative.map(j => -2 * slopes[j] / mixSlopes[j]));
+                for (let k = 0; k < count; k++) weights[k] += amount * mix[k];
+                normalizedTotal = weights.reduce((s, v) => s + v, 0);
+                aggregate();
+                if (slopes.every(v => v >= 0)) break;
+              }
+            }
+            if (finite(box)) bound = intercept + box * slopes.reduce((s, v) => s + Math.min(0, v), 0);
+            else if (slopes.every(v => v >= 0)) bound = intercept;
+          }
+          return {status: lp.status, x: lp.x.slice(0, n), value: -lp.value, lowerBound: bound};
+        }
+        return lp;
+      }
+      const initial = observe(Array(n).fill(0));
+      addCuts(initial);
+      if (!cuts.length) {
+        const p = observe(Array(n).fill(Math.min(0.5, upper / 2)));
+        addCuts(p);
+      }
+      if (model.affine && covered.size === expressions.length) {
+        const lp = epigraph(upper);
+        if (lp.status === 'unbounded') return finish(best, {method: 'affine LP', certified: true, lowerBound: -Infinity,
+          status: 'unbounded', message: 'The affine minimax objective is unbounded below on the requested domain.'});
+        if (lp.status === 'optimal') {
+          const p = observe(lp.x);
+          const gap = finite(p.value) ? p.value - lp.value : Infinity;
+          const certified = finite(lp.lowerBound) && p.upperBound - lp.lowerBound <= tolerance * (1 + Math.abs(p.value));
+          return finish(best, {method: 'affine LP', certified, lowerBound: lp.lowerBound, iterations: 1,
+            status: certified ? 'optimal' : 'numerical_error', message: certified ? 'Global minimax gap verified by the affine epigraph linear program.' : 'The affine LP did not produce a reliable global lower-bound certificate.'});
+        }
+      }
+      if (cuts.length) {
+        let radius = finite(upper) ? upper : 1, expansions = 0, stalled = 0;
+        let lastLPStatus = '', failure = '';
+        for (iterations = 1; iterations <= maxIterations; iterations++) {
+          let lp = epigraph(upper);
+          lastLPStatus = lp.status;
+          let temporaryBox = false;
+          if (lp.status === 'optimal') {
+            if (finite(lp.lowerBound)) lowerBound = Math.max(lowerBound, lp.lowerBound);
+            if (best && best.upperBound - lowerBound <= tolerance * (1 + Math.abs(best.value)))
+              return finish(best, {method: 'convex cutting planes', certified: true, lowerBound, iterations,
+                status: 'optimal', message: 'Global minimax gap verified by supporting planes over the full requested domain.'});
+          } else if (lp.status === 'unbounded' && !finite(upper)) {
+            lp = epigraph(radius); temporaryBox = true;
+          } else {failure = 'The supporting-plane linear program could not be solved reliably.'; break;}
+          if (lp.status !== 'optimal') {failure = 'The temporary search linear program could not be solved reliably.'; break;}
+          const p = observe(lp.x);
+          if (!finite(p.value)) {failure = 'A candidate left the finite domain of an expression.'; break;}
+          if (!temporaryBox && finite(lp.lowerBound)) lowerBound = Math.max(lowerBound, lp.lowerBound);
+          if (best.upperBound - lowerBound <= tolerance * (1 + Math.abs(best.value)))
+            return finish(best, {method: 'convex cutting planes', certified: true, lowerBound, iterations,
+              status: 'optimal', message: 'Global minimax gap verified by supporting planes over the full requested domain.'});
+          const count = addCuts(p, lp.value + tolerance * 0.05);
+          stalled = count ? 0 : stalled + 1;
+          if (temporaryBox && (p.x.some(v => v >= radius * (1 - 1e-8)) || !count)) {
+            radius *= 4; expansions++;
+            if (expansions >= 16 || !finite(radius)) {failure = 'Search expanded repeatedly without a finite global certificate; the infimum may occur only at infinity or the objective may be unbounded.'; break;}
+          }
+          if (stalled >= 3) {failure = 'Supporting-plane refinement reached numerical precision without a reliable global gap certificate; a limiting infimum or numerical cancellation may be involved.'; break;}
+        }
+        // Only an LP on the actual domain can supply the final lower bound.
+        const finalLP = epigraph(upper);
+        if (finalLP.status === 'optimal' && finite(finalLP.lowerBound)) lowerBound = Math.max(lowerBound, finalLP.lowerBound);
+        const certified = !!best && finite(lowerBound) && best.upperBound - lowerBound <= tolerance * (1 + Math.abs(best.value));
+        if (best) return finish(best, {method: 'convex cutting planes', certified, lowerBound: finite(lowerBound) ? lowerBound : null,
+          iterations: Math.min(iterations, maxIterations), status: certified ? 'optimal' : 'limit',
+          message: certified ? 'Global minimax gap verified by supporting planes over the full requested domain.' : failure || 'Iteration limit reached; the displayed point is an upper bound, with any available global lower bound shown separately.'});
+      }
+    }
+    return numerical();
+
+    function numerical() {
+      let best = null, iterations = 0;
+      const candidates = [], seenSeeds = new Set();
+      function observe(x, seed = false) {
+        const p = evaluate(x.map(v => clamp(v, upper)));
+        if (finite(p.value) && (!best || p.value < best.value)) best = p;
+        if (seed && finite(p.value)) {
+          const key = p.x.map(v => v.toPrecision(14)).join(',');
+          if (!seenSeeds.has(key)) {seenSeeds.add(key); candidates.push(p);}
+        }
+        return p;
+      }
+      const initialRadius = finite(upper) ? upper : 1;
+      observe(Array(n).fill(0), true);
+      for (const f of [0.125, 0.25, 0.5, 0.75, 1]) observe(Array(n).fill(initialRadius * f), true);
+      if (n <= 3) {
+        const steps = n === 1 ? 80 : n === 2 ? 20 : 8;
+        const x = Array(n).fill(0);
+        function grid(i) {
+          if (i === n) {observe(x, true); return;}
+          for (let k = 0; k <= steps; k++) {x[i] = initialRadius * k / steps; grid(i + 1);}
+        }
+        grid(0);
+      } else {
+        const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+        function halton(k, base) {let f = 1, s = 0; while (k) {f /= base; s += f * (k % base); k = Math.floor(k / base);} return s;}
+        for (let k = 1; k <= 180; k++) observe(primes.slice(0, n).map(p => initialRadius * halton(k, p)), true);
+      }
+      // Fixed samples and retaining every best observation make the initial
+      // search reproducible, including when redundant objective terms are added.
+      if (!finite(upper)) {
+        for (const radius of [2, 4, 16, 64, 256, 1024, 4096]) {
+          observe(Array(n).fill(radius), true);
+          for (let j = 0; j < n; j++) {const x = Array(n).fill(0); x[j] = radius; observe(x, true);}
+        }
+      }
+      candidates.sort((a, b) => a.value - b.value);
+      const starts = candidates.slice(0, Math.min(12, candidates.length));
+      // Include a spread of fixed starts as well as the strongest grid points.
+      for (const f of [0, 0.5, 1]) {const p = observe(Array(n).fill(initialRadius * f)); if (finite(p.value)) starts.push(p);}
+      for (const start of starts) nelderMead(start.x);
+      if (best) pattern(best.x);
+      if (!best) return finish(null, {method: 'numeric multistart', iterations, status: 'invalid', message: 'No finite objective value was found in the sampled domain.'});
+      return finish(best, {method: 'numeric multistart', iterations, status: 'heuristic',
+        message: finite(upper) ? 'Deterministic multistart numerical search; global optimality is not certified.' : 'Deterministic multistart numerical search on a nonnegative, unbounded domain; global optimality and behavior at infinity are not certified.'});
+
+      function nelderMead(start) {
+        const simplex = [observe(start)];
+        for (let j = 0; j < n; j++) {
+          const x = start.slice(), step = Math.max(0.03 * initialRadius, 0.1 * (1 + Math.abs(x[j])));
+          x[j] = finite(upper) && x[j] + step > upper ? Math.max(0, x[j] - step) : x[j] + step;
+          simplex.push(observe(x));
+        }
+        const limit = Math.min(1200, 120 + 80 * n);
+        for (let k = 0; k < limit; k++, iterations++) {
+          simplex.sort((a, b) => a.value - b.value);
+          const lo = simplex[0], hi = simplex[n];
+          if (!finite(lo.value)) return;
+          const diameter = Math.max(...simplex.map(p => Math.max(...p.x.map((v, j) => Math.abs(v - lo.x[j])))));
+          if (diameter < tolerance * (1 + Math.max(...lo.x)) && hi.value - lo.value < tolerance * (1 + Math.abs(lo.value))) break;
+          const center = Array(n).fill(0);
+          for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) center[j] += simplex[i].x[j] / n;
+          const reflected = observe(center.map((v, j) => v + (v - hi.x[j])));
+          if (reflected.value < lo.value) {
+            const expanded = observe(center.map((v, j) => v + 2 * (reflected.x[j] - v)));
+            simplex[n] = expanded.value < reflected.value ? expanded : reflected;
+          } else if (reflected.value < simplex[n - 1].value) simplex[n] = reflected;
+          else {
+            const outside = reflected.value < hi.value;
+            const contracted = observe(center.map((v, j) => v + 0.5 * ((outside ? reflected.x[j] : hi.x[j]) - v)));
+            if (contracted.value < (outside ? reflected.value : hi.value)) simplex[n] = contracted;
+            else for (let i = 1; i <= n; i++) simplex[i] = observe(simplex[i].x.map((v, j) => 0.5 * (v + lo.x[j])));
+          }
+        }
+      }
+      function pattern(start) {
+        let p = observe(start), step = Math.max(initialRadius / 20, 0.02 * (1 + Math.max(...start)));
+        for (let k = 0; k < 500 && step > tolerance; k++, iterations++) {
+          let next = p;
+          for (let j = 0; j < n; j++) for (const sign of [-1, 1]) {
+            const x = p.x.slice(); x[j] += sign * step;
+            const q = observe(x); if (q.value < next.value) next = q;
+          }
+          if (next.value < p.value) {p = next; step *= 1.1;} else step *= 0.5;
+        }
+      }
+    }
+  }
+  return {solve, solveLP};
+})();
+
+
+function runRegressionChecks() {
+  const started=Date.now();let checks=0;const groups=[];
+  const assert=(condition,message)=>{checks++;if(!condition)throw new Error(message);};
+  const near=(actual,expected,tol,message)=>assert(Math.abs(actual-expected)<=tol,message+': '+actual+' vs '+expected);
+  const reference=[
+    [[0,0,0],0],[[1,0,0],1],[[3,2,0],5],[[1,1,1],2.25],
+    [[1,.5,1],2],[[1,.25,1],2],[[1,.75,1],25/12],[[1,1,2],3.125],
+    [[1,1,5],6.05],[[1,.5,.5],1.5625],[[1,.8,.5],1.80625],[[1,2/3,2/5],5/3],
+    [[-1,2,3],5],[[0,-1,-2],0],[[2,2,2],4.5]
+  ];
+  for(const [args,expected] of reference)near(omega(...args),expected,2e-12,'Reference omega('+args+')');
+  groups.push('Reference exponents and zero/negative dimensions');
+  let state=20261020;const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+  for(let i=0;i<160;i++) {
+    const a=[random()*3,random()*3,random()*3], b=[random()*3,random()*3,random()*3],q=random(),scale=.1+random()*5;
+    const v=omega(...a);
+    near(omega(a[2],a[0],a[1]),v,2e-12,'Permutation symmetry');
+    near(omega(...a.map(x=>scale*x)),scale*v,1e-11,'Homogeneity');
+    assert(v+1e-11>=Math.max(a[0]+a[1],a[1]+a[2],a[0]+a[2]),'Size lower bound');
+    assert(v<=a.reduce((s,x)=>s+x,0)+1e-11,'Naive upper bound');
+    assert(omega(...a.map((x,j)=>q*x+(1-q)*b[j]))<=q*v+(1-q)*omega(...b)+1e-10,'Convexity');
+    const d=omegaDetail(...a);assert(omega(...b)+1e-10>=d.value+d.gradient.reduce((s,g,j)=>s+g*(b[j]-a[j]),0),'Supporting plane');
+  }
+  groups.push('960 symmetry, scaling, size and convexity checks');
+  const known=[
+    ['1+x\nomega(1,1,x)-x',1.5],
+    ['omega(1,1,1-h)+h\n3-h',2.5],
+    ['omega(1,1-x,1)\n2+x/2',2+(3-Math.sqrt(3))/12],
+    ['1-w+omega(1,1-x,w)\n1-w+omega(1,w,w)\n2+x/2',3-Math.sqrt(3)/2],
+    ['2+x\n4-x',3],['-2+x',-2],['(x-0.3)^2+(y-0.7)^2',0],['max(1+x,3-x)',2]
+  ];
+  const jksvTerms='2+b/2\n2+d\n3-2d-b\nz+omega(1,1-b,1)\n2-2d+omega(d,1-z-b,d)';
+  // Independently derived balance for JKSV26 Theorem 1.1 under this B;
+  // references/apsp-examples.txt records the formula and primary sources.
+  const jksvDelta=(16+Math.sqrt(3)-Math.sqrt(19+12*Math.sqrt(3)))/(4*(12+Math.sqrt(3)));
+  known.push([jksvTerms,2+jksvDelta]);
+  for(const [text,expected] of known) {
+    for(const upper of [1,Infinity]) {
+      const model=Expressions.parse(text),result=Optimizer.solve(model,{upper,tolerance:1e-9});
+      near(result.value,expected,2e-7,'Minimax '+text.replaceAll('\n',' ; '));
+      assert(result.certified,'Convex result has a certificate');
+      assert(result.lowerBound<=expected+1e-7,'Lower bound brackets reference');
+      near(result.value,Math.max(...model.expressions.map(e=>e.value(result.x))),1e-12,'Parameters attain displayed objective');
+    }
+  }
+  const original=known[3][0];
+  const a=Optimizer.solve(Expressions.parse(original),{upper:1,tolerance:1e-9});
+  const b=Optimizer.solve(Expressions.parse(original+'\n1-w+omega(1,w-x,w)'),{upper:1,tolerance:1e-9});
+  near(a.value,b.value,1e-7,'Adding a dominated term preserves the minimax optimum');
+  for(let i=0;i<100;i++) {
+    const x=random()*3,w=random()*3;
+    assert(1-w+omega(1,w-x,w)<=1-w+omega(1,w,w)+1e-12,'Pointwise domination');
+  }
+  groups.push('Exact minimax references; feasible parameters; dominated-term invariance');
+  const jksvModel=Expressions.parse(jksvTerms),jksv=Optimizer.solve(jksvModel,{upper:1,tolerance:1e-9});
+  const jksvPoint=Object.fromEntries(jksvModel.variables.map((name,i)=>[name,jksv.x[i]]));
+  assert(jksvPoint.d<jksvPoint.b&&jksvPoint.b+jksvPoint.z<=1,'JKSV26 optimum satisfies the source parameter relations');
+  const unbounded=Optimizer.solve(Expressions.parse('-x'));
+  assert(unbounded.status==='unbounded','Unbounded affine objective is detected');
+  const fixed=Optimizer.solve(Expressions.parse('1+x'),{upper:0});near(fixed.value,1,1e-12,'Zero-width parameter domain');
+  const large=Optimizer.solve(Expressions.parse('(x-3)^2'),{upper:Infinity});
+  near(large.value,0,1e-7,'Explicitly unbounded solver domain is not restricted to [0,1]');
+  const nonconvex=Optimizer.solve(Expressions.parse('(x-.2)^2*(x-.8)^2'),{upper:1});
+  assert(!nonconvex.certified,'Nonconvex result must not claim global certification');
+  const numeric=Optimizer.solve(Expressions.parse(known[2][0]),{upper:1,method:'numeric'});
+  near(numeric.value,known[2][1],1e-6,'Numeric mode reference');assert(!numeric.certified,'Numeric mode is labelled heuristic');
+  const asymptotic=Optimizer.solve(Expressions.parse('exp(-x)'),{tolerance:1e-9});
+  assert(!asymptotic.certified,'Asymptotic infimum is not labelled an attained minimum');
+  for (const input of ['omega(1,1,x)-x','omega(100000000*x,1,1)-100000000*x','omega(100000000,1,1)-100000000','y-1.0000000000001*x+1\nx-y']) {
+    const result=Optimizer.solve(Expressions.parse(input),{tolerance:1e-9});
+    assert(!result.certified,'Cancellation or uncertain recession cannot certify an optimum: '+input);
+  }
+  groups.push('Unbounded, fixed, nonconvex, asymptotic and cancellation cases');
+  const syntax=Expressions.parse('3(1-x)\n-x^2\n2^3^2\nω(1,1,1)');
+  near(syntax.expressions[0].value([.25]),2.25,1e-12,'Implicit multiplication');
+  near(syntax.expressions[1].value([.25]),-.0625,1e-12,'Unary precedence');
+  near(syntax.expressions[2].value([.25]),512,1e-12,'Right-associative powers');
+  for(const bad of ['omega(1,2)','1/0','unknown(1)','window.location','x=1','<script>','']) {
+    let rejected=false;try{Expressions.parse(bad);}catch(_){rejected=true;}assert(rejected,'Invalid input rejected: '+bad);
+  }
+  groups.push('Parser precedence, aliases and invalid-input handling');
+  const reusableTerms='omega(s,1-x,1)\n2+x/2';
+  for(const definition of ['0.5','1-x/2','1-x/3']) {
+    const defined=Expressions.parse(reusableTerms,'s = '+definition);
+    const expanded=Expressions.parse('omega(('+definition+'),1-x,1)\n2+x/2');
+    assert(defined.variables.join(',')==='x','Defined s is not an optimization variable');
+    for(const x of [0,.2,.7,1]) {
+      for(let j=0;j<2;j++) {
+        near(defined.expressions[j].value([x]),expanded.expressions[j].value([x]),1e-12,'Definition matches substitution');
+        near(defined.expressions[j].valueGradient([x]).gradient[0],expanded.expressions[j].valueGradient([x]).gradient[0],1e-12,'Definition chain rule');
+      }
+    }
+    const actual=Optimizer.solve(defined,{upper:1,tolerance:1e-9});
+    const expected=Optimizer.solve(expanded,{upper:1,tolerance:1e-9});
+    near(actual.value,expected.value,1e-8,'Definition minimax matches manual substitution');
+    assert(actual.certified,'Affine definitions preserve convex optimization');
+  }
+  const chained=Expressions.parse('s','s = 1-r\nr = x/2\nunused = z+1');
+  assert(chained.variables.join(',')==='x','Unused definitions do not introduce parameters');
+  near(chained.expressions[0].value([.4]),.8,1e-12,'Forward references in definitions');
+  assert(chained.definitions.map(d=>d.name).sort().join(',')==='r,s','Display transitive definitions only');
+  const fixedDefinitions=Expressions.parse('omega(s,1,1)','s = 0.5');
+  assert(fixedDefinitions.variables.length===0,'Fixed definitions remove free parameters');
+  near(Optimizer.solve(fixedDefinitions).value,2,1e-12,'Fixed-definition exponent');
+  for(const defs of ['s=s','s=t\nt=s','s=0*s','s=.5\ns=.7','omega=1','s=','s=x=1']) {
+    let rejected=false;try{Expressions.parse('s',defs);}catch(_){rejected=true;}
+    assert(rejected,'Invalid or circular definition rejected: '+defs);
+  }
+  groups.push('Fixed, dependent and chained definitions; substitution and minimax equivalence');
+  const termPreview=Expressions.parse('2 + x/(k+1)','k = 2').expressions[0];
+  assert(termPreview.substitutedSource==='2 + x/3','Displayed term folds fixed definitions');
+  assert(termPreview.source==='2 + x/(k+1)','Written term is preserved');
+  const previewParsed=Expressions.parse(termPreview.substitutedSource);
+  near(previewParsed.expressions[0].value([.75]),termPreview.value([.75]),1e-12,'Displayed substitution preserves the term value');
+  assert(Expressions.parse('2 + x/(k+1)','k = 3').expressions[0].substitutedSource==='2 + x/4','Displayed substitution updates after edits');
+  groups.push('Substituted term display and preservation of the written expression');
+  for(const [source,definitions,display] of [
+    ['s','s=2x','2x'],['s','s=x','x'],['s','s=1*x','x'],
+    ['(k+1)*x','','(k + 1)x'],['x*y','','x y'],
+    ['(x/2)*y','','(x/2)y'],['x/(2*y)','','x/(2y)'],
+    ['(1*x)^y','','x^y']
+  ]) {
+    const model=Expressions.parse(source,definitions),expression=model.expressions[0];
+    assert(expression.substitutedSource===display,'Clean product display: '+source);
+    assert(!expression.substitutedSource.includes('*'),'No multiplication asterisks in the main display');
+    const roundTrip=Expressions.parse(display),point=model.variables.map((_,i)=>.4+.1*i);
+    near(expression.value(point),roundTrip.expressions[0].value(point),1e-12,'Implicit product preserves evaluation');
+  }
+  for(const newline of ['\n','\r\n','\r']) {
+    const commented=Expressions.parse(['# comment only','1+s # cost','2-x # other cost'].join(newline),['# definitions','s=2x # reusable coefficient'].join(newline));
+    assert(commented.expressions.length===2&&commented.variables.join(',')==='x','Comments in both boxes across line endings');
+    assert(commented.expressions[0].substitutedSource==='1 + 2x','Comments do not leak into rendered terms');
+  }
+  groups.push('Clean implicit multiplication, identity factors, parentheses and # comments');
+  return {checks,milliseconds:Date.now()-started,text:checks+' checks passed in '+(Date.now()-started)+' ms.\n\n'+groups.map(g=>'✓ '+g).join('\n')+'\n\nReference minimax exponents:\n2.5 (Zwick APSP)\n2.207990538546891 (JKSV26 +2 APSP)\n2.105662432702594 (two terms)\n2.133974596215561 (three terms)'};
+}
+
+
+const EXAMPLES = [
+  {name:'Zwick’s APSP',description:'Directed unweighted graphs · exponent 2.5',terms:'# Zwick: directed unweighted APSP\nomega(1,1,1-h)+h\n3-h',upper:1},
+  {name:'JKSV26 +2 APSP',description:'Main five-term bound · exponent ≈ 2.208',terms:'# JKSV26, Theorem 1.1: randomized +2 APSP\n# D = n^b, cluster size = n^d, q = n^z\n# Additional conditions: d < b, b+z <= 1 (not enforced).\n2+b/2\n2+d\n3-2d-b\nz+omega(1,1-b,1)\n2-2d+omega(d,1-z-b,d)',upper:1},
+  {name:'Reusable definitions',description:'Define s = 1−x/2 once; optimize x',terms:'omega(s,1-x,1)\n2+x/2',definitions:'s = 1-x/2',upper:1}
+];
+const SAVED_STATE_KEY='complexity-term-balancer:state:v1';
+function toggleLineComments(text, selectionStart, selectionEnd) {
+  const lines=[];
+  let offset=0;
+  while(offset<=text.length) {
+    const match=/\r\n|\r|\n/g;match.lastIndex=offset;
+    const newline=match.exec(text),end=newline?newline.index:text.length;
+    lines.push({start:offset,end,text:text.slice(offset,end)});
+    if(!newline) break;
+    offset=end+newline[0].length;
+  }
+  const lastPosition=selectionEnd>selectionStart?selectionEnd-1:selectionStart;
+  let first=0,last=0;
+  for(let i=0;i<lines.length;i++) {
+    if(lines[i].start<=selectionStart) first=i;
+    if(lines[i].start<=lastPosition) last=i;
+  }
+  const selected=lines.slice(first,last+1),nonblank=selected.filter(line=>line.text.trim());
+  // Leave blank separators alone; an entirely blank selection can still be commented.
+  const targets=nonblank.length?nonblank:selected;
+  const uncomment=targets.every(line=>/^[^\S\r\n]*#/.test(line.text));
+  const edits=targets.map(line=>{
+    const indent=line.text.match(/^[^\S\r\n]*/)[0].length;
+    return {at:line.start+indent,remove:uncomment?(line.text[indent+1]===' '?2:1):0,insert:uncomment?'':'# '};
+  });
+  const rangeStart=lines[first].start,rangeEnd=lines[last].end;
+  let replacement='',previous=rangeStart;
+  for(const edit of edits) {
+    replacement+=text.slice(previous,edit.at)+edit.insert;
+    previous=edit.at+edit.remove;
+  }
+  replacement+=text.slice(previous,rangeEnd);
+  function mapPosition(position) {
+    let shift=0;
+    for(const edit of edits) {
+      if(position<edit.at) break;
+      if(position<=edit.at+edit.remove) return edit.at+shift+edit.insert.length;
+      shift+=edit.insert.length-edit.remove;
+    }
+    return position+shift;
+  }
+  return {rangeStart,rangeEnd,replacement,start:mapPosition(selectionStart),end:mapPosition(selectionEnd)};
+}
+function initializeUI() {
+  const $=id=>document.getElementById(id);
+  const box=$('complexity'), definitions=$('definitions'), upper=$('upper'), warning=$('warning');
+  let timer,lastSavedState,linkStaysInAddress=false;
+  function saveState() {
+    try {
+      const state=JSON.stringify({version:1,terms:box.value,definitions:definitions.value,
+        method:$('algebraic').checked?'algebraic':'numeric',upper:upper.value});
+      if(state!==lastSavedState) {
+        window.localStorage.setItem(SAVED_STATE_KEY,state);
+        lastSavedState=state;
+      }
+      const message=linkStaysInAddress?
+        'Saved in this browser. Reopen the plain file to restore edits; this browser keeps the original direct link on reload.':
+        'Saved in this browser. Your latest inputs return on reload.';
+      if($('saveStatus').textContent!==message) $('saveStatus').textContent=message;
+      return true;
+    } catch(_) {
+      $('saveStatus').textContent='Local saving is unavailable in this browser. Use the direct link to keep your inputs.';
+      return false;
+    }
+  }
+  function restoreState() {
+    try {
+      const state=JSON.parse(window.localStorage.getItem(SAVED_STATE_KEY));
+      if(!state||Array.isArray(state)||state.version!==1||
+         typeof state.terms!=='string'||typeof state.definitions!=='string'||typeof state.upper!=='string'||
+         !['algebraic','numeric'].includes(state.method)) return;
+      box.value=state.terms;definitions.value=state.definitions;upper.value=state.upper;
+      $('algebraic').checked=state.method==='algebraic';$('numeric').checked=state.method==='numeric';
+    } catch(_) { /* Missing, damaged, or inaccessible storage leaves the defaults usable. */ }
+  }
+  function format(v,digits=10) { return Number.isFinite(v)?v.toFixed(digits).replace(/\.?0+$/,''):String(v); }
+  function clearResult() {
+    $('complexityValue').textContent='—'; $('complexityArg').replaceChildren();
+    $('definedArg').replaceChildren(); $('definedValues').hidden=true;
+    $('termBody').replaceChildren(); $('termTable').hidden=true; $('activeHint').hidden=true;
+    $('termViewHint').hidden=true;
+    $('certificate').textContent=''; $('elapsed').textContent='';
+  }
+  function directLink() {
+    const url=new URL(window.location.href); url.search=''; url.hash='';
+    url.searchParams.set('terms',box.value); url.searchParams.set('a',$('algebraic').checked?'1':'0');
+    if(definitions.value.trim()!=='') url.searchParams.set('defs',definitions.value);
+    // Explicitly preserve a cleared (unbounded) field as upper=.
+    url.searchParams.set('upper',upper.value.trim());
+    $('copybox').value=url.href;
+  }
+  function balance() {
+    saveState();clearTimeout(timer); clearResult(); directLink(); $('result').setAttribute('aria-busy','true');
+    const start=performance.now();
+    try {
+      const cap=upper.value.trim()===''?Infinity:Number(upper.value);
+      if(Number.isNaN(cap)||cap<0||(!Number.isFinite(cap)&&upper.value.trim()!=='')) throw new Error('The upper bound must be a finite nonnegative number, or blank.');
+      const model=Expressions.parse(box.value,definitions.value);
+      const method=$('algebraic').checked?'algebraic':'numeric';
+      const result=Optimizer.solve(model,{method,upper:cap,tolerance:1e-9});
+      if(!Number.isFinite(result.value)||result.status==='invalid'||result.status==='unbounded') {
+        warning.className='status warn';
+        warning.textContent=result.message||'No finite minimum was returned.';
+        return;
+      }
+      const n=document.createElement('span'); n.textContent='n';
+      const sup=document.createElement('sup'); sup.textContent=format(result.value,10); n.append(sup);
+      $('complexityValue').replaceChildren(n);
+      for(let i=0;i<model.variables.length;i++) {
+        const chip=document.createElement('span'); chip.className='parameter';
+        chip.textContent=model.variables[i]+' = '+format(result.x[i],10); $('complexityArg').append(chip);
+      }
+      if(!model.variables.length) $('complexityArg').textContent='No free parameters.';
+      for(const definition of model.definitions) {
+        const chip=document.createElement('span'); chip.className='parameter';
+        chip.textContent=definition.name+' = '+format(definition.value(result.x),10);
+        $('definedArg').append(chip);
+      }
+      $('definedValues').hidden=model.definitions.length===0;
+      warning.className='status '+(result.certified?'good':'warn');
+      warning.textContent=result.certified?'Global minimax gap verified to numerical tolerance.':
+        (result.message||'Numerical candidate; global optimality is not certified.');
+      if(result.certified) {
+        $('certificate').textContent=Number.isFinite(result.lowerBound)?
+          'Lower bound '+format(result.lowerBound,11)+' · candidate exponent '+format(result.value,11)+' · gap '+Math.max(0,result.gap??(result.value-result.lowerBound)).toExponential(2)+'.':
+          'Constant expression: direct evaluation.';
+      } else {
+        $('certificate').textContent=(method==='algebraic'&&!model.convex?'This expression uses the numerical fallback. ':'')+
+          'Candidate values are approximate. '+(Number.isFinite(result.lowerBound)?'Current lower bound: '+format(result.lowerBound,10)+'.':'');
+      }
+      let showsSubstitutions=false;
+      const normalizeTerm=text=>text.replace(/\s+/g,'').replace(/ω/g,'omega').replace(/\*\*/g,'^');
+      for(let i=0;i<model.expressions.length;i++) {
+        const tr=document.createElement('tr'),td=document.createElement('td'),value=document.createElement('td'),code=document.createElement('code');
+        const expression=model.expressions[i];
+        code.className='term-main';
+        code.textContent=expression.substitutedSource;td.append(code);
+        if(expression.substitutionTruncated) {
+          const note=document.createElement('span');note.className='term-original';
+          note.textContent='Expansion too long to display; see variable definitions.';td.append(note);
+        } else if(normalizeTerm(expression.source)!==normalizeTerm(expression.substitutedSource)) {
+          const original=document.createElement('code');original.className='term-original';
+          original.textContent='('+expression.source+')';td.append(original);
+          showsSubstitutions=true;
+        }
+        value.textContent=format(result.values[i],10);
+        if(Math.abs(result.values[i]-result.value)<=1e-7*(1+Math.abs(result.value))) {
+          tr.className='active';const dot=document.createElement('span'); dot.className='dot';dot.textContent='●';value.append(dot);
+        }
+        tr.append(td,value);$('termBody').append(tr);
+      }
+      $('termTable').hidden=false; $('activeHint').hidden=false;
+      $('termViewHint').hidden=!showsSubstitutions;
+    } catch(error) {
+      clearResult();
+      warning.className='status error'; warning.textContent=error.message||String(error);
+    } finally {
+      $('elapsed').textContent=Math.round(performance.now()-start)+' ms';
+      $('result').setAttribute('aria-busy','false');
+    }
+  }
+  function queue() {
+    // Save the draft immediately, even when it is incomplete or reload happens
+    // before the debounced calculation. Programmatic comment edits use this too.
+    saveState();
+    clearTimeout(timer); warning.className='status';warning.textContent='Updating…';
+    timer=setTimeout(balance,300);
+  }
+  box.addEventListener('input',queue);definitions.addEventListener('input',queue);upper.addEventListener('input',queue);
+  $('algebraic').addEventListener('change',balance);$('numeric').addEventListener('change',balance);
+  $('copybox').addEventListener('click',()=> $('copybox').select());
+  for(const editor of [box,definitions]) editor.addEventListener('keydown',event=>{
+    if(event.isComposing||event.keyCode===229) return;
+    if((event.ctrlKey||event.metaKey)&&!event.altKey&&!event.shiftKey&&
+       (event.key==='/'||event.code==='Slash')) {
+      event.preventDefault();
+      if(event.repeat) return;
+      const edit=toggleLineComments(editor.value,editor.selectionStart,editor.selectionEnd);
+      const direction=editor.selectionDirection,scrollTop=editor.scrollTop,scrollLeft=editor.scrollLeft;
+      editor.setRangeText(edit.replacement,edit.rangeStart,edit.rangeEnd,'preserve');
+      editor.setSelectionRange(edit.start,edit.end,direction);
+      editor.scrollTop=scrollTop;editor.scrollLeft=scrollLeft;
+      queue();
+    } else if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)) {
+      event.preventDefault();balance();
+    }
+  });
+  EXAMPLES.forEach(example=>{
+    const button=document.createElement('button');button.type='button';button.className='example';
+    button.textContent=example.name;const small=document.createElement('small');small.textContent=example.description;button.append(small);
+    button.addEventListener('click',()=>{box.value=example.terms;definitions.value=example.definitions??'';upper.value=example.upper??1;$('algebraic').checked=true;balance();});
+    $('examples').append(button);
+  });
+  $('testButton').addEventListener('click',()=>{
+    $('testButton').disabled=true;$('testResults').textContent='Running…';
+    setTimeout(()=>{try {const result=runRegressionChecks();$('testResults').textContent=result.text;}catch(error){$('testResults').textContent='FAIL: '+error.message;}finally{$('testButton').disabled=false;}},20);
+  });
+  try {
+    const params=new URLSearchParams(window.location.search);
+    const configKeys=['terms','defs','a','upper'];
+    const fromLink=configKeys.some(key=>params.has(key));
+    // A link is a complete configuration: omitted fields use form defaults,
+    // rather than inheriting unrelated saved definitions or bounds.
+    if(!fromLink) restoreState();
+    if(params.has('terms')) box.value=params.get('terms');
+    if(params.has('defs')) definitions.value=params.get('defs');
+    if(params.has('a')) {$('algebraic').checked=params.get('a')!=='0';$('numeric').checked=params.get('a')==='0';}
+    if(params.has('upper')) upper.value=params.get('upper');
+    if(fromLink&&saveState()) {
+      // Consume the configuration once so a reload after editing the linked
+      // problem restores the latest draft. The direct-link box retains all fields.
+      try {
+        const url=new URL(window.location.href);
+        for(const key of configKeys) url.searchParams.delete(key);
+        window.history.replaceState(window.history.state,'',url.href);
+      } catch(_) { linkStaysInAddress=true; }
+    }
+  } catch(_) { /* The calculator still works if a malformed link is supplied. */ }
+  window.addEventListener('pagehide',saveState);
+  balance();
+}
+if(typeof document!=='undefined') initializeUI();
+
+</script>
+</body>
+</html>

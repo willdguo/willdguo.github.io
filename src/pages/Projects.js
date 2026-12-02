@@ -8,6 +8,7 @@ import multicalibpaper from '../files/Multicalib_CIS6200.pdf'
 import stat9310paper from "../files/STAT_9310_Project.pdf"
 import multicalibthumb from '../images/multicalib_thumb.png'
 import stat9310thumb from "../images/stat9310_thumb.png"
+import complexitythumb from "../images/complexity_balancer.png"
 
 function Projects() {
 
@@ -39,21 +40,29 @@ function Projects() {
     //     "id": "4",
     // },
     {
-        "title": "STAT 9310 Final Project",
-        "img": stat9310thumb,
-        "desc": "Final project for STAT 9310: Stochastic Processes",
-        "link": stat9310paper,
-        "date": "Apr 2025",
-        "id": "5",
+        "title": "Matrix Mult. Runtime Balancer",
+        "img": complexitythumb,
+        "desc": "Updated version of van Den Brand's complexity balancer.",
+        "link": "/tools/complexity.html",
+        "date": "Oct 2026",
+        "id": "6",
     },
-    {
-        "title": "CIS 6200 Final Project",
-        "img": multicalibthumb,
-        "desc": "Final project for CIS 6200: Conditional Learning",
-        "link": multicalibpaper,
-        "date": "Dec 2024",
-        "id": "4",
-    },
+    // {
+    //     "title": "STAT 9310 Final Project",
+    //     "img": stat9310thumb,
+    //     "desc": "Final project for STAT 9310: Stochastic Processes",
+    //     "link": stat9310paper,
+    //     "date": "Apr 2025",
+    //     "id": "5",
+    // },
+    // {
+    //     "title": "CIS 6200 Final Project",
+    //     "img": multicalibthumb,
+    //     "desc": "Final project for CIS 6200: Conditional Learning",
+    //     "link": multicalibpaper,
+    //     "date": "Dec 2024",
+    //     "id": "4",
+    // },
     {
         "title": "OHQ",
         "img": ohq,
