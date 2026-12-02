@@ -122,7 +122,7 @@ function Bio() {
           </div>
         </div>
 
-        <RandomWalkBackground />
+        {/* <RandomWalkBackground /> */}
       </div>
     )
 }
