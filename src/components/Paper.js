@@ -24,7 +24,7 @@ export default function Paper({ paper }) {
       )}
       <div className="resources">
         {resources.map(([label, href, Icon]) => href && (
-          <SiteLink key={label} href={href}>
+          <SiteLink key={label} href={href} openInNewTab={href === paper.slides}>
             <Icon aria-hidden="true" />
             {label}
             <span className="destination" aria-hidden="true">{destination(href)}</span>

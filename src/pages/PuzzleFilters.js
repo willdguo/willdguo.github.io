@@ -21,7 +21,7 @@ export function Search({ query, change, input }) {
 }
 
 export function Sidebar({ active, switchTo, results, difficulty, changeDifficulty,
-  unsolved, toggleUnsolved, solved, surprise }) {
+  unsolved, toggleUnsolved, solved, surprise, children }) {
   return (
     <aside className="puzzle-sidebar">
       <ProgressWheel solved={solved} />
@@ -33,6 +33,7 @@ export function Sidebar({ active, switchTo, results, difficulty, changeDifficult
           </button>
         ))}
       </div>
+      {children}
       <h2>Difficulty</h2>
       <div className="levels" role="group" aria-label="Difficulty">
         {Object.entries(levels).map(([key, label]) => (

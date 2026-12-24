@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { FiFileText, FiMaximize2, FiX } from 'react-icons/fi';
+import { FiMaximize2, FiX } from 'react-icons/fi';
 import { PiGithubLogo } from 'react-icons/pi';
 import projects from '../data/projects';
 import Title from '../components/Title';
@@ -65,10 +65,6 @@ function ProjectList({ items }) {
               <SiteLink href={project.github}>
                 <PiGithubLogo aria-hidden="true" /> GitHub
                 <span className="destination" aria-hidden="true">github.com</span>
-              </SiteLink>
-              <SiteLink href={project.link} openInNewTab>
-                <FiFileText aria-hidden="true" /> PDF
-                <span className="destination" aria-hidden="true">Full paper</span>
               </SiteLink>
             </div>
           )}

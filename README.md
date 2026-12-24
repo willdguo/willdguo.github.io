@@ -15,9 +15,10 @@ Responsive research website built with React and deployed to GitHub Pages.
 
 - `npm start` starts the development server.
 - Each visit to Projects starts random walks in the side margins. One walk has probability 59.5%, two have 38.5%, and three have 1%. The remaining 1% is split between four or more walks, halving at each count. After 100 steps the tail retracts in sync with the growing head. Motion pauses in hidden tabs and when reduced motion is enabled.
-- External websites, the Quartz notes and project PDFs open in new tabs. Local pages, section links and publication slides open in the current tab.
+- External websites, the Quartz notes, project PDFs and publication slides open in new tabs. Local pages and section links open in the current tab.
 - Home includes the bio, news, publications and teaching. Projects includes category filters and an expandable gallery. Puzzles supports search and filtering by difficulty.
 - Open `/puzzles?set=lateral` for lateral thinking or `/puzzles` for mathematical puzzles. The sidebar filters each collection, selects a random matching puzzle, and tracks solved IDs locally.
+- Compare the four lateral layouts at `/puzzles?set=lateral&chat=c1` through `c4`. The switcher keeps drafts and history for each puzzle while the player is open. Practice replies come from `src/pages/previewHost.js`. They cover a small set of sample questions and solution keywords. No messages leave the browser.
 - The progress gauge counts both collections independently of the active filters. The outer band shows difficulty and the inner band shows collection.
 - The F4 reading guide is retained in `src/components/Section.js`. Uncomment the Trail import and element on either page to restore it, plus the sections list on Home.
 - `npm test` runs the test suite.

@@ -104,16 +104,20 @@ test('Projects keeps the dated notes link separate from previews and opens Quart
   expect(screen.queryByRole('button', { name: /Preview NETS/ })).toBeNull();
   screen.getByRole('heading', { name: 'Course projects' });
   screen.getByRole('link', { name: 'Online regret minimization' });
+  const finding = screen.getByRole('link', { name: 'Levine Hat Problem' });
+  expect(finding.pathname).toMatch(/\.pdf$/);
+  expect(within(finding.closest('li')).getAllByRole('link').map(link => link.href))
+    .toEqual([finding.href, 'https://github.com/willdguo/levine_hat_problem']);
   fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
   screen.getByRole('heading', { name: 'William Guo' });
 });
 
-test.each(['/', '/projects', '/puzzles'])('external sites and project PDFs open in new tabs on %s', async path => {
+test.each(['/', '/projects', '/puzzles'])('external sites, project PDFs and slides open in new tabs on %s', async path => {
   open(path);
   await screen.findByRole('heading', { level: 1 });
   for (const link of screen.getAllByRole('link')) {
     if ((link.protocol === 'https:' && link.origin !== window.location.origin) ||
-        (path === '/projects' && link.pathname.endsWith('.pdf'))) {
+        link.pathname.endsWith('.pdf')) {
       expect(link.target).toBe('_blank');
       expect(link.relList.contains('noopener')).toBe(true);
     } else {
@@ -145,12 +149,12 @@ test('the sidebar keeps search and difficulty across collections and restricts r
   fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
   expect(search.value).toBe('pelican');
   expect(screen.getByRole('button', { name: 'Hard' }).getAttribute('aria-pressed')).toBe('true');
-  expect(screen.getAllByRole('row')).toHaveLength(1);
+  expect(screen.getAllByRole('option')).toHaveLength(1);
   fireEvent.click(screen.getByRole('button', { name: 'Random puzzle' }));
-  expect(document.activeElement.id).toBe('puzzle-2');
-  expect(document.activeElement.classList.contains('selected-puzzle')).toBe(true);
+  expect(screen.getByRole('article').id).toBe('puzzle-2');
+  expect(screen.getByRole('article').classList.contains('chosen')).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
-  expect(screen.getAllByRole('row')).toHaveLength(7);
+  expect(screen.getAllByRole('option')).toHaveLength(7);
 });
 
 test('overall progress covers both collections even when filtered to one unsolved puzzle', async () => {
@@ -159,10 +163,11 @@ test('overall progress covers both collections even when filtered to one unsolve
     await screen.findByRole('searchbox');
     fireEvent.click(screen.getByRole('button', { name: 'Solved Heptominoes' }));
     fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
+    fireEvent.change(screen.getByLabelText('Choose a puzzle'), { target: { value: '24' } });
     fireEvent.click(screen.getByRole('button', { name: 'Solved Gunpoint' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Unsolved only' }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'hotel' } });
-    expect(container.querySelectorAll('.puzzle')).toHaveLength(1);
+    expect(screen.getAllByRole('option')).toHaveLength(1);
     screen.getByText('2 of 27 puzzles solved overall');
     screen.getByText('25 left');
     const wheel = container.querySelector('.progress-wheel');
@@ -175,16 +180,48 @@ test('overall progress covers both collections even when filtered to one unsolve
 
 test('the lateral puzzle opens with its statement only, and hints never reveal the answer', async () => {
   open('/puzzles#puzzle-31');
-  const game = await screen.findByRole('row', { name: /He could not go home/ });
+  const game = await screen.findByRole('article');
+  expect(game.id).toBe('puzzle-31');
   const row = within(game);
   expect(game.textContent).not.toMatch(/baseball|catcher/i);
-  fireEvent.click(row.getByRole('button', { name: 'Hint' }));
-  expect(row.getAllByRole('listitem')).toHaveLength(1);
-  fireEvent.click(row.getByRole('button', { name: 'Next hint' }));
-  expect(row.getAllByRole('listitem')).toHaveLength(2);
+  fireEvent.click(row.getByRole('button', { name: /^Hint/ }));
+  fireEvent.click(row.getByRole('button', { name: /^Next hint/ }));
+  expect(row.getByRole('log').querySelectorAll('.clue')).toHaveLength(2);
   expect(game.textContent).not.toMatch(/baseball|catcher/i);
-  fireEvent.click(row.getByRole('button', { name: 'Answer' }));
+  fireEvent.click(row.getByRole('button', { name: 'Give up' }));
+  expect(game.textContent).not.toMatch(/baseball|catcher/i);
+  fireEvent.click(row.getByRole('button', { name: 'Show answer' }));
   expect(game.textContent).toMatch(/baseball/);
+});
+
+test('the cabin practice round preserves history across layouts and separates guesses from questions', async () => {
+  open('/puzzles?set=lateral&chat=c1');
+  const scene = await screen.findByRole('article', { name: 'A Cabin on a Mountain' });
+  const round = within(scene);
+  fireEvent.change(round.getByRole('textbox', { name: 'Your question' }), { target: { value: 'Was it a plane crash?' } });
+  fireEvent.click(round.getByRole('button', { name: 'Ask' }));
+  within(round.getByRole('log')).getByText('Yes');
+  expect(round.queryByText(/passenger cabin/)).toBeNull();
+  fireEvent.click(screen.getByRole('radio', { name: /Notebook/ }));
+  within(round.getByRole('log')).getByText('Yes');
+  fireEvent.click(round.getByRole('button', { name: 'Solve it' }));
+  fireEvent.change(round.getByRole('textbox', { name: 'Your solution' }), { target: { value: 'A plane crashed.' } });
+  fireEvent.click(round.getByRole('button', { name: 'Submit solution' }));
+  round.getByText(/Solved!/);
+  screen.getByText('0 of 27 puzzles solved overall');
+});
+
+test('the lateral draft survives filtering to zero results or switching collections', async () => {
+  open('/puzzles?set=lateral&chat=c2');
+  const question = () => screen.getByRole('textbox', { name: 'Your question' });
+  const search = await screen.findByRole('searchbox');
+  fireEvent.change(question(), { target: { value: 'Was it an accident?' } });
+  fireEvent.change(search, { target: { value: 'no-match-for-this' } });
+  expect(screen.queryByRole('article')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  fireEvent.click(screen.getByRole('button', { name: /Mathematical Puzzles/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
+  expect(question().value).toBe('Was it an accident?');
 });
 
 test.each([
