@@ -12,7 +12,8 @@ Responsive research website built with React and deployed to GitHub Pages.
 ## Local development
 
 - `npm start` starts the development server.
-- The local preview compares G1 (Proof) with H1 (Dates), H2 (Rules), H3 (Copy), and H4 (Labels). Append `?compare=g1` or `?compare=h1` through `?compare=h4` to either page. The normal production URL hides the controls.
+- The local preview compares the merged site with I1 (Cite), I2 (Filter), I3 (Gallery), and I4 (Print). Append `?compare=base` or `?compare=i1` through `?compare=i4` to either page. The normal production URL hides the controls.
+- Each visit to Projects starts one to three random walks in the side margins. The probabilities are 98%, 1.98%, and 0.02%, giving a mean of 1.0202. Each walk settles after 4.5 seconds. Reduced motion disables the animation.
 - New tabs are reserved for external websites and the Quartz notes. Local pages, anchored sections, and bundled documents open in the current tab.
 - Home includes the bio, news, publications and teaching. Projects includes notes, course projects, software and writing. Earlier page URLs redirect to the corresponding content.
 - The F4 reading guide is retained in `src/components/Section.js`. Uncomment the Trail import and element on either page to restore it, plus the sections list on Home.

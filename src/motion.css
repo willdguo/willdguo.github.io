@@ -152,7 +152,6 @@ main > h1 .type-name { font-family: ui-monospace, Menlo, monospace; font-size: .
 }
 .preview.above { bottom: 100%; top: auto; transform-origin: bottom left; }
 .preview img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: cover; object-position: top; }
-.citation { display: block; padding: .45rem; font: 400 .98rem/1.5 var(--display); }
 
 /* Trail — a compact reading guide, with motion tied to the reader's position. */
 .trail {
@@ -200,11 +199,11 @@ main > .trail a[aria-current] { background: var(--tint); }
   .trail::after { transition: transform .18s ease-in-out; }
 }
 
-/* H1 — a fine rule joins dates without highlighting the full row. */
-[data-motion="h1"] .news ul,
-[data-motion="h1"] .courses { padding-left: 1rem; }
-[data-motion="h1"] :is(.news, .courses) li { position: relative; }
-[data-motion="h1"] :is(.news, .courses) li::before {
+/* Timelines */
+.news ul,
+.courses { padding-left: 1rem; }
+:is(.news, .courses) li { position: relative; }
+:is(.news, .courses) li::before {
   content: "";
   position: absolute;
   top: .56rem;
@@ -214,7 +213,7 @@ main > .trail a[aria-current] { background: var(--tint); }
   border: 1px solid #768d86;
   border-radius: 50%;
 }
-[data-motion="h1"] :is(.news, .courses) li:not(:last-child)::after {
+:is(.news, .courses) li:not(:last-child)::after {
   content: "";
   position: absolute;
   top: calc(.56rem + 7px);
@@ -222,49 +221,25 @@ main > .trail a[aria-current] { background: var(--tint); }
   height: calc(100% + .65rem - 7px);
   border-left: 1px solid var(--line);
 }
-[data-motion="h1"] .project-heading > .meta { font: .84rem/1.8 ui-monospace, Menlo, monospace; }
+.project-heading > .meta { font: .84rem/1.8 ui-monospace, Menlo, monospace; }
 @media (min-width: 701px) {
-  [data-motion="h1"] :is(.news, .courses) li { grid-template-columns: calc(var(--date) - 1rem) 1fr; }
-  [data-motion="h1"] .projects li { display: grid; grid-template-columns: 6.1rem minmax(0, 1fr); gap: 0 1rem; }
-  [data-motion="h1"] .project-heading { display: contents; }
-  [data-motion="h1"] .project-heading > .meta { grid-area: 1 / 1; }
-  [data-motion="h1"] :is(.project-title, .projects li > .meta, .projects p) { grid-column: 2; }
+  :is(.news, .courses) li { grid-template-columns: calc(var(--date) - 1rem) 1fr; }
+  .projects li { display: grid; grid-template-columns: 6.1rem minmax(0, 1fr); gap: 0 1rem; }
+  .project-heading { display: contents; }
+  .project-heading > .meta { grid-area: 1 / 1; }
+  :is(.project-title, .projects li > .meta, .projects p) { grid-column: 2; }
 }
 
-/* H2 — keep the divider at the same height as the section title. */
-[data-motion="h2"] .row { border-top: 0; }
-[data-motion="h2"] .row h2 { display: flex; align-items: center; }
-[data-motion="h2"] .row h2::after {
+/* Inset section dividers on Home only. */
+.home-content .row { border-top: 0; padding-block: .65rem .95rem; }
+.home-content .row h2 { display: flex; align-items: center; }
+.home-content .row h2::after {
   content: "";
   flex: 1;
   border-top: 1px solid var(--line);
   margin-left: .9rem;
 }
-[data-motion="h2"] .home-content .row { padding-block: .65rem .95rem; }
-[data-motion="h2"] main > .row { padding-block: .6rem 1.6rem; }
-@media (min-width: 701px) {
-  [data-motion="h2"] main > .row h2 { margin-right: calc(-1 * var(--gap) + 1rem); }
-}
-
-/* H3 — small, explicit clipboard controls. */
-.copy {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  flex: none;
-  padding: 0;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 1rem;
-}
-.copy:is(:hover, :focus-visible) { color: var(--accent); background: var(--tint); }
-.copy [role="status"]:not(:empty), .destination {
+.destination {
   position: absolute;
   z-index: 4;
   bottom: calc(100% + .35rem);
@@ -276,10 +251,10 @@ main > .trail a[aria-current] { background: var(--tint); }
   padding: .2rem .55rem;
   pointer-events: none;
 }
-.copy [role="status"] { right: 0; }
 
-/* H4 — show the destination beside the control that has focus. */
-[data-motion="h4"] :is(.profile-links, .resources) a { position: relative; }
+
+/* Link destinations */
+:is(.profile-links, .resources) a { position: relative; }
 .destination { display: none; }
 a:is(:hover, :focus-visible) .destination { display: block; }
 .resources a .destination { top: calc(100% + .2rem); bottom: auto; }
@@ -289,5 +264,86 @@ a:is(:hover, :focus-visible) .destination { display: block; }
 .resources a:last-child .destination { right: 0; }
 @media (max-width: 700px) {
   .profile .profile-links a:last-child .destination { right: auto; }
-  [data-motion="h1"] .courses li + li { margin-top: .65rem; }
+}
+
+/* Optional features for this round. */
+.row[hidden] { display: none; }
+.filters { display: flex; flex-wrap: wrap; gap: .3rem; margin: -.7rem 0 1.55rem; }
+.filters button, .print-page, .gallery-heading button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .7rem;
+  border: none;
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+}
+.filters button:hover, .print-page:hover, .gallery-heading button:hover { background: var(--tint); }
+.filters [aria-pressed="true"] { color: var(--paper); background: var(--accent); }
+.print-page { margin-left: auto; align-self: center; }
+.thumbnail {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  padding: 0;
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+}
+.thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.thumbnail svg { position: absolute; right: .25rem; bottom: .25rem; padding: .3rem; background: var(--paper); color: var(--accent); border-radius: .25rem; font-size: 1.5rem; }
+.thumbnail:hover { border-color: var(--accent); }
+@media (min-width: 901px) {
+  .projects li.with-image { grid-template-columns: 6.1rem minmax(0, 1fr) 8.75rem; }
+  .thumbnail { grid-column: 3; grid-row: 1 / span 3; align-self: start; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .thumbnail { grid-column: 2; }
+}
+@media (max-width: 900px) {
+  .thumbnail { margin-top: .7rem; }
+}
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: .5rem;
+  max-width: 92vw;
+  max-height: 92vh;
+  background: var(--paper);
+}
+dialog::backdrop { background: #0c1d1bd6; }
+.gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; }
+.gallery-heading button { font-size: 1.2rem; }
+dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
+@media (max-width: 450px) {
+  nav:has(.print-page) { gap: .65rem; }
+  .print-page { font-size: .81rem; padding-inline: 0; }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  body { font-size: 10pt; }
+  body, .app-shell { background: white; }
+  .preview-bar, .skip-link, header, footer, .profile-links, .portrait,
+  .random-walk-layer, .peek button, .preview, .destination, main::after { display: none !important; }
+  .site { width: 100%; padding: 0; }
+  .home, .home .profile, main > .row { display: block; position: static; }
+  .type-name > span { animation: none !important; }
+  .type-name > span::after { display: none; }
+  main { padding-top: 0; }
+  .profile::after { content: "wig001@ucsd.edu"; display: block; margin: -.65rem 0 .75rem; }
+  .index-link { padding: 0; }
+  .row h2 { break-after: avoid; margin-bottom: .6rem; }
+  .row li, .paper { break-inside: avoid; }
+  .projects li + li { margin-top: .8rem; }
+  main > .row { padding-block: .85rem; }
+  .projects li { grid-template-columns: 6rem minmax(0, 1fr); }
 }

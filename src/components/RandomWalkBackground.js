@@ -1,56 +1,58 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './RandomWalkBackground.css';
 
-const STEP_SIZE = 48;
-const MAX_SEGMENTS = 90;
-const MAX_WALKS = 8;
+const STEPS = 60;
+const STEP_MS = 75;
 
-function colorFor(id) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return `hsl(${hash % 360} 58% 42%)`;
+// P(N >= 2) = .02, P(N >= 3) = .0002, P(N >= 4) = 0.
+export function walkCount(draw) {
+  if (draw < .0002) return 3;
+  if (draw < .02) return 2;
+  return 1;
 }
 
-function advance(walk) {
-  const [x, y] = walk.path[walk.path.length - 1].end;
-  const dx = (Math.random() - .5) * STEP_SIZE;
-  const dy = (Math.random() - .5) * STEP_SIZE;
-  const end = [
-    Math.max(0, Math.min(window.innerWidth, x + dx)),
-    Math.max(0, Math.min(window.innerHeight, y + dy)),
-  ];
-  const step = { start: [x, y], end, length: Math.hypot(dx, dy), index: walk.steps };
-  return { ...walk, steps: walk.steps + 1, path: [...walk.path.slice(1 - MAX_SEGMENTS), step] };
+function makeWalk(width, height) {
+  // Sample in the two outside gutters, even on phones with a narrow page margin.
+  const gutter = Math.max(width * .085, (width - 890) / 2 - 12);
+  const inset = gutter * (.15 + .7 * Math.random());
+  const start = [Math.random() < .5 ? inset : width - inset, height * (.16 + .72 * Math.random())];
+  const step = Math.min(42, width * .052);
+  const path = [];
+  let [x, y] = start;
+  for (let i = 0; i < STEPS; i++) {
+    const nx = Math.max(2, Math.min(width - 2, x + (Math.random() - .5) * step));
+    const ny = Math.max(2, Math.min(height - 2, y + (Math.random() - .5) * step));
+    path.push({ x, y, nx, ny });
+    x = nx;
+    y = ny;
+  }
+  return { start, path, hue: Math.floor(Math.random() * 360) };
 }
 
 export default function RandomWalkBackground() {
-  const [walkers, setWalkers] = useState([]);
-  const id = useRef(0);
-  const active = walkers.length > 0;
-
-  function launch({ clientX, clientY }) {
-    const point = [clientX, clientY];
-    const walk = {
-      id: `walk-${Date.now()}-${++id.current}`, steps: 1,
-      path: [{ start: point, end: point, length: 0, index: 0 }],
-    };
-    setWalkers(old => [...old.slice(1 - MAX_WALKS), walk]);
-  }
-
+  const [scene] = useState(() => {
+    const { innerWidth: width, innerHeight: height } = window;
+    const walks = Array.from({ length: walkCount(Math.random()) }, () => makeWalk(width, height));
+    return { width, height, walks };
+  });
+  const [reduced, setReduced] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
-    if (!active) return;
-    const interval = window.setInterval(() => setWalkers(old => old.map(advance)), 220);
-    return () => window.clearInterval(interval);
-  }, [active]);
-
+    const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!media) return;
+    const update = () => setReduced(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  if (reduced) return null;
   return (
-    <svg className="random-walk-layer" onClick={launch} aria-hidden="true">
-      {walkers.map(walk => (
-        <g key={walk.id} stroke={colorFor(walk.id)} strokeWidth="1.5">
-          {walk.path.map(({ start, end, length, index }) => (
-            <line className="draw-line" key={index}
-              x1={start[0]} y1={start[1]} x2={end[0]} y2={end[1]}
-              strokeDasharray={length} strokeDashoffset={length} />
+    <svg className="random-walk-layer" viewBox={`0 0 ${scene.width} ${scene.height}`}
+      preserveAspectRatio="none" aria-hidden="true">
+      {scene.walks.map(({ start, path, hue }, i) => (
+        <g key={i} color={`hsl(${hue} 52% 39%)`}>
+          <circle cx={start[0]} cy={start[1]} r="2.5" fill="currentColor" />
+          {path.map(({ x, y, nx, ny }, j) => (
+            <line className="draw-line" key={j} x1={x} y1={y} x2={nx} y2={ny}
+              pathLength="1" style={{ animationDelay: j * STEP_MS + 'ms', animationDuration: STEP_MS + 'ms' }} />
           ))}
         </g>
       ))}

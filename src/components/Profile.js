@@ -14,14 +14,13 @@ export function Portrait() {
   return <img className="portrait" src={portrait} alt="" width="184" height="206" />;
 }
 
-export function Profiles({ variant }) {
+export function Profiles() {
   return (
     <div className="profile-links">
       {profiles.map(({ label, href, icon: Icon }) => (
-        <SiteLink key={href} href={href} aria-label={label}
-          title={variant === 'h4' ? undefined : label}>
+        <SiteLink key={href} href={href} aria-label={label}>
           <Icon aria-hidden="true" />
-          {variant === 'h4' && <span className="destination" aria-hidden="true">{label.replace('Email ', '')}</span>}
+          <span className="destination" aria-hidden="true">{label.replace('Email ', '')}</span>
         </SiteLink>
       ))}
     </div>

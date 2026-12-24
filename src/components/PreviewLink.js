@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import SiteLink from './SiteLink';
 import { PiEye, PiX } from 'react-icons/pi';
 
-export default function PreviewLink({ href, label, children }) {
+export default function PreviewLink({ href, label, image }) {
   const [open, setOpen] = useState(false);
   const [above, setAbove] = useState(false);
   const anchor = useRef(null);
@@ -42,7 +42,9 @@ export default function PreviewLink({ href, label, children }) {
         aria-controls={open ? id : undefined} onClick={() => open ? setOpen(false) : show()}>
         {open ? <PiX aria-hidden="true" /> : <PiEye aria-hidden="true" />}
       </button>
-      {open && <span className={above ? 'preview above' : 'preview'} id={id}>{children}</span>}
+      {open && <span className={above ? 'preview above' : 'preview'} id={id}>
+        <img src={image} alt="" />
+      </span>}
     </span>
   );
 }

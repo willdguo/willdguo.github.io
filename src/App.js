@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { FiArrowLeft } from 'react-icons/fi';
+import { FiArrowLeft, FiPrinter } from 'react-icons/fi';
 import './App.css';
 import RandomWalkBackground from './components/RandomWalkBackground';
 import Home from './pages/Home';
@@ -30,8 +30,9 @@ function PagePosition() {
 export default function App() {
   const { pathname, search } = useLocation();
   const requested = new URLSearchParams(search).get('compare');
-  const variant = Object.hasOwn(variants, requested) ? requested : 'g1';
+  const variant = Object.hasOwn(variants, requested) ? requested : 'base';
   const [replay, setReplay] = useState(0);
+  const [visit, setVisit] = useState(0);
   const preview = process.env.NODE_ENV === 'development' || Object.hasOwn(variants, requested);
   const projects = /^\/projects\/?$/.test(pathname);
   return (
@@ -39,12 +40,22 @@ export default function App() {
       <button className="skip-link" onClick={() => document.getElementById('main-content').focus()}>Skip to content</button>
       {preview && <Comparison selected={variant} replay={() => setReplay(n => n + 1)} />}
       <PagePosition />
-      <RandomWalkBackground />
+      {projects && <RandomWalkBackground key={visit} />}
       <div className="site">
         <header>
           <nav aria-label="Primary navigation">
             <NavLink to={'/' + search} end>Home</NavLink>
-            <NavLink to={'/projects' + search}>Projects</NavLink>
+            <NavLink to={'/projects' + search} onClick={event => {
+              if (projects && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                setVisit(n => n + 1);
+                window.scrollTo(0, 0);
+              }
+            }}>Projects</NavLink>
+            {variant === 'i4' && (
+              <button type="button" className="print-page" onClick={() => window.print()}>
+                <FiPrinter aria-hidden="true" /> Print / Save PDF
+              </button>
+            )}
           </nav>
         </header>
         <main id="main-content" tabIndex={-1}>
@@ -62,7 +73,7 @@ export default function App() {
         </main>
         {projects && (
           <footer id="profiles">
-            <Profiles variant={variant} />
+            <Profiles />
             <Link className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
           </footer>
         )}

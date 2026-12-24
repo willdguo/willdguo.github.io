@@ -31,15 +31,15 @@ function News() {
 function Bio() {
   return (
     <div className="bio">
-      <p>I’m a first-year CS PhD student at UC San Diego, advised by{' '}
-        <SiteLink href="https://barnasaha.net/">Barna Saha</SiteLink>. I study randomized and approximation algorithms.</p>
-      <p>How much time or memory can we save if we allow a small error? I’m especially interested
-        in this question for streams of data and high-dimensional problems.</p>
-      <p>I studied computer science and statistics at Penn, where I worked with{' '}
-        <SiteLink href="https://sites.google.com/site/erikwaing/home?authuser=0">Erik Waingarten</SiteLink> on
-        algorithms for massive datasets. My earlier work involved stochastic processes and
-        learning in networks with <SiteLink href="https://sites.rutgers.edu/jie-gao/about/">Jie Gao</SiteLink> at DIMACS.</p>
-      <p>Outside research, I enjoy pickup soccer and volleyball, piano, and bouldering.</p>
+      <p>Hi! I'm William, a first year PhD student at UCSD advised by{' '}
+        <SiteLink href="https://barnasaha.net/">Barna Saha</SiteLink>. I'm broadly interested in theoretical computer science.
+        Previously, I completed a dual degree in computer science and statistics at Penn, and was fortunate enough to work with{' '}
+        <SiteLink href="https://sites.google.com/site/erikwaing/home?authuser=0">Erik Waingarten</SiteLink>,{' '}
+        <SiteLink href="https://sites.rutgers.edu/jie-gao/about/">Jie Gao</SiteLink>,{' '}
+        <SiteLink href="https://sites.google.com/view/guyeven/">Guy Even</SiteLink>, &amp;{' '}
+        <SiteLink href="https://danidorfman.com/">Dani Dorfman</SiteLink>.</p>
+      <p>Before discovering TCS, I was quite invested in the early-stage tech startup space.
+        Outside of research, I enjoy bouldering, pickup soccer, and playing the piano.</p>
     </div>
   );
 }
@@ -50,7 +50,7 @@ export default function Home({ variant, replay }) {
       <div className="profile">
         <Title variant={variant} replay={replay}>William Guo</Title>
         <Portrait />
-        <Profiles variant={variant} />
+        <Profiles />
         {/* F4, for longer pages: <Trail sections={sections} /> */}
       </div>
       <div className="home-content">

@@ -1,8 +1,6 @@
-import { FiBookOpen, FiCode, FiFileText, FiMonitor } from 'react-icons/fi';
+import { FiBookOpen, FiCode, FiDownload, FiFileText, FiMonitor } from 'react-icons/fi';
 import { SiArxiv } from 'react-icons/si';
 import SiteLink from './SiteLink';
-import PreviewLink from './PreviewLink';
-import Copy from './Copy';
 
 function destination(href) {
   const url = new URL(href, window.location.href);
@@ -13,18 +11,14 @@ export default function Paper({ paper, variant }) {
   const resources = [
     ['PDF', paper.pdf, FiFileText], ['arXiv', paper.arxiv, SiArxiv],
     [paper.slidesLabel || 'Slides', paper.slides, FiMonitor],
-    ['Code', paper.code, FiCode], ['BibTeX', paper.bibtex, FiBookOpen],
+    ['Code', paper.code, FiCode],
   ];
   const others = paper.authors.filter(name => name !== 'William Guo');
   const url = paper.arxiv || paper.pdf;
   return (
     <article className="paper" id={paper.id}>
       <span className="venue">{paper.venue} {paper.year}</span>
-      <h3>{url ? (
-        <PreviewLink href={url} label={paper.title}>
-          <span className="citation">{paper.authors.join(', ')}. “{paper.title}.” <i>{paper.venue}</i>, {paper.year}.</span>
-        </PreviewLink>
-      ) : paper.title}</h3>
+      <h3>{url ? <SiteLink href={url}>{paper.title}</SiteLink> : paper.title}</h3>
       {others.length > 0 && (
         <div className="authors">With {new Intl.ListFormat('en').format(others)}</div>
       )}
@@ -33,11 +27,21 @@ export default function Paper({ paper, variant }) {
           <SiteLink key={label} href={href}>
             <Icon aria-hidden="true" />
             {label}
-            {variant === 'h4' && <span className="destination" aria-hidden="true">{destination(href)}</span>}
+            <span className="destination" aria-hidden="true">{destination(href)}</span>
           </SiteLink>
         ))}
-        {variant === 'h3' && <Copy label="Copy citation"
-          value={paper.authors.join(', ') + '. “' + paper.title + '.” ' + paper.venue + ', ' + paper.year + '.'} />}
+        {variant === 'i1' && paper.proceedings && (
+          <SiteLink href={paper.proceedings}>
+            <FiBookOpen aria-hidden="true" /> Proceedings
+            <span className="destination" aria-hidden="true">{destination(paper.proceedings)}</span>
+          </SiteLink>
+        )}
+        {variant === 'i1' && paper.bibtex && (
+          <a href={paper.bibtex} download>
+            <FiDownload aria-hidden="true" /> BibTeX
+            <span className="destination" aria-hidden="true">Download .bib</span>
+          </a>
+        )}
       </div>
     </article>
   );

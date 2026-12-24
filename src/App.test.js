@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import { walkCount } from './components/RandomWalkBackground';
 
 beforeAll(() => {
   window.scrollTo = jest.fn();
@@ -8,7 +9,7 @@ beforeAll(() => {
 });
 
 function open(path) {
-  render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 }
 
 test('the homepage links to Projects and retains numbered sections and paper resources', () => {
@@ -19,6 +20,31 @@ test('the homepage links to Projects and retains numbered sections and paper res
   expect(screen.getByRole('link', { name: 'Link to Publications' }).getAttribute('href')).toBe('#publications');
   screen.getByRole('link', { name: 'PDF' });
   screen.getByText(/EAS 5160/);
+});
+
+test('walks start only on entering Projects and ignore ordinary clicks', () => {
+  const { container } = open('/');
+  const walks = () => container.querySelectorAll('.random-walk-layer g');
+  fireEvent.click(document.body);
+  expect(walks()).toHaveLength(0);
+  const projects = screen.getByRole('link', { name: 'Projects' });
+  fireEvent.click(projects);
+  const first = walks()[0];
+  expect(first).toBeDefined();
+  const start = Number(first.querySelector('circle').getAttribute('cx'));
+  expect(Math.abs(start - window.innerWidth / 2)).toBeGreaterThan(window.innerWidth * .2);
+  fireEvent.click(document.body);
+  expect(walks()[0]).toBe(first);
+  fireEvent.click(projects);
+  expect(walks()[0]).not.toBe(first);
+  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
+  expect(walks()).toHaveLength(0);
+});
+
+test('the walk count stays in range with a small, rapidly falling tail', () => {
+  const counts = [0, 0, 0, 0];
+  for (let i = 0; i < 10000; i++) counts[walkCount((i + .5) / 10000)]++;
+  expect(counts).toEqual([0, 9800, 198, 2]);
 });
 
 test('Projects keeps the dated notes link separate from previews and opens Quartz in a new tab', () => {

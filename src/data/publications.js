@@ -13,7 +13,8 @@ const publications = [
     slides: require('../files/DIMACS_slides.pdf'),
     slidesLabel: 'DIMACS slides',
     code: null,
-    bibtex: null,
+    proceedings: 'https://www.ifaamas.org/Proceedings/aamas2026/pdfs/KNSC4490.pdf',
+    bibtex: '/guo-xiong-gao-2026.bib',
   },
 ];
 

@@ -2,11 +2,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FiRotateCcw } from 'react-icons/fi';
 
 export const variants = {
-  g1: ['Proof', 'The selected layout with a soft background behind each section number.'],
-  h1: ['Dates', 'A fine timeline connects dates in News and Teaching. Projects have a matching date column.'],
-  h2: ['Rules', 'Section titles sit in the divider lines for a more compact page.'],
-  h3: ['Copy', 'Copy a paper citation or a project link using the small copy control.'],
-  h4: ['Labels', 'Hover or focus a profile icon or paper resource to see its destination.'],
+  base: ['Merged', 'Dates, dividers and destination labels. Open Projects to see a walk in the margin.'],
+  i1: ['Cite', 'Under Publications, open the proceedings or download a BibTeX entry.'],
+  i2: ['Filter', 'On Projects, filter by notes, course projects, software or writing.'],
+  i3: ['Gallery', 'On Projects, select an image to inspect it at a larger size.'],
+  i4: ['Print', 'Use Print / Save PDF on either page for a clean paper copy.'],
 };
 
 export function Comparison({ selected, replay }) {
@@ -30,7 +30,7 @@ export function Comparison({ selected, replay }) {
         {Object.entries(variants).map(([key, [name]]) => (
           <label key={key}>
             <input type="radio" name="motion" checked={selected === key} onChange={() => show(key)} />
-            {key.toUpperCase()} <span>{name}</span>
+            {key === 'base' ? 'Base' : key.toUpperCase()} {key !== 'base' && <span>{name}</span>}
           </label>
         ))}
       </div>
