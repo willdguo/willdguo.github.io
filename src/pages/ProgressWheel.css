@@ -1,0 +1,58 @@
+.progress-wheel {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: .55rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.progress-wheel .easy { color: #008c77; }
+.progress-wheel .medium { color: #e69a19; }
+.progress-wheel .hard { color: #da5058; }
+.progress-wheel .math { color: #4d6897; }
+.progress-wheel .lateral { color: #8762ae; }
+.wheel-chart { position: relative; width: 10rem; max-width: 100%; }
+.wheel-chart svg { width: 100%; display: block; }
+.wheel-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.wheel-center b { font-size: 1.7rem; font-weight: 500; color: var(--ink); letter-spacing: -.04em; }
+.wheel-center > div { display: flex; align-items: baseline; gap: .18rem; }
+.wheel-center > span { margin-top: -.15rem; }
+.wheel-stat > span:last-child { font-weight: 500; }
+.key { display: inline-block; width: .48rem; height: .48rem; border-radius: 50%; background: currentColor; margin-right: .28rem; vertical-align: .06rem; }
+.key.math, .key.lateral { border-radius: 2px; }
+.wheel-remaining { position: absolute; bottom: 8%; width: 100%; text-align: center; font-size: .8rem; color: var(--muted); }
+.wheel-key { width: 100%; font-size: .825rem; display: flex; gap: 1.25rem; }
+.wheel-key > div { display: grid; gap: .33rem; align-content: start; flex: 1; justify-content: stretch; margin: 0; }
+.wheel-stat { display: flex; align-items: center; justify-content: space-between; gap: .35rem; }
+.wheel-stat > span { white-space: nowrap; }
+
+@media (min-width: 761px) {
+  .puzzle-sidebar .progress-wheel + h2 { margin-top: .8rem; }
+  .puzzle-sidebar :is(.collections,.levels) button { min-height: 2.25rem; padding-block: .38rem; }
+}
+@media (max-width: 760px) {
+  .progress-wheel { grid-template-columns: minmax(90px, 7.75rem) minmax(0, 1fr); gap: 1rem; padding-block: .1rem .8rem; margin-bottom: .8rem; }
+  .wheel-key { display: grid; max-width: 18rem; gap: .4rem; }
+  .wheel-key > div { gap: .2rem; }
+  .wheel-key > div + div { padding-top: .35rem; border-top: 1px solid var(--line); }
+}
+@media (max-width: 385px) {
+  .progress-wheel { grid-template-columns: 6.2rem 1fr; gap: .55rem; }
+  .wheel-center b { font-size: 1.3rem; }
+  .wheel-center, .wheel-key, .wheel-remaining { font-size: .77rem; }
+  .wheel-key .key { margin-right: .18rem; }
+  .wheel-remaining { bottom: 4%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-chart circle { transition: stroke-dasharray .24s ease; }
+}

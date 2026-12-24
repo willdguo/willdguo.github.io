@@ -1,0 +1,169 @@
+[
+  {
+    "id": 0,
+    "title": "Testing Batteries",
+    "category": "Brain Teaser",
+    "difficulty": "medium",
+    "statement": "You are camping with your friends. You have a flashlight for any emergency and have brought 8 batteries along with you. Your brother calls to tell you that four of those batteries are already dead. Your flashlight requires two working batteries to run. What is the least number of pairs you will need to test to guarantee that you can get the flashlight on?",
+    "answer": "7. Test all three possible pairs within two separate triads, then test the final pair. It is guaranteed that at least one of these tests will come up positive."
+  },
+  {
+    "id": 5,
+    "title": "Unfair Coins 2",
+    "category": "Probability",
+    "difficulty": "medium",
+    "statement": "You have a fair coin. Find a way to simulate an unfair coin with a given probability of heads p/q for some positive integers p < q.",
+    "answer": "For any n such that 2^n > q (ideally minimal such n), flip the coin n times. Consider the binary sequence of heads and tails where heads represent a digit 1 and tails 0. If the binary sequence represents an integer less than p, consider it a \"heads\" and tails if the sequence is greater than or equal to p but less than q. Otherwise, repeat the process. This works because each sequence (from 000...000 to 1...1 with n ones) has an equal probability of occurring. Hence, given one of the first q sequences is witnessed, there is a p/q probability that it is one of the first p."
+  },
+  {
+    "id": 6,
+    "title": "The Sultans and the Ward",
+    "category": "Brain Teaser",
+    "difficulty": "medium",
+    "statement": "Fifty sultans agree on a plan before being isolated. The ward brings them one at a time to a room with a vase, initially upside down. Each visitor may flip it or leave it alone. The order is arbitrary, but everyone visits infinitely often. How can one sultan eventually announce, with certainty, that everyone has visited?",
+    "answer": "Choose a counter. Each other sultan turns the vase upright just once, the first time they find it upside down. Only the counter turns it back. After 49 resets, the counter has heard from everyone."
+  },
+  {
+    "id": 7,
+    "title": "Tiling a 15x15",
+    "category": "Brain Teaser",
+    "difficulty": "easy",
+    "statement": "What is the minimum number of 3x3s needed to tile a 15x15 square grid with only 2x2s and 3x3s?",
+    "answer": "9. This can be done by covering two entire edges of the 15x15 to leave a 12x12 that can be tesselated by 2x2s. Note that any number of 3x3s not 1 mod 4 will not leave an area divisible by 4 uncovered, making it impossible to cover with only 2x2s. This leaves 1 and 5 as the final values to check. However, assuming a configuration exists for either of these values, there are two key observations that can be made once the 3x3s are placed. First, any given row/column must have an even number of uncovered squares for it to be coverable by 2x2s. Next, for rows/columns intersecting with a 3x3, it must be split into even values (e.g. 4 and 8, 2 and 10) to be coverable by 2x2s. One 3x3 isn't enough to meet the first criterion, as there will always be 2 rows and 2 columns that have 15 uncovered squares. Five 3x3s can cover all rows/columns, but in doing so there will always be exactly 2 rows and 2 columns split into 3 and 9, which violates the second condition. Because of this, 9 is the minimal number of 3x3s."
+  },
+  {
+    "id": 9,
+    "title": "The King's Assistant",
+    "category": "Brain Teaser",
+    "difficulty": "easy",
+    "statement": "The king knows that seven of his 14 coins are fake. You know which seven. All genuine coins weigh the same, and all fakes share a lighter weight. How can you prove which are fake in three weighings on a balance scale?",
+    "answer": "Weigh a genuine coin against a fake. Then weigh those two against two new fakes, and finally all four against four new fakes. Each time, your side has exactly one genuine coin. The lighter side must have none. That certifies all $1+2+4=7$ fakes."
+  },
+  {
+    "id": 10,
+    "title": "Hourglasses",
+    "category": "Brain Teaser",
+    "difficulty": "easy",
+    "statement": "You have two hourglasses that measure 4 minutes and 7 minutes, respectively. You want to measure 9 minutes, where 9 minutes begins upon flipping either of the hourglasses. How can you measure 9 minutes?",
+    "answer": "Flip both at once. When the 4 is finished, flip it over immediately. When the 7 finishes, flip it over immediately as well. At this time, there should be 1 minute remaining in the 4. Once the 4 runs out for the second time, there should now be 1 minute of sand in the bottom of the 7, so flip the 7 over to run the 1 minute back down. Ultimately, this gives you 4 + 4 + 1 = 9 minutes."
+  },
+  {
+    "id": 11,
+    "title": "Coins on a Table 1",
+    "category": "Brain Teaser",
+    "difficulty": "medium",
+    "statement": "A hundred coins of radius $1$ cover a rectangular table. They can overlap and overhang the edges. Show that $400$ coins of radius $1/2$ can cover the same table.",
+    "answer": "Consider shrinking the table and coins by a factor of $1/2$. The shrunk coins, which now have radius 1/2, now cover a quarter of the original table. Copying this configuration $4$ times gives a feasible covering."
+  },
+  {
+    "id": 12,
+    "follows": 11,
+    "title": "Coins on a Table 2",
+    "category": "Brain Teaser",
+    "difficulty": "medium",
+    "statement": "100 identical coins of radius 1 are placed on a rectangular table without overlap such that there is no room for another coin to be placed without overlapping with an existing coin. Prove that the table can be covered by 400 coins of radius 1.",
+    "answer": "A key component of this puzzle is to quantify what it means for there to be \"no room for another coin\". Ultimately, this condition can be quantified by the following observation: there is no point on the table that is greater than a distance of 1 from the edge of any coin around it, or a distance of 2 from any coin center. Now, consider a homothety of radius 1/2 about one of the corners of the table. Note that within the quarter rectangle created by this dilation, there is no point that is a distance greater than 1 away from the newly mapped coin centers. As such, all points within this quarter will be covered by coins of radius 1 placed on the images of the coin centers. Copying this quarter for all 4 quarters of the rectangle yields a rectangle fully covered by 400 coins of radius 1."
+  },
+  {
+    "id": 13,
+    "title": "Chessboard Inversions",
+    "category": "Brain Teaser",
+    "difficulty": "easy",
+    "statement": "You are given an 8x8 chessboard with the 4 corner squares painted black and all other squares painted white. You are allowed to select any row/column and invert the color of each cell within that row/column. Can you get the board to be 4 black squares in the center (and all other squares white), and if so, how?",
+    "answer": "No, you can't. In fact, consider the 2x2 in each corner. Note that any operation will either flip the color of 2 identically colored squares or 2 different colored squares. This means the difference between the numbers of each color either increases/decreases by 2 or doesn't change; in either case, it doesn't change its parity (e.g. the difference b/t the number of whites & blacks doesn't change mod 2). Since these 2x2s each start with an absolute difference of 1, it is impossible for these squares to be all white as desired."
+  },
+  {
+    "id": 14,
+    "title": "William's Last Puzzle",
+    "category": "Brain Teaser",
+    "difficulty": "easy",
+    "statement": "Let $k$ be an integer. Prove that if $2k^3+6k$ is a perfect cube, then $k$ is a perfect cube.",
+    "answer": "Notice that $2k^3+6k=(k-1)^3+(k+1)^3$. If $|k| \\ge 2$, taking absolute values would give two positive cubes whose sum is a cube, contradicting Fermat’s Last Theorem. That leaves $-1$, $0$, and $1$, all cubes."
+  },
+  {
+    "id": 15,
+    "title": "Heptominoes",
+    "category": "Brain Teaser",
+    "difficulty": "medium",
+    "statement": "There are 108 distinct *heptominoes* (like the four-square *tetrominoes* in Tetris, but with seven squares joined edge to edge), counting rotations and reflections as the same shape. Prove that for every $m, n \\in \\mathbb{Z}$ with $mn = 7 \\times 108$, you can’t tile a $m \\times n$ rectangle with one of each heptomino.",
+    "answer": "Take a $3 \\times 3$ square and remove the center and one corner. The center is still blocked on all four sides, so no other heptomino can reach it."
+  },
+  {
+    "id": 16,
+    "title": "Lost in the Woods 1",
+    "category": "Brain Teaser",
+    "difficulty": "hard",
+    "statement": "Adam is stuck in an unknown location at an unknown orientation within a circular forest of radius 1 mile. He has enough stamina to walk exactly 1.99 miles, at which point he will collapse from exhaustion and be unable to move. The forest is in the middle of a large clearing where he will be able to get help. However, the trees are extremely dense, meaning Adam won't be able to see outside the forest even if he is mere feet from its edge. Can Adam guarantee his escape, and if so, how?",
+    "answer": "Adam cannot guarantee his own escape. Assuming Adam has some path he seeks to follow, consider the first 0.995 miles (halfway through his intended trek). Since Adam's initial orientation is arbitrary, we can put him in a position such that after his first 0.995 miles, he will happen to be the center of the circle. Then, no matter what subsequent path he chooses, he cannot reach the edge of a circle with radius 1 mile in only 0.995 miles."
+  },
+  {
+    "id": 17,
+    "follows": 16,
+    "title": "Lost in the Woods 2",
+    "category": "Brain Teaser",
+    "difficulty": "hard",
+    "statement": "Alice is stuck in an unknown position/orientation within a rectangular forest of length 100 miles and width 1 mile. She has enough stamina to walk exactly 2.5 miles, at which point she will collapse from exhaustion and be unable to move. If she can get outside the forest, she will be rescued, but the trees are extremely dense, so Alice won't be able to see outside the forest even if she is mere feet from its edge. Can she guarantee her escape, and if so, how?",
+    "answer": "Yes, she can. One such strategy involves walking in one direction for a distance d, turning a certain angle, then walking until exhaustion. Consider forming a triangle with these two side lengths and a line connecting the starting/ending points. Now, consider trying to fit a line segment with length 1 inside this triangle: no matter its orientation, it should be able to fit. The bottleneck for such a triangle is its altitudes, each of which must be greater than or equal to 1. A minimal such triangle is an equilateral triangle with altitude 1 and thus side length 2/sqrt(3). Two of these side lengths have length 4/sqrt(3) ~ 2.31, which is less than 2.4. Hence, Alice's winning strategy is to walk 2/sqrt(3) miles in one direction in a straight line, turn 60 degrees, and walk 2/sqrt(3) miles in a straight line or until she reaches the edge of the forest. As it turns out, a trajectory of 2 straight lines isn't optimal; the best path and minimum walking distance are left as an exercise for the reader."
+  },
+  {
+    "id": 19,
+    "title": "Ctrl+C Ctrl+V",
+    "category": "Brain Teaser",
+    "difficulty": "medium",
+    "statement": "You cut a circular hole of radius $1$ cm in a square with side length $100$ cm, but it’s off-center. To fix this, you may cut the remaining square into various pieces that can be rearranged into a square of side length 100 cm with a 1 cm hole at its center. What's the minimum total length that you need to cut to accomplish this?",
+    "answer": "$2\\pi$. Cut around the circle where the hole should have been, and use what you've cut out to fill the off-center circle. Your total cut length is at most one circumference, or $2\\pi$ cm."
+  },
+  {
+    "id": 20,
+    "title": "A Simple Function",
+    "category": "Coding",
+    "difficulty": "easy",
+    "statement": "Write a function that will be only be tested on two possible inputs: if the input is `c`, you should output `4`, and if the input is `4`, you should output `c`. You are not allowed to use conditionals, loops, or indexing.",
+    "answer": "Many cool solutions, perhaps the simplest of which is `return chr(151 - ord(x))`: the ASCII codes for `c` and `4` are 99 and 52, and subtracting one from their sum gives the other."
+  },
+  {
+    "id": 21,
+    "title": "Maximize P(red)",
+    "category": "Brain Teaser",
+    "difficulty": "hard",
+    "statement": "You shuffle a standard deck of 52 cards. At each turn, you either bet that the top card is red, which ends the game, or reveal it and then discard it. Discarding the entire deck results in a loss. What’s the best strategy, and how often does it win?",
+    "answer": "Bet immediately and win with probability $1/2$. Note waiting can't help - whenever you decide to bet, the next card and the last card are equally likely to be red, given everything you’ve seen. Then, you may as well bet on the last card. Indeed, any strategy that always bets at a certain index wins with probability 1/2."
+  },
+  {
+    "id": 22,
+    "title": "Drunk Passenger",
+    "category": "Probability",
+    "difficulty": "easy",
+    "statement": "100 passengers are lined up to board a train, in order from 1 to 100 such that the nth passenger in line has a ticket for the nth seat. One by one, the passengers will be let into the train. The first passenger happens to be drunk, and will randomly pick a seat to sit in. Each subsequent passenger will go to their seat and sit in it, assuming it isn't already taken. If it has been taken, they'll randomly pick an unoccupied seat to sit in. You are the 100th passenger. What is the probability you end up sitting in your seat?",
+    "answer": "This can be solved with induction, a recursive argument, and/or probably a lot of other different ways. One of the least computational proofs is to notice that by the 99th passenger, one seat will remain. This seat must be either the 100th seat or the 1st seat; if either of these seats are taken at any time, all other passengers will be able to take their own seat. Then, any previous passenger that ends up having to pick a random seat has two possible options: 1) pick seat 100 or 1, thereby sealing your fate, or 2) deferring the decision to a different passenger down the line. However, for any given passenger that ends up sealing your fate, randomly picking seat 100 and seat 1 are indistinguishable and have identical probabilities. Thus, the probability that seat 100 is taken by the time you get to your seat is equal to the probability that seat 1 is taken, implying the desired probability is 1/2."
+  },
+  {
+    "id": 28,
+    "title": "Monkeys and Typewriters",
+    "category": "Probability",
+    "difficulty": "medium",
+    "statement": "You have two monkeys, both typing letters uniformly at random on identical typewriters. One monkey will stop typing when it types the letters \"ABRACADABRA\" consecutively, and the other will stop when it types \"ABRACADABRX\". Both monkeys type at the same speed. Which monkey do you expect to stop typing first?",
+    "answer": "It is expected that \"ABRACADABRX\" will come before \"ABRACADABRA\". The intuition is that every time we reach the state \"ABRACADABR\", there is an equal chance (1/26) for either monkey to get the final letter they need. The trick is that if the monkey that wants \"...X\" types an \"A\" at this stage, they have functionally repeated back to the \"ABRA\" state, functionally giving them a head start on the next sequence of letters. The exact difference between these two monkeys should be 26^4 + 26 letters for this reason.\n\nFull explanation: https://martingalemeasure.wordpress.com/2014/02/02/monkey-typing-abracadabra-14/"
+  },
+  {
+    "id": 29,
+    "title": "Levine's Hat Puzzle 1",
+    "category": "Probability",
+    "difficulty": "medium",
+    "statement": "Alice and Bob each wear an infinite stack of hats, numbered from the bottom up. Each hat is independently black or white with probability 1/2. They can agree on a strategy beforehand, then each sees only the other’s stack. Without communicating, they simultaneously choose one hat on their own head. Can they guarantee that they both pick black hats with probability greater than $1/4$?",
+    "answer": "Each picks the level of the first black hat on the other’s stack. They win exactly when the first black hats line up.  To see that this succeeds with probability 1/3, note the three possible events (1W1B, 2W, 2B) are equally likely."
+  },
+  {
+    "id": 30,
+    "follows": 29,
+    "title": "Levine's Hat Puzzle 2",
+    "category": "Probability",
+    "difficulty": "hard",
+    "statement": "Suppose there are $n$ players. Each player wears an infinite stack of hats, independently colored black or white w.p. 1/2. Each sees every stack except their own. When the game commences, all players simultaneously pick one of their own hats. They may plan beforehand but can’t communicate during the game. Find a strategy that guarantees everyone picks a black hat with probability $\\Theta(1/\\log n)$.",
+    "answer": "Use Peter Winkler’s modular trick. Let $t=\\lceil\\log_2(2n)\\rceil$ and number the first $t$ hats on each stack from $0$ to $t-1$. Agree on a uniformly random residue $R$ modulo $t$ before the hats are dealt.\n\nLet $Y_j$ be the first black level on stack $j$. Player $i$ chooses the unique level $x_i$ with $x_i\\equiv R-\\sum_{j\\ne i}Y_j\\pmod t$. If a visible stack has no black hat in the block, choose level zero.\n\nBy a union bound, every block has a black hat with probability at least $1-n2^{-t}\\ge 1/2$. When $R\\equiv\\sum_jY_j\\pmod t$, everyone picks their first black hat. That gives at least $1/(2t)$.\n\nIf any block is all white, we lose. Otherwise, condition on the first black levels. A wrong residue shifts every choice by the same nonzero offset. If any choice wraps around, it lands before the first black hat. Otherwise the chosen hats are independent fair draws. Thus the win probability is at most $1/t+2^{-n}$.\n\nNo shared randomness? Have Alice always pick her bottom hat. The others can read a uniform $R$ from the rest of her stack and use the strategy among themselves. This costs only a constant factor.",
+    "source": {
+      "label": "Winkler’s strategy, Theorem 7",
+      "href": "https://arxiv.org/pdf/1407.4711#page=25"
+    }
+  }
+]

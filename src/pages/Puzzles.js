@@ -1,301 +1,219 @@
-import { useState, useEffect } from "react"
-import { Table, Badge, Alert, Button, Form, InputGroup, ButtonGroup, ToggleButton, Accordion } from "react-bootstrap"
-import PuzzleService from "../services/puzzles"
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { FiCheckCircle, FiChevronDown, FiCircle, FiSliders } from 'react-icons/fi';
+import Title from '../components/Title';
+import SiteLink from '../components/SiteLink';
+import puzzles from '../data/puzzles.json';
+import lateralPuzzles from '../data/lateral-puzzles.json';
+import { collections, levels, Search, Sidebar } from './PuzzleFilters';
+import PuzzleText from './PuzzleText';
+import './Puzzles.css';
+import LateralPlayer from './LateralPlayer';
 
-const Puzzles = () => {
+const numberItems = list => list.map((puzzle, index) => ({ ...puzzle, number: index + 1 }));
+const cabinId = 3;
+const lateral = numberItems([
+  ...lateralPuzzles.filter(p => p.id === cabinId),
+  ...lateralPuzzles.filter(p => p.id !== cabinId),
+]);
 
-    /* puzzleSchema = new Puzzle({
-        title: String,
-        puzzle_category: String in [situation, game, probability, etc.]
-        puzzle_difficulty: String in [easy, medium, hard],
-        puzzle_statement: String,
-        puzzle_hint: String,
-        puzzle_answer: String,
-        id: int,
-    })
-    */
+function orderPuzzles() {
+  // Shuffle whole pairs so a second part always follows its first, even at a fixed position.
+  const groups = new Map(puzzles.map(p => [p.id, [p]]));
+  for (const puzzle of puzzles) {
+    if (!groups.has(puzzle.follows)) continue;
+    groups.get(puzzle.follows).push(puzzle);
+    groups.delete(puzzle.id);
+  }
+  const first = [15, 21, 13, 11];
+  const last = 14;
+  const middle = [...groups.keys()].filter(id => !first.includes(id) && id !== last);
 
-    const [puzzle_list, setPuzzle_list] = useState([])
-    const [puzzle_list_filtered, setPuzzle_list_filtered] = useState([])
-    // const [expanded, setExpanded] = useState(false)
-
-    const [search, setSearch] = useState('')
-    const [catFilter, setCatFilter] = useState('') // useState(["Brain Teaser", "Lateral Puzzles", "Probability", "Coding"])
-    const [difFilter, setDifFilter] = useState('') //useState(["easy", "medium", "hard"])
-
-    const [puzzleCats, setPuzzleCats] = useState([])
-    // want to filter by a) difficulty, b) category
-
-    useEffect(() => {
-        // PuzzleService.getPuzzles()
-        // .then(response => {
-        //     setPuzzle_list(response)
-
-        //     // get unique puzzle types
-        //     let temp = []
-            
-        //     response.forEach(puzzle => {
-        //         if(!temp.includes(puzzle.puzzle_category)){
-        //             // console.log("new one")
-        //             temp = temp.concat(puzzle.puzzle_category)
-        //         }
-        //     })
-
-        //     setPuzzleCats(temp)
-        // })
-        const temp = PuzzleService.getPuzzles()
-        setPuzzle_list(temp)
-        let cats = []
-        temp.forEach(puzzle => {
-            if(!cats.includes(puzzle.puzzle_category)) {
-                cats = cats.concat(puzzle.puzzle_category)
-            }
-        })
-        setPuzzleCats(cats)
-    }, [])
-
-    // filter for search
-    useEffect(() => {
-        let temp = puzzle_list.filter(puzzle => puzzle.title.includes(search) || puzzle.puzzle_statement.includes(search))
-
-        if(difFilter !== ''){
-            temp = temp.filter(puzzle => puzzle.puzzle_difficulty === difFilter)
-        }
-
-        if(catFilter !== ''){
-            temp = temp.filter(puzzle => puzzle.puzzle_category === catFilter)
-        }
-
-        setPuzzle_list_filtered(temp)
-    }, [puzzle_list, search, difFilter, catFilter])
-
-    const handleDifFilter = (newDif) => {
-        
-        if(difFilter === newDif){
-            setDifFilter('')
-            return
-        }
-        setDifFilter(newDif)
-    }
-
-    const handleCatFilter = (newCat) => {
-        if(catFilter === newCat){
-            setCatFilter('')
-            return
-        }
-
-        setCatFilter(newCat)
-    }
-
-    return (
-        <div>
-            <h1> Puzzles </h1>
-
-
-            <InputGroup>
-                <Form.Control
-                    placeholder = "Search"
-                    value = {search}
-                    onChange = {(e) => setSearch(e.target.value)}
-                />
-            </InputGroup>
-
-            <ButtonGroup>
-                {['easy','medium','hard'].map((dif, i) => (
-                    <ToggleButton
-                        key = {i}
-                        type = "checkbox"
-                        variant = {["outline-success", "outline-warning", "outline-danger"][i]}
-                        checked = {difFilter === dif}
-                        // value = "easy"
-                        onClick = {() => handleDifFilter(dif)}
-                    >
-                        {dif}
-                    </ToggleButton>
-                ))}
-                
-            </ButtonGroup>
-
-
-            <ButtonGroup>
-                {puzzleCats.map((cat, i) => (
-                    <ToggleButton
-                        key = {i}
-                        type = "radio"
-                        variant = "dark"
-                        checked = {catFilter === cat}
-                        // value = ""
-                        onClick = {() => handleCatFilter(cat)}
-                    >
-                        {cat}
-                    </ToggleButton>
-                ))}
-            </ButtonGroup>
-
-            <Table 
-                    striped 
-                    bordered 
-                    >
-                    <thead>
-                    <tr>
-                        <th> </th>
-                        <th> Puzzle </th>
-                        <th> Category </th>
-                        <th> Problem </th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {puzzle_list_filtered.map((puzzle, index) => 
-                        <tr key = {puzzle.id}>
-                            <td> {index + 1} </td>
-                            <td> 
-                                {puzzle.title}
-                            </td>
-                            <td>
-                                {puzzle.puzzle_category}
-                                <Badge bg = {`${puzzle.puzzle_difficulty === 'easy' ? 'success' : puzzle.puzzle_difficulty === 'medium' ? 'warning' : 'danger' }`}> 
-                                {puzzle.puzzle_difficulty} 
-                                </Badge>
-                            </td>
-                            <td>
-                                {puzzle.puzzle_statement}
-
-                                <Accordion>
-                                    <Accordion.Item eventKey = {index} style = {{backgroundColor: "transparent"}}>
-                                        <Accordion.Header> Answer </Accordion.Header>
-                                        <Accordion.Body>
-                                            {puzzle.puzzle_answer}
-                                        </Accordion.Body>
-                                    </Accordion.Item>
-                                </Accordion>
-                            </td>
-                        </tr>
-                    )}
-                    </tbody>
-                </Table>
-
-                {/* <Button onClick = {() => setExpanded(!expanded)} variant = "secondary">
-                    {expanded ? 'Collapse Table' : 'Expand Table'}
-                </Button> */}
-
-            <AddPuzzle puzzle_list = {puzzle_list} setPuzzle_list={setPuzzle_list} />
-        </div>
-    )
+  for (let i = middle.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [middle[i], middle[j]] = [middle[j], middle[i]];
+  }
+  return numberItems([...first, ...middle, last].flatMap(id => groups.get(id) || []));
 }
 
+const storageKey = 'willdguo.puzzles.solved';
 
-// eslint-disable-next-line
-const AddPuzzle = ( {puzzle_list, setPuzzle_list} ) => {
-    /* puzzleSchema = new Puzzle({
-    title: String,
-    puzzle_category: String in [situation, game, probability, etc.]
-    puzzle_difficulty: String in [easy, medium, hard],
-    puzzle_statement: String,
-    puzzle_hints: [
-      type: String,
-    ]
-    puzzle_answer: String,
-    id: int,
-  })
-  */
-    const [title, setTitle] = useState('')
-    const [puzzle_category, setPuzzle_category] = useState('')
-    const [puzzle_difficulty, setPuzzle_difficulty] = useState('')
-    const [puzzle_statement, setPuzzle_statement] = useState('')
-    const [puzzle_hint, setPuzzle_hint] = useState('')
-    const [puzzle_answer, setPuzzle_answer] = useState('')
-
-    const [notif, setNotif] = useState('')
-    const [error, setError] = useState('')
-
-    const onSubmit = async (event) => {
-        event.preventDefault()
-
-        if (!title || !title.trim() || !puzzle_statement || !puzzle_statement.trim()){
-            setError('Error: puzzle invalid.')
-
-            setTimeout(() => {
-                setError('')
-            }, 3000)
-            return
-        }
-
-        const newId = Math.max(...puzzle_list.map(puzzle => puzzle.id)) + 1
-
-        const newPuzzle = {
-            title: title,
-            puzzle_category: puzzle_category,
-            puzzle_difficulty: puzzle_difficulty,
-            puzzle_statement: puzzle_statement,
-            puzzle_hint: puzzle_hint,
-            puzzle_answer: puzzle_answer,
-            id: newId
-        }
-        
-        const newPuzzle_list = puzzle_list.concat(newPuzzle)
-        setPuzzle_list(newPuzzle_list)
-        console.log("Success!")
-        console.log(newPuzzle_list)
-        await PuzzleService.addPuzzle(newPuzzle)
-
-        setTitle('')
-        setPuzzle_category('')
-        setPuzzle_difficulty('')
-        setPuzzle_statement('')
-        setPuzzle_hint('')
-        setPuzzle_answer('')
-
-        setNotif('New puzzle added!')
-        setTimeout(() => {
-            setNotif('')
-        }, 5000)
-    }
-
-    return (
-        <div>
-            <h1> Add Puzzle </h1>
-            {notif === ''
-            ? null
-            : 
-                <Alert variant = 'success'>
-                    {notif}
-                </Alert>
-            }
-
-            {error === ''
-            ? null
-            :
-                <Alert variant = 'danger'>
-                    {error} 
-                </Alert>
-            }
-            <Form onSubmit = {onSubmit}>
-                <Form.Group>
-                    <Form.Label> Title </Form.Label>
-                    <Form.Control type = "text" value = {title} onChange = {(e) => setTitle(e.target.value)}/>
-
-                    <Form.Label> Category </Form.Label>
-                    <Form.Control type = "text" value = {puzzle_category} onChange = {(e) => setPuzzle_category(e.target.value)}/>
-
-                    <Form.Label> Difficulty </Form.Label>
-                    <Form.Control type = "text" value = {puzzle_difficulty} onChange = {(e) => setPuzzle_difficulty(e.target.value)}/>
-
-                    <Form.Label> Problem Statement </Form.Label>
-                    <Form.Control as = "textarea" rows = {3} value = {puzzle_statement} onChange = {(e) => setPuzzle_statement(e.target.value)}/>
-
-                    <Form.Label> Hint </Form.Label>
-                    <Form.Control type = "text" value = {puzzle_hint} onChange = {(e) => setPuzzle_hint(e.target.value)}/>
-
-                    <Form.Label> Answer </Form.Label>
-                    <Form.Control as = "textarea" rows = {3} value = {puzzle_answer} onChange = {(e) => setPuzzle_answer(e.target.value)}/>
-                </Form.Group>
-                <Button variant = "dark" type = "submit">
-                    Submit
-                </Button>
-            </Form>
-        </div>
-    )
+function readSolved() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'));
+  } catch {
+    return new Set();
+  }
 }
 
+function PuzzleRow({ puzzle, solved, onSolve, targeted }) {
+  const { id, title, difficulty, category, number } = puzzle;
+  const [reveal, setReveal] = useState(false);
+  return (
+    <tr className={targeted ? 'puzzle selected-puzzle' : 'puzzle'} id={'puzzle-' + id} tabIndex={-1}>
+      <th scope="row">
+        <div className="puzzle-label">
+          <a className="index-link" href={'#puzzle-' + id} aria-label={'Link to ' + title}>
+            [{String(number).padStart(2, '0')}]
+          </a>
+          {title}
+        </div>
+        <span className="meta">{category} · {levels[difficulty]}</span>
+      </th>
+      <td>
+        <div className="puzzle-body">
+          <PuzzleText text={puzzle.statement} />
+          <div className="puzzle-actions">
+            <button type="button" className="solution" aria-expanded={reveal} aria-controls={'answer-' + id}
+              onClick={() => setReveal(!reveal)}>Answer <FiChevronDown aria-hidden="true" /></button>
+            <button type="button" className="solve-toggle" aria-pressed={solved}
+              aria-label={'Solved ' + title} onClick={onSolve}>
+              {solved ? <FiCheckCircle aria-hidden="true" /> : <FiCircle aria-hidden="true" />}
+              {solved ? 'Solved' : 'Mark solved'}
+            </button>
+          </div>
+          <div className="answer" id={'answer-' + id} hidden={!reveal}>
+            {reveal && <PuzzleText text={puzzle.answer} />}
+            {reveal && puzzle.source && <p><SiteLink href={puzzle.source.href}>{puzzle.source.label}</SiteLink></p>}
+          </div>
+        </div>
+      </td>
+    </tr>
+  );
+}
 
-export default Puzzles;
+export default function Puzzles() {
+  const [math] = useState(orderPuzzles);
+  const [query, setQuery] = useState('');
+  const [difficulty, setDifficulty] = useState('');
+  const [unsolved, setUnsolved] = useState(false);
+  const [solved, setSolved] = useState(readSolved);
+  const [rounds, setRounds] = useState({});
+  const [expanded, setExpanded] = useState(false);
+  const input = useRef(null);
+  const { pathname, hash, search } = useLocation();
+  const navigate = useNavigate();
+  const section = hash.startsWith('#puzzle-')
+    ? (lateral.some(p => hash === '#puzzle-' + p.id) ? 'lateral' : 'math')
+    : hash.slice(1);
+  const active = Object.hasOwn(collections, section) ? section
+    : new URLSearchParams(search).get('set') === 'lateral' ? 'lateral' : 'math';
+  const term = query.trim().toLowerCase();
+  const matches = puzzle => (!difficulty || puzzle.difficulty === difficulty) &&
+    (!unsolved || !solved.has(puzzle.id)) &&
+    (puzzle.title + ' ' + puzzle.statement).toLowerCase().includes(term);
+  const results = { math: math.filter(matches), lateral: lateral.filter(matches) };
+  const shown = results[active];
+  const playing = active === 'lateral';
+  const selected = shown.find(p => hash === '#puzzle-' + p.id) || shown[0];
+  const filtered = !!(query || difficulty || unsolved);
+
+  function switchTo(group) {
+    setExpanded(filtered);
+    const params = new URLSearchParams(search);
+    if (group === 'lateral') params.set('set', 'lateral');
+    else params.delete('set');
+    navigate({ pathname, search: params.toString() }, { replace: true });
+    if (input.current.closest('.puzzle-browser').getBoundingClientRect().top < 0) {
+      input.current.closest('.puzzle-browser').scrollIntoView();
+    }
+  }
+
+  function clearFilters() {
+    setQuery('');
+    setDifficulty('');
+    setUnsolved(false);
+  }
+
+  useEffect(() => {
+    if (hash.startsWith('#puzzle-') && !document.getElementById(hash.slice(1))) {
+      clearFilters();
+      const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [hash]);
+
+  function toggleSolved(id) {
+    const next = new Set(solved);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setSolved(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...next]));
+    } catch {
+      // Progress still works for this visit if browser storage is disabled.
+    }
+  }
+
+  function surprise() {
+    if (!shown.length) return;
+    const other = shown.filter(p => playing ? selected.id !== p.id : hash !== '#puzzle-' + p.id);
+    const pool = other.length ? other : shown;
+    const id = 'puzzle-' + pool[Math.floor(Math.random() * pool.length)].id;
+    if (playing) {
+      selectGame(id, true);
+      return;
+    }
+    const row = document.getElementById(id);
+    row.focus({ preventScroll: true });
+    if (hash === '#' + id) row.scrollIntoView();
+    else navigate({ pathname, search, hash: '#' + id }, { replace: true });
+  }
+
+  function selectGame(id, focus = false) {
+    navigate({ pathname, search, hash: '#' + id }, { replace: true });
+    if (focus) requestAnimationFrame(() => {
+      const game = document.getElementById(id);
+      game?.focus({ preventScroll: true });
+      if (hash === '#' + id) game?.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  return (
+    <>
+      <Title>Puzzles</Title>
+      <p className="puzzle-intro"> 
+        I'm a huge fan of puzzles of all kinds, ranging from ones rooted in some deep insight to ones which are comically pointless. 
+        Below are a few of my favorites.
+      </p>
+      <div className={'puzzle-browser' + (playing ? ' playing-lateral' : '') + (expanded ? ' expanded' : '')}>
+        <Sidebar active={active} switchTo={switchTo} results={results}
+          difficulty={difficulty} changeDifficulty={setDifficulty} unsolved={unsolved}
+          toggleUnsolved={() => setUnsolved(!unsolved)} surprise={surprise}
+          solved={solved}>
+          {playing && <button type="button" className="browse-toggle" aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}>
+            <FiSliders aria-hidden="true" /> Search, filters &amp; progress
+            <FiChevronDown aria-hidden="true" />
+          </button>}
+        </Sidebar>
+        <div className="puzzle-results">
+          <Search query={query} change={setQuery} input={input} />
+          <div className="puzzle-count">
+            <span className={filtered ? 'meta' : 'sr-only'} role="status">
+              {shown.length} {shown.length === 1 ? 'puzzle' : 'puzzles'}{filtered && ' found'}
+            </span>
+            {filtered && <button type="button" onClick={() => { clearFilters(); input.current.focus(); }}>Clear filters</button>}
+          </div>
+          <section id={active} aria-label={collections[active]}>
+            {!shown.length ? (
+              <p className="no-puzzles">No matching {playing ? 'lateral thinking' : 'mathematical'} puzzles.</p>
+            ) : playing ? (
+              <LateralPlayer puzzles={shown} puzzle={selected} choose={(id, focus) => selectGame('puzzle-' + id, focus)}
+                rounds={rounds} setRounds={setRounds} solved={solved}
+                onSolve={() => toggleSolved(selected.id)} />
+            ) : (
+              <table className="puzzle-list" aria-label={collections[active]}>
+                <tbody>
+                  {shown.map(puzzle => <PuzzleRow key={puzzle.id} puzzle={puzzle}
+                    targeted={hash === '#puzzle-' + puzzle.id}
+                    solved={solved.has(puzzle.id)} onSolve={() => toggleSolved(puzzle.id)} />)}
+                </tbody>
+              </table>
+            )}
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}

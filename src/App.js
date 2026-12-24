@@ -1,110 +1,98 @@
-import './App.css'
-import { Navbar, Container, Nav } from "react-bootstrap"
-import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { FaXTwitter } from 'react-icons/fa6'
-import { SiGooglescholar } from 'react-icons/si'
-import Puzzles from "./pages/Puzzles"
-import PageNotFound from "./components/PageNotFound"
-import { Routes, Link, Route, Navigate } from "react-router-dom"
-import Research from './pages/Research'
-import Projects from './pages/Projects'
-// import Blog from './pages/Blog'
-import Bio from './components/Bio'
-import RandomWalkBackground from './components/RandomWalkBackground'
-import { GoMail } from 'react-icons/go'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { FiArrowLeft } from 'react-icons/fi';
+import './App.css';
+import RandomWalkBackground from './components/RandomWalkBackground';
+import Home from './pages/Home';
+import Projects from './pages/Projects';
+import PageNotFound from './components/PageNotFound';
+import { Profiles } from './components/Profile';
+import './motion.css';
 
-function App() {
+const Puzzles = lazy(() => import('./pages/Puzzles'));
 
-  const rootStyle = {
-    fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
-  };
-  
+function PagePosition() {
+  const { pathname, hash } = useLocation();
+  const previous = useRef(pathname);
+  useEffect(() => {
+    const section = hash && document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
+    const title = document.querySelector('h1')?.textContent;
+    document.title = !title || title === 'William Guo' ? 'William Guo · UC San Diego' : title + ' · William Guo';
+    if (previous.current !== pathname) {
+      document.getElementById('main-content').focus({ preventScroll: true });
+    }
+    previous.current = pathname;
+  }, [pathname, hash]);
+  return null;
+}
+
+function ProofMark() {
+  function toTop(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('top').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+    if (window.location.hash) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+  }
+
   return (
+    <a className="proof-mark" href="#top" title="Back to top" onClick={toTop}>
+      <span>Back to top</span>
+    </a>
+  );
+}
 
-    <div style={rootStyle}>
-      <NavBar />
-    
-      <div className = "container"
-        style={{
-          minHeight: "calc(100vh - 120px)",
-          marginTop: "10px",
-          marginBottom: "10px",
-        }}
-      >
-        <Routes>
-          <Route path = "/" element = {<Navigate replace to = "/home"/>} />
-          <Route path = "/home" element = {<Bio />}/>
-          <Route path = "/puzzles" element = {<Puzzles />}/>
-          {/* <Route path = "/rants" element = {<Rants />} /> */}
-          <Route path = "/research" element = {<Research />} />
-          <Route path = "/projects" element = {<Projects />} />
-          {/* <Route path = "/blog" element = {<Blog />} /> */}
-          <Route path = "/*" element = {<Navigate replace to = "/404"/>} />
-          <Route path = "/404" element = {<PageNotFound />} />
-        </Routes>
+export default function App() {
+  const { pathname } = useLocation();
+  const [visit, setVisit] = useState(0);
+  const projects = /^\/projects\/?$/.test(pathname);
+  return (
+    <div className="app-shell">
+      <button className="skip-link" onClick={() => document.getElementById('main-content').focus()}>Skip to content</button>
+      {projects && <RandomWalkBackground key={visit} />}
+      <div className="site">
+        <header id="top" tabIndex={-1}>
+          <nav aria-label="Primary navigation">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/projects" onClick={event => {
+              if (projects && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                setVisit(n => n + 1);
+                window.scrollTo(0, 0);
+              }
+            }}>Projects</NavLink>
+            <NavLink to="/puzzles">Puzzles</NavLink>
+          </nav>
+        </header>
+        <main id="main-content" tabIndex={-1}>
+          <Suspense fallback={<p role="status">Loading puzzles…</p>}>
+            <PagePosition />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/puzzles" element={<Puzzles />} />
+              {/* Keep bookmarks to former pages working. */}
+              <Route path="/home" element={<Navigate replace to="/" />} />
+              <Route path="/about" element={<Navigate replace to="/" />} />
+              <Route path="/research" element={<Navigate replace to="/#publications" />} />
+              <Route path="/teaching" element={<Navigate replace to="/#teaching" />} />
+              <Route path="/notes" element={<Navigate replace to="/projects#notes" />} />
+              <Route path="*" element={<PageNotFound />} />
+            </Routes>
+            <ProofMark />
+          </Suspense>
+        </main>
+        {/^\/(projects|puzzles)\/?$/.test(pathname) && (
+          <footer id="profiles">
+            <Profiles />
+            <Link className="return-home" to="/"><FiArrowLeft aria-hidden="true" /> Home</Link>
+          </footer>
+        )}
       </div>
-
-      <SocialBar />
     </div>
-    
-  )
+  );
 }
-
-const NavBar = () => {
-
-  return (
-    <Navbar className='navbar' bg = "light" data-bs-theme = "light" >
-      <Container>
-        <Navbar.Brand className='navbarbrand' as={Link} to="/home"> William Guo </Navbar.Brand>
-        <Nav className='navbarnav'>
-          <Nav.Link as={Link} to = "/home"> Home </Nav.Link>
-          <Nav.Link as={Link} to = "/research"> Research </Nav.Link>
-          <Nav.Link as={Link} to = "/projects"> Projects </Nav.Link>
-          {/* <Nav.Link as={Link} to = "/blog"> Blog </Nav.Link> */}
-          {/* <Nav.Link href = "/puzzles"> Puzzles </Nav.Link> */}
-        </Nav>
-      </Container>
-    </Navbar>
-  )
-}
-
-const SocialBar = () => {
-
-  return (
-    <div style={{
-        position: 'relative',
-        bottom: '0',
-        width: '100%',
-        textAlign: 'center',
-        padding: '10px',
-        backgroundColor: '#f8f9fa' 
-      }}
-    >
-      {/* <p style={{color: '#aaa'}}>
-        willguo6 [at] seas [dot] upenn [dot] edu
-        {' .'}
-      </p> */}
-      {/* <a className="social-icon" href = "https://x.com/willdguo" target="_blank" rel="noreferrer">
-        <FaXTwitter />
-      </a> */}
-      {/* <a className="social-icon" href="mailto:willguo6@seas.upenn.edu"> */}
-      <a className = "social-icon" href="mailto:wig001@ucsd.edu">
-        <GoMail/>
-      </a>
-      <a className = "social-icon" 
-        href = "https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=HwEGXIQAAAAJ"
-        target="_blank" refl = "noreferrer"
-      >
-        <SiGooglescholar />
-      </a>
-      <a className="social-icon" href="https://github.com/willdguo" target="_blank" rel="noreferrer">
-        <FaGithub/>
-      </a>
-      <a className="social-icon" href = "https://www.linkedin.com/in/willdguo/" target="_blank" rel="noreferrer">
-        <FaLinkedin />
-      </a>
-    </div>
-  ) 
-}
-
-export default App;

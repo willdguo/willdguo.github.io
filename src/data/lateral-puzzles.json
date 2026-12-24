@@ -1,0 +1,143 @@
+[
+  {
+    "id": 31,
+    "title": "The Man in the Mask",
+    "difficulty": "easy",
+    "statement": "He could not go home, for the man in the mask was there.",
+    "answer": "He’s a baseball runner. The catcher is waiting at home plate with the ball, ready to tag him out if he tries to score.",
+    "facts": [
+      "A baseball game is in progress. A runner at third base wants to score. Home means home plate, not a house.",
+      "The opposing catcher wears a protective mask and has the ball. The runner can move, but cannot reach home safely. No crime or threat of injury is involved."
+    ],
+    "solve": "Recognize baseball, home plate and the masked catcher. No need to specify a starting base, possession of the ball or exact play.",
+    "hints": [
+      "What does he mean by “home”?",
+      "The mask is ordinary protective equipment.",
+      "The two men are on opposing teams.",
+      "Getting home would score a run."
+    ],
+    "category": "Lateral Puzzles"
+  },
+  {
+    "id": 32,
+    "title": "The Hotel",
+    "difficulty": "easy",
+    "statement": "He parked his car at the hotel, knowing full well he couldn't pay.",
+    "answer": "He’s playing Monopoly with the car token. As soon as he rolled the dice, he knew he’d land on another player’s hotel and wouldn’t be able to afford the rent.",
+    "facts": [
+      "This is a physical game of Monopoly. The car is his playing piece. The hotel is on another player’s property. There is no actual driving or lodging.",
+      "The roll fixed the destination before he moved. He had to land there despite knowing he could not afford the rent. What happened next is unknown."
+    ],
+    "solve": "Identify Monopoly and the car landing on an unaffordable hotel, or describe the equivalent board-game situation. Do not require dice details, a property name, or bankruptcy.",
+    "hints": [
+      "How big is the car?",
+      "Once he knew where he was going, he had no choice about going there.",
+      "A roll of the dice determined the destination.",
+      "Another player owns the property and collects the rent."
+    ],
+    "category": "Lateral Puzzles"
+  },
+  {
+    "id": 24,
+    "title": "Gunpoint",
+    "category": "Lateral Puzzles",
+    "difficulty": "hard",
+    "statement": "A man walks into a bar and asks for a drink. The bartender points a gun at the man. The man says thank you and leaves.",
+    "answer": "The man wanted a drink of water to stop his hiccups. The bartender heard them and gave him a fright instead. It worked, so he thanked the bartender and left without the water.",
+    "facts": [
+      "The bar, bartender and gun are literal. The customer wanted water for his hiccups, not because he was thirsty. The bartender heard the hiccups.",
+      "The bartender deliberately startled him to help. The scare stopped his hiccups before he drank anything. No shot was fired. Nobody was injured or robbed. Whether the gun was loaded is immaterial."
+    ],
+    "solve": "He wanted a drink for his hiccups and the scare cured them. The precise drink and how the bartender noticed are optional.",
+    "hints": [
+      "Take the thank-you seriously.",
+      "What did he want the drink to accomplish?",
+      "The bartender could hear what was bothering him.",
+      "What might a sip of water and a sudden fright both cure?"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "A Cabin on a Mountain",
+    "category": "Lateral Puzzles",
+    "difficulty": "medium",
+    "statement": "A cabin is perched on the side of a mountain. Inside are 50 people, all dead. The cabin has plenty of food, water, and oxygen. The cabin was locked from the inside.",
+    "answer": "It was the passenger cabin of a plane that crashed into the mountain. The impact killed everyone inside.",
+    "facts": [
+      "The cabin was the passenger compartment of an airplane, not a building. It had been in flight. Its door had been secured from inside before the crash.",
+      "All fifty died in the impact. The door jammed and rescuers forced entry. Food and water were incidental. There was no starvation, dehydration or foul play. The cause of the crash is unknown."
+    ],
+    "solve": "Identify an aircraft cabin and a crash on the mountain. Flight details, door mechanics and supplies are optional.",
+    "hints": [
+      "Did they have time to use those supplies?",
+      "What makes you think the cabin was always there?",
+      "The cabin was part of something larger.",
+      "Where might fifty people sit in rows inside a cabin?"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "An Important Call",
+    "difficulty": "hard",
+    "statement": "The man was found unconscious in a pile of glass. A telephone is nearby.",
+    "answer": "After fishing at a lake, he called his wife from a glass phone booth. “It was this big!” he said, spreading his hands to show the size of his catch. He hit the panes so hard that the booth collapsed on him and knocked him unconscious.",
+    "facts": [
+      "He caught a large fish at a lake. He was alone in a glass phone booth calling his wife to tell her about it. She could hear him but could not see him.",
+      "He spread his arms to show the size of the fish. His hands broke the glass walls and the booth collapsed onto him, knocking him unconscious. He was alive when found. It was accidental.",
+      "There was no attack, explosion, aquarium or car crash. Fish species, exact size, specific injuries and who found him are unspecified."
+    ],
+    "solve": "A caller gestured about the size of his fish, broke the glass phone booth and got knocked out in the accident. The wife, lake, precise impact and full collapse need not be named.",
+    "hints": [
+      "The phone and the glass were parts of the same structure.",
+      "He was talking to someone who couldn’t see him.",
+      "He made a gesture that needed more room than he had.",
+      "He spread his hands to show how big something was.",
+      "He’d been fishing at a lake and was describing his catch."
+    ],
+    "category": "Lateral Puzzles"
+  },
+  {
+    "id": 1,
+    "title": "Seeing Dust",
+    "category": "Lateral Puzzles",
+    "difficulty": "hard",
+    "statement": "If he saw the dust, he wouldn't have died.",
+    "answer": "The man was born blind and also suffers from dwarfism. He is a circus performer that earns a living by being the shortest man in the show. One night, a malicious coworker saws off part of his wooden walking stick. When he wakes up that morning and tries to use his walking stick, it doesn't reach the floor, and he erroneously believes he's grown taller. Fearing he'll lose his job, he takes his own life. The presence of sawdust would've alerted him to the fact that he was unchanged - it was the stick that was cut.",
+    "facts": [
+      "He was blind and earned his living as the shortest man in a circus. He believed growing taller would cost him his livelihood.",
+      "A rival used a saw to secretly shorten the wooden walking stick he used every day. The dust was sawdust left from cutting the stick. It was a clue, not a poison or the physical cause of death.",
+      "He noticed the change in the cane’s reach but thought he had grown. His height had not changed. He took his own life out of fear of losing work. Seeing the sawdust would have exposed the trick."
+    ],
+    "solve": "Connect the missed sawdust and shortened cane to mistaken growth and his suicide over work dependent on his height. Blindness alone is insufficient. Circus and rival identity are optional.",
+    "hints": [
+      "The dust was evidence, not a hazard.",
+      "He noticed a change by touch but misunderstood what had changed.",
+      "The dust came from something wooden he used every day.",
+      "If a walking stick no longer reaches the ground as easily, which of two things might have changed?",
+      "His livelihood depended on being unusually short."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Pelican Soup",
+    "category": "Lateral Puzzles",
+    "difficulty": "hard",
+    "statement": "A guy walks into a restaurant and asks for Pelican Soup. Soon afterwards, he is pronounced dead. What happened?",
+    "answer": "Years earlier, after a shipwreck, another survivor had served him what he called pelican soup. The man had long wondered what he’d really eaten. At the restaurant, the first spoonful of genuine pelican soup tasted nothing like the meal he remembered. It convinced him that the other survivor had fed him the flesh of dead shipmates. Horrified by that realization, he took his own life soon afterward.",
+    "facts": [
+      "The restaurant served real, safe pelican soup. He tasted it. No poisoning, allergy, choking, accident, illness or attack caused his death. Did the soup physically kill him? No. Did tasting it set events in motion? Yes. If a question conflates these, ask for Rephrase.",
+      "Years earlier he was stranded after a shipwreck. Another survivor served him flesh from dead shipmates, calling it pelican soup. He ate it unknowingly. Nobody was killed to make the meal.",
+      "He ordered the soup to test a suspicion about the earlier meal. The unfamiliar taste convinced him he had eaten human flesh. The taste triggered the realization but was not scientific proof.",
+      "He took his own life soon after that realization. This is a hidden fact, not a premise. Answer Yes if asked directly, but never volunteer it in a hint. He did not die of shock. The exact method, location of death and who pronounced him dead are irrelevant."
+    ],
+    "solve": "Require both links, including facts already confirmed during play. Tasting real pelican soup made him realize he had unknowingly eaten human flesh in an earlier meal, and that realization led him to take his own life. A guess that he died of shock, or that stops at the earlier meal, is incomplete. Do not require a method, the shipwreck, names, or exact timing.",
+    "hints": [
+      "What happened between placing the order and being pronounced dead?",
+      "The soup was safe. What mattered was what he learned from tasting it.",
+      "He’d ordered it to check a memory from years earlier.",
+      "Two meals had the same name. Only the restaurant served the real thing.",
+      "The first meal was served after a disaster that some of his companions didn’t survive.",
+      "Once he understood what he’d eaten back then, what did he do next?"
+    ]
+  }
+]
