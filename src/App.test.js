@@ -105,7 +105,7 @@ test('puzzle anchors and shuffled order survive filtering, with fixed opening an
   await screen.findByRole('searchbox');
   const ids = () => Array.from(container.querySelectorAll('.puzzle'), item => item.id);
   const ordered = ids();
-  expect(ordered.slice(0, 3)).toEqual(['puzzle-15', 'puzzle-21', 'puzzle-11']);
+  expect(ordered.slice(0, 4)).toEqual(['puzzle-15', 'puzzle-21', 'puzzle-13', 'puzzle-11']);
   expect(ordered[ordered.length - 1]).toBe('puzzle-14');
   expect(screen.queryByText('Lateral Puzzles')).toBeNull();
   expect(screen.queryByText('Add a puzzle')).toBeNull();
@@ -115,20 +115,33 @@ test('puzzle anchors and shuffled order survive filtering, with fixed opening an
   expect(ids()).toEqual(ordered);
 });
 
-test('switching puzzle layouts keeps the query and difficulty but separates both collections', async () => {
-  open('/puzzles?compare=p1');
+test('the sidebar keeps search and difficulty across collections and restricts random picks', async () => {
+  open('/puzzles');
   const search = await screen.findByRole('searchbox');
-  expect(screen.queryByRole('combobox', { name: 'Category' })).toBeNull();
   fireEvent.change(search, { target: { value: 'pelican' } });
-  fireEvent.change(screen.getByLabelText('Difficulty'), { target: { value: 'hard' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Hard' }));
   fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
-  expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(1);
-  fireEvent.click(screen.getByRole('radio', { name: /Stacked/ }));
-  expect(screen.getByRole('searchbox').value).toBe('pelican');
+  expect(search.value).toBe('pelican');
   expect(screen.getByRole('button', { name: 'Hard' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getAllByRole('row')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Random puzzle' }));
+  expect(document.activeElement.id).toBe('puzzle-2');
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
-  expect(within(screen.getByRole('table', { name: 'Mathematical Puzzles' })).getAllByRole('row')).toHaveLength(20);
-  expect(within(screen.getByRole('table', { name: 'Lateral Thinking Puzzles' })).getAllByRole('row')).toHaveLength(5);
+  expect(screen.getAllByRole('row')).toHaveLength(7);
+});
+
+test('the lateral puzzle opens with its statement only, and hints never reveal the answer', async () => {
+  open('/puzzles#puzzle-31');
+  const game = await screen.findByRole('row', { name: /Going Home/ });
+  const row = within(game);
+  expect(game.textContent).not.toMatch(/baseball|catcher/i);
+  fireEvent.click(row.getByRole('button', { name: 'Hint' }));
+  expect(row.getAllByRole('listitem')).toHaveLength(1);
+  fireEvent.click(row.getByRole('button', { name: 'Next hint' }));
+  expect(row.getAllByRole('listitem')).toHaveLength(2);
+  expect(game.textContent).not.toMatch(/baseball|catcher/i);
+  fireEvent.click(row.getByRole('button', { name: 'Answer' }));
+  expect(game.textContent).toMatch(/baseball/);
 });
 
 test.each([
