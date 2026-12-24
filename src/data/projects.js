@@ -1,3 +1,5 @@
+import levinePaper from '../files/Levine-Hat-Game.pdf';
+import levinePage from '../images/levine-first-page.png';
 import multicalibPaper from '../files/Multicalib_CIS6200.pdf';
 import stochasticPaper from '../files/STAT_9310_Project.pdf';
 import stochasticImage from '../images/stat9310_thumb.png';
@@ -6,6 +8,14 @@ import ohqImage from '../images/ohq.png';
 import coworkImage from '../images/cowork2.png';
 
 const projects = [
+  {
+    title: 'Levine Hat Problem', kind: 'AI Findings', date: 'Dec 2026',
+    description: "AI-assisted proof of optimality for Levine's 2-player Hat Problem.",
+    link: levinePaper,
+    github: 'https://github.com/willdguo/levine_hat_problem',
+    image: levinePage,
+    imageAlt: "First page of The value of Levine’s two-player hat problem by William Guo, Jonathan Pei and Vincent Zhang",
+  },
   {
     title: 'NETS 4120 · Algorithmic Game Theory', kind: 'Notes', date: 'April 2024',
     description: 'Lecture notes on algorithmic game theory.',

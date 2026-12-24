@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { FiMaximize2, FiX } from 'react-icons/fi';
+import { FiFileText, FiMaximize2, FiX } from 'react-icons/fi';
+import { PiGithubLogo } from 'react-icons/pi';
 import projects from '../data/projects';
 import Title from '../components/Title';
 import { SectionHeading } from '../components/Section';
@@ -7,6 +8,7 @@ import { SectionHeading } from '../components/Section';
 import SiteLink from '../components/SiteLink';
 
 const sections = [
+  ['ai-findings', 'AI Findings'],
   ['notes', 'Notes'],
   ['course-projects', 'Course projects'],
   ['software', 'Software'],
@@ -39,7 +41,7 @@ function GalleryImage({ project }) {
             <FiX aria-hidden="true" />
           </button>
         </div>
-        <img src={project.image} alt={project.title} loading="lazy" />
+        <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" />
       </dialog>
     </>
   );
@@ -58,6 +60,18 @@ function ProjectList({ items }) {
           </div>
           {project.course && <div className="meta">{project.course}</div>}
           <p>{project.description}</p>
+          {project.github && (
+            <div className="resources">
+              <SiteLink href={project.github}>
+                <PiGithubLogo aria-hidden="true" /> GitHub
+                <span className="destination" aria-hidden="true">github.com</span>
+              </SiteLink>
+              <SiteLink href={project.link} openInNewTab>
+                <FiFileText aria-hidden="true" /> PDF
+                <span className="destination" aria-hidden="true">Full paper</span>
+              </SiteLink>
+            </div>
+          )}
           {project.image && <GalleryImage project={project} />}
         </li>
       ))}
