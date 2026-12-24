@@ -4,7 +4,6 @@ import projects from '../data/projects';
 import Title from '../components/Title';
 import { SectionHeading } from '../components/Section';
 // import { Trail } from '../components/Section';
-import PreviewLink from '../components/PreviewLink';
 import SiteLink from '../components/SiteLink';
 
 const sections = [
@@ -13,6 +12,14 @@ const sections = [
   ['software', 'Software'],
   ['writing', 'Writing'],
 ];
+
+function ProjectLink({ project }) {
+  return (
+    <SiteLink href={project.link} openInNewTab={/\.pdf$/i.test(project.link)}>
+      {project.title}
+    </SiteLink>
+  );
+}
 
 function GalleryImage({ project }) {
   const dialog = useRef(null);
@@ -27,7 +34,7 @@ function GalleryImage({ project }) {
         if (event.target === event.currentTarget) dialog.current.close();
       }}>
         <div className="gallery-heading">
-          <SiteLink href={project.link}>{project.title}</SiteLink>
+          <ProjectLink project={project} />
           <button type="button" onClick={() => dialog.current.close()} aria-label="Close image">
             <FiX aria-hidden="true" />
           </button>
@@ -38,48 +45,43 @@ function GalleryImage({ project }) {
   );
 }
 
-function ProjectList({ items, gallery }) {
+function ProjectList({ items }) {
   return (
     <ul className="projects">
       {items.map(project => (
-        <li key={project.title} className={gallery && project.image ? 'with-image' : undefined}>
+        <li key={project.title} className={project.image ? 'with-image' : undefined}>
           <div className="project-heading">
             <div className="project-title">
-              {project.image && !gallery
-                ? <PreviewLink href={project.link} label={project.title} image={project.image} />
-                : <SiteLink href={project.link}>{project.title}</SiteLink>}
+              <ProjectLink project={project} />
             </div>
             {project.date && <span className="meta">{project.date}</span>}
           </div>
           {project.course && <div className="meta">{project.course}</div>}
           <p>{project.description}</p>
-          {gallery && project.image && <GalleryImage project={project} />}
+          {project.image && <GalleryImage project={project} />}
         </li>
       ))}
     </ul>
   );
 }
 
-export default function Projects({ variant, replay }) {
+export default function Projects() {
   const [filter, setFilter] = useState('');
-  const filtering = variant === 'i2';
   return (
     <>
-      <Title variant={variant} replay={replay}>Projects</Title>
+      <Title>Projects</Title>
       {/* F4, for longer pages: <Trail sections={sections} /> */}
-      {filtering && (
-        <div className="filters" role="group" aria-label="Filter projects">
-          {[['', 'All'], ...sections].map(([id, label]) => (
-            <button type="button" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="filters" role="group" aria-label="Filter projects">
+        {[['', 'All'], ...sections].map(([id, label]) => (
+          <button type="button" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
       {sections.map(([id, kind], index) => (
-        <section key={id} className="row" id={id} hidden={filtering && !!filter && filter !== id}>
+        <section key={id} className="row" id={id} hidden={!!filter && filter !== id}>
           <SectionHeading number={index + 1} id={id}>{kind}</SectionHeading>
-          <ProjectList gallery={variant === 'i3'} items={projects.filter(project => project.kind === kind)} />
+          <ProjectList items={projects.filter(project => project.kind === kind)} />
         </section>
       ))}
     </>

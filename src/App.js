@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { FiArrowLeft, FiPrinter } from 'react-icons/fi';
+import { FiArrowLeft } from 'react-icons/fi';
 import './App.css';
 import RandomWalkBackground from './components/RandomWalkBackground';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
+import Puzzles from './pages/Puzzles';
 import PageNotFound from './components/PageNotFound';
 import { Profiles } from './components/Profile';
-import { Comparison, variants } from './components/Comparison';
 import './motion.css';
 
 function PagePosition() {
@@ -28,40 +28,32 @@ function PagePosition() {
 }
 
 export default function App() {
-  const { pathname, search } = useLocation();
-  const requested = new URLSearchParams(search).get('compare');
-  const variant = Object.hasOwn(variants, requested) ? requested : 'base';
-  const [replay, setReplay] = useState(0);
+  const { pathname } = useLocation();
   const [visit, setVisit] = useState(0);
-  const preview = process.env.NODE_ENV === 'development' || Object.hasOwn(variants, requested);
   const projects = /^\/projects\/?$/.test(pathname);
   return (
-    <div className="app-shell" data-motion={variant}>
+    <div className="app-shell">
       <button className="skip-link" onClick={() => document.getElementById('main-content').focus()}>Skip to content</button>
-      {preview && <Comparison selected={variant} replay={() => setReplay(n => n + 1)} />}
       <PagePosition />
       {projects && <RandomWalkBackground key={visit} />}
       <div className="site">
         <header>
           <nav aria-label="Primary navigation">
-            <NavLink to={'/' + search} end>Home</NavLink>
-            <NavLink to={'/projects' + search} onClick={event => {
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/projects" onClick={event => {
               if (projects && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                 setVisit(n => n + 1);
                 window.scrollTo(0, 0);
               }
             }}>Projects</NavLink>
-            {variant === 'i4' && (
-              <button type="button" className="print-page" onClick={() => window.print()}>
-                <FiPrinter aria-hidden="true" /> Print / Save PDF
-              </button>
-            )}
+            <NavLink to="/puzzles">Puzzles</NavLink>
           </nav>
         </header>
         <main id="main-content" tabIndex={-1}>
           <Routes>
-            <Route path="/" element={<Home variant={variant} replay={replay} />} />
-            <Route path="/projects" element={<Projects variant={variant} replay={replay} />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/puzzles" element={<Puzzles />} />
             {/* Keep bookmarks to former pages working. */}
             <Route path="/home" element={<Navigate replace to="/" />} />
             <Route path="/about" element={<Navigate replace to="/" />} />
@@ -71,10 +63,10 @@ export default function App() {
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </main>
-        {projects && (
+        {/^\/(projects|puzzles)\/?$/.test(pathname) && (
           <footer id="profiles">
             <Profiles />
-            <Link className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
+            <Link className="return-home" to="/"><FiArrowLeft aria-hidden="true" /> Home</Link>
           </footer>
         )}
       </div>

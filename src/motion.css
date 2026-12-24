@@ -1,53 +1,3 @@
-/* Draft controls stay out of the normal production view. */
-.preview-bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding: .35rem;
-  border-bottom: 1px solid var(--line);
-  background: #f0f3f1;
-  color: #414141;
-  font-size: .875rem;
-}
-.preview-bar, .preview-bar > div, .preview-bar label, .preview-bar button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .35rem;
-}
-.preview-bar label, .preview-bar button {
-  position: relative;
-  border: 0;
-  padding-inline: .8rem;
-  border-radius: 5px;
-  min-height: 36px;
-  min-width: 44px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.preview-bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.preview-bar :is(label, button):hover { background: #e0e8e4; }
-.preview-bar label:has(:checked) { color: white; background: #26483d; }
-.preview-bar label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
-.preview-bar button { margin-left: .4rem; }
-.preview-bar ~ .site .profile { top: 6rem; }
-html:has(.preview-bar) { scroll-padding-top: 6rem; }
-@media (max-width: 630px) {
-  .preview-bar, .preview-bar > div { gap: .15rem; }
-  .preview-bar label, .preview-bar button { padding-inline: .35rem; }
-  .preview-bar label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
-
-.preview-bar { flex-wrap: wrap; row-gap: .12rem; }
-.preview-bar .hint { flex-basis: 100%; text-align: center; font-size: .81rem; color: var(--muted); padding: .05rem .5rem .1rem; }
-@media (max-width: 400px) {
-  .preview-bar label { min-width: 38px; }
-  .preview-bar button { margin-left: .1rem; }
-  html:has(.preview-bar) { scroll-padding-top: 7.5rem; }
-}
-
 /* Use the same contact controls under the portrait and in the Projects footer. */
 .profile-links { display: flex; align-items: center; gap: .4rem; }
 .profile .profile-links { margin-top: .8rem; justify-content: space-between; }
@@ -115,44 +65,6 @@ main::after {
 }
 main > h1 .type-name { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
 
-/* Previews stay available by mouse and keyboard on every screen. */
-.peek { position: relative; display: inline-flex; gap: .35rem; align-items: baseline; max-width: 100%; }
-.peek button { display: none; }
-@media (any-pointer: coarse) {
-  .peek button {
-    display: inline-grid;
-    place-items: center;
-    align-self: center;
-    width: 36px;
-    height: 36px;
-    flex: none;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: var(--accent);
-    background: var(--tint);
-    cursor: pointer;
-    font-size: 1.1rem;
-  }
-  .peek button[aria-expanded="true"] { color: var(--paper); background: var(--accent); }
-}
-.preview {
-  display: block;
-  position: absolute;
-  z-index: 3;
-  top: 100%;
-  left: 0;
-  width: min(310px, 100vw - 3rem);
-  padding: .45rem;
-  border-radius: 7px;
-  background: white;
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 24px #1729231c;
-  transform-origin: top left;
-}
-.preview.above { bottom: 100%; top: auto; transform-origin: bottom left; }
-.preview img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: cover; object-position: top; }
-
 /* Trail — a compact reading guide, with motion tied to the reader's position. */
 .trail {
   --step: 2.1rem;
@@ -193,9 +105,7 @@ main > .trail a[aria-current] { background: var(--tint); }
   .profile .trail a[aria-current] { background: var(--tint); }
   main > .trail { gap: .2rem .65rem; }
 }
-@keyframes peek-in { from { transform: translateY(3px) scale(.98); } to { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .preview { animation: peek-in .14s ease-out; }
   .trail::after { transition: transform .18s ease-in-out; }
 }
 
@@ -266,10 +176,10 @@ a:is(:hover, :focus-visible) .destination { display: block; }
   .profile .profile-links a:last-child .destination { right: auto; }
 }
 
-/* Optional features for this round. */
+/* Project filters and gallery */
 .row[hidden] { display: none; }
 .filters { display: flex; flex-wrap: wrap; gap: .3rem; margin: -.7rem 0 1.55rem; }
-.filters button, .print-page, .gallery-heading button {
+.filters button, .gallery-heading button {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
@@ -282,9 +192,8 @@ a:is(:hover, :focus-visible) .destination { display: block; }
   font: inherit;
   font-size: .9rem;
 }
-.filters button:hover, .print-page:hover, .gallery-heading button:hover { background: var(--tint); }
+.filters button:hover, .gallery-heading button:hover { background: var(--tint); }
 .filters [aria-pressed="true"] { color: var(--paper); background: var(--accent); }
-.print-page { margin-left: auto; align-self: center; }
 .thumbnail {
   display: block;
   position: relative;
@@ -304,6 +213,7 @@ a:is(:hover, :focus-visible) .destination { display: block; }
 @media (min-width: 901px) {
   .projects li.with-image { grid-template-columns: 6.1rem minmax(0, 1fr) 8.75rem; }
   .thumbnail { grid-column: 3; grid-row: 1 / span 3; align-self: start; }
+  .projects .with-image { align-items: start; align-content: start; grid-template-rows: auto auto 1fr; }
 }
 @media (min-width: 701px) and (max-width: 900px) {
   .thumbnail { grid-column: 2; }
@@ -323,27 +233,3 @@ dialog::backdrop { background: #0c1d1bd6; }
 .gallery-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem 1rem; }
 .gallery-heading button { font-size: 1.2rem; }
 dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; }
-@media (max-width: 450px) {
-  nav:has(.print-page) { gap: .65rem; }
-  .print-page { font-size: .81rem; padding-inline: 0; }
-}
-
-@media print {
-  @page { margin: 16mm; }
-  body { font-size: 10pt; }
-  body, .app-shell { background: white; }
-  .preview-bar, .skip-link, header, footer, .profile-links, .portrait,
-  .random-walk-layer, .peek button, .preview, .destination, main::after { display: none !important; }
-  .site { width: 100%; padding: 0; }
-  .home, .home .profile, main > .row { display: block; position: static; }
-  .type-name > span { animation: none !important; }
-  .type-name > span::after { display: none; }
-  main { padding-top: 0; }
-  .profile::after { content: "wig001@ucsd.edu"; display: block; margin: -.65rem 0 .75rem; }
-  .index-link { padding: 0; }
-  .row h2 { break-after: avoid; margin-bottom: .6rem; }
-  .row li, .paper { break-inside: avoid; }
-  .projects li + li { margin-top: .8rem; }
-  main > .row { padding-block: .85rem; }
-  .projects li { grid-template-columns: 6rem minmax(0, 1fr); }
-}

@@ -1,4 +1,4 @@
-import { FiBookOpen, FiCode, FiDownload, FiFileText, FiMonitor } from 'react-icons/fi';
+import { FiCode, FiFileText, FiMonitor } from 'react-icons/fi';
 import { SiArxiv } from 'react-icons/si';
 import SiteLink from './SiteLink';
 
@@ -7,7 +7,7 @@ function destination(href) {
   return url.origin === window.location.origin ? 'Local PDF' : url.hostname;
 }
 
-export default function Paper({ paper, variant }) {
+export default function Paper({ paper }) {
   const resources = [
     ['PDF', paper.pdf, FiFileText], ['arXiv', paper.arxiv, SiArxiv],
     [paper.slidesLabel || 'Slides', paper.slides, FiMonitor],
@@ -30,18 +30,6 @@ export default function Paper({ paper, variant }) {
             <span className="destination" aria-hidden="true">{destination(href)}</span>
           </SiteLink>
         ))}
-        {variant === 'i1' && paper.proceedings && (
-          <SiteLink href={paper.proceedings}>
-            <FiBookOpen aria-hidden="true" /> Proceedings
-            <span className="destination" aria-hidden="true">{destination(paper.proceedings)}</span>
-          </SiteLink>
-        )}
-        {variant === 'i1' && paper.bibtex && (
-          <a href={paper.bibtex} download>
-            <FiDownload aria-hidden="true" /> BibTeX
-            <span className="destination" aria-hidden="true">Download .bib</span>
-          </a>
-        )}
       </div>
     </article>
   );

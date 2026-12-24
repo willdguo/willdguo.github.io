@@ -44,11 +44,11 @@ function Bio() {
   );
 }
 
-export default function Home({ variant, replay }) {
+export default function Home() {
   return (
     <div className="home">
       <div className="profile">
-        <Title variant={variant} replay={replay}>William Guo</Title>
+        <Title>William Guo</Title>
         <Portrait />
         <Profiles />
         {/* F4, for longer pages: <Trail sections={sections} /> */}
@@ -58,7 +58,7 @@ export default function Home({ variant, replay }) {
         <News />
         <section className="row" id="publications">
           <SectionHeading number={2} id="publications">Publications</SectionHeading>
-          {publications.map(paper => <Paper key={paper.id} paper={paper} variant={variant} />)}
+          {publications.map(paper => <Paper key={paper.id} paper={paper} />)}
         </section>
         <section className="row" id="teaching">
           <SectionHeading number={3} id="teaching">Teaching</SectionHeading>

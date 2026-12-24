@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { walkCount } from './components/RandomWalkBackground';
@@ -15,7 +15,7 @@ function open(path) {
 test('the homepage links to Projects and retains numbered sections and paper resources', () => {
   open('/');
   const nav = within(screen.getByRole('navigation'));
-  expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Projects']);
+  expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Projects', 'Puzzles']);
   expect(nav.getByRole('link', { name: 'Projects' }).getAttribute('href')).toBe('/projects');
   expect(screen.getByRole('link', { name: 'Link to Publications' }).getAttribute('href')).toBe('#publications');
   screen.getByRole('link', { name: 'PDF' });
@@ -47,6 +47,30 @@ test('the walk count stays in range with a small, rapidly falling tail', () => {
   expect(counts).toEqual([0, 9800, 198, 2]);
 });
 
+test('after 100 steps a walk drops the oldest segment and keeps extending its head', () => {
+  jest.useFakeTimers();
+  const { container, unmount } = open('/projects');
+  try {
+    const walk = container.querySelector('.random-walk-layer g');
+    const vertices = () => {
+      const line = walk.querySelector('line');
+      return [...walk.querySelector('polyline').getAttribute('points').split(' '),
+        [line.getAttribute('x2'), line.getAttribute('y2')].join(',')];
+    };
+    act(() => { jest.advanceTimersByTime(15000); });
+    const first = vertices();
+    expect(first).toHaveLength(101);
+    act(() => { jest.advanceTimersByTime(150); });
+    expect(vertices().slice(0, -1)).toEqual(first.slice(1));
+    act(() => { jest.advanceTimersByTime(30000); });
+    expect(vertices()).toHaveLength(101);
+    expect(vertices()).not.toEqual(first);
+  } finally {
+    unmount();
+    jest.useRealTimers();
+  }
+});
+
 test('Projects keeps the dated notes link separate from previews and opens Quartz in a new tab', () => {
   open('/');
   fireEvent.click(screen.getByRole('link', { name: 'Projects' }));
@@ -62,10 +86,11 @@ test('Projects keeps the dated notes link separate from previews and opens Quart
   screen.getByRole('heading', { name: 'William Guo' });
 });
 
-test.each(['/', '/projects'])('only outside web links open in a new tab on %s', path => {
+test.each(['/', '/projects', '/puzzles'])('external sites and project PDFs open in new tabs on %s', path => {
   open(path);
   for (const link of screen.getAllByRole('link')) {
-    if (link.protocol === 'https:' && link.origin !== window.location.origin) {
+    if ((link.protocol === 'https:' && link.origin !== window.location.origin) ||
+        (path === '/projects' && link.pathname.endsWith('.pdf'))) {
       expect(link.target).toBe('_blank');
       expect(link.relList.contains('noopener')).toBe(true);
     } else {
