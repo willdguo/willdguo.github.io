@@ -154,7 +154,7 @@ test('the sidebar keeps search and difficulty across collections and restricts r
 });
 
 test('overall progress covers both collections even when filtered to one unsolved puzzle', async () => {
-  const { container } = open('/puzzles?compare=w1');
+  const { container } = open('/puzzles');
   try {
     await screen.findByRole('searchbox');
     fireEvent.click(screen.getByRole('button', { name: 'Solved Heptominoes' }));
@@ -163,13 +163,11 @@ test('overall progress covers both collections even when filtered to one unsolve
     fireEvent.click(screen.getByRole('checkbox', { name: 'Unsolved only' }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'hotel' } });
     expect(container.querySelectorAll('.puzzle')).toHaveLength(1);
-    for (const option of screen.getAllByRole('radio')) {
-      fireEvent.click(option);
-      screen.getByText('2 of 27 puzzles solved overall');
-      const wheel = container.querySelector('.progress-wheel');
-      expect(wheel.textContent).toContain('1/20');
-      expect(wheel.textContent).toContain('1/7');
-    }
+    screen.getByText('2 of 27 puzzles solved overall');
+    screen.getByText('25 left');
+    const wheel = container.querySelector('.progress-wheel');
+    expect(wheel.textContent).toContain('1/20');
+    expect(wheel.textContent).toContain('1/7');
   } finally {
     localStorage.removeItem('willdguo.puzzles.solved');
   }

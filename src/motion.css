@@ -25,7 +25,11 @@
 .profile-links a { background: var(--tint); }
 .profile-links a:is(:hover, :focus-visible) { color: var(--paper); background: var(--accent); }
 @keyframes type-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes cursor { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cursor { from, to { opacity: 1; } }
+@keyframes cursor-blink {
+  0%, 40%, 80% { opacity: 1; }
+  20%, 60%, 100% { opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .type-name > span { animation: type-in 1ms step-end calc(60ms * var(--i)) backwards; }
   .type-name > span::after {
@@ -37,7 +41,9 @@
     opacity: 0;
     animation: cursor 60ms step-end calc(60ms * var(--i));
   }
-  .type-name > span:last-child::after { animation-duration: 330ms; }
+  .type-name > span:last-child::after {
+    animation: cursor-blink 1.3s step-end calc(60ms * var(--i));
+  }
 }
 @media (max-width: 700px) {
   .profile .profile-links { display: grid; grid-template-columns: repeat(2, 42px); gap: .65rem; justify-content: start; }

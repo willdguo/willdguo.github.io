@@ -21,10 +21,10 @@ export function Search({ query, change, input }) {
 }
 
 export function Sidebar({ active, switchTo, results, difficulty, changeDifficulty,
-  unsolved, toggleUnsolved, wheel, solved, surprise }) {
+  unsolved, toggleUnsolved, solved, surprise }) {
   return (
     <aside className="puzzle-sidebar">
-      <ProgressWheel design={wheel} solved={solved} />
+      <ProgressWheel solved={solved} />
       <h2>Collection</h2>
       <div role="group" aria-label="Puzzle collection" className="collections">
         {Object.entries(collections).map(([key, name]) => (

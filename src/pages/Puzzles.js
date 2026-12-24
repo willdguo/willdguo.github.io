@@ -7,7 +7,6 @@ import puzzles from '../data/puzzles.json';
 import lateralPuzzles from '../data/lateral-puzzles.json';
 import { collections, levels, Search, Sidebar } from './PuzzleFilters';
 import { CopyPrompt, Hints, HowToPlay } from './LateralGame';
-import { WheelPicker, wheelOptions } from './ProgressWheel';
 import PuzzleText from './PuzzleText';
 import './Puzzles.css';
 
@@ -93,9 +92,6 @@ export default function Puzzles() {
     : hash.slice(1);
   const active = Object.hasOwn(collections, section) ? section
     : new URLSearchParams(search).get('set') === 'lateral' ? 'lateral' : 'math';
-  const requested = new URLSearchParams(search).get('compare');
-  const wheel = Object.hasOwn(wheelOptions, requested) ? requested : 'w1';
-  const comparing = process.env.NODE_ENV === 'development' || Object.hasOwn(wheelOptions, requested);
   const term = query.trim().toLowerCase();
   const matches = puzzle => (!difficulty || puzzle.difficulty === difficulty) &&
     (!unsolved || !solved.has(puzzle.id)) &&
@@ -105,10 +101,7 @@ export default function Puzzles() {
   const filtered = !!(query || difficulty || unsolved);
 
   function switchTo(group) {
-    const params = new URLSearchParams(search);
-    if (group === 'lateral') params.set('set', group);
-    else params.delete('set');
-    navigate({ pathname, search: params.toString() }, { replace: true });
+    navigate({ pathname, search: group === 'lateral' ? '?set=lateral' : '' }, { replace: true });
     if (input.current.getBoundingClientRect().top < 0) {
       input.current.closest('.puzzle-browser').scrollIntoView();
     }
@@ -156,11 +149,10 @@ export default function Puzzles() {
       <Title>Puzzles</Title>
       <p className="puzzle-intro">I love puzzles, ranging from ones that highlight some underlying mathematical concept to ones which are comically pointless. Below are some of my favorites I've encountered throughout the years:</p>
       <div className="puzzle-browser">
-        {comparing && <WheelPicker selected={wheel} />}
         <Sidebar active={active} switchTo={switchTo} results={results}
           difficulty={difficulty} changeDifficulty={setDifficulty} unsolved={unsolved}
           toggleUnsolved={() => setUnsolved(!unsolved)} surprise={surprise}
-          wheel={wheel} solved={solved} />
+          solved={solved} />
         <div className="puzzle-results">
           <Search query={query} change={setQuery} input={input} />
           <div className="puzzle-count">
