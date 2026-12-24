@@ -18,20 +18,22 @@ const lateral = numberItems([
 ]);
 
 function orderPuzzles() {
-  const byId = new Map(puzzles.map(puzzle => [puzzle.id, puzzle]));
+  // Shuffle whole pairs so a second part always follows its first, even at a fixed position.
+  const groups = new Map(puzzles.map(p => [p.id, [p]]));
+  for (const puzzle of puzzles) {
+    if (!groups.has(puzzle.follows)) continue;
+    groups.get(puzzle.follows).push(puzzle);
+    groups.delete(puzzle.id);
+  }
   const first = [15, 21, 13, 11];
   const last = 14;
-  const middle = puzzles.filter(p => !first.includes(p.id) && p.id !== last);
+  const middle = [...groups.keys()].filter(id => !first.includes(id) && id !== last);
 
   for (let i = middle.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [middle[i], middle[j]] = [middle[j], middle[i]];
   }
-  // Keep the two parts in sequence without fixing their position in the shuffle.
-  const part1 = middle.findIndex(p => p.id === 29);
-  const part2 = middle.findIndex(p => p.id === 30);
-  if (part2 >= 0 && part1 > part2) [middle[part1], middle[part2]] = [middle[part2], middle[part1]];
-  return numberItems([...first.map(id => byId.get(id)), ...middle, byId.get(last)].filter(Boolean));
+  return numberItems([...first, ...middle, last].flatMap(id => groups.get(id) || []));
 }
 
 const storageKey = 'willdguo.puzzles.solved';

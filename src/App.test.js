@@ -133,6 +133,13 @@ test('puzzle anchors and shuffled order survive filtering, with fixed opening an
   const ordered = ids();
   expect(ordered.slice(0, 4)).toEqual(['puzzle-15', 'puzzle-21', 'puzzle-13', 'puzzle-11']);
   expect(ordered[ordered.length - 1]).toBe('puzzle-14');
+  expect(ordered).toHaveLength(20);
+  expect(new Set(ordered).size).toBe(20);
+  for (const [first, second] of [[11, 12], [16, 17], [29, 30]]) {
+    const index = ordered.indexOf('puzzle-' + first);
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(ordered[index + 1]).toBe('puzzle-' + second);
+  }
   expect(screen.queryByText('Lateral Puzzles')).toBeNull();
   expect(screen.queryByText('Add a puzzle')).toBeNull();
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Levine' } });

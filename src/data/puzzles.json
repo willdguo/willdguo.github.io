@@ -57,6 +57,7 @@
   },
   {
     "id": 12,
+    "follows": 11,
     "title": "Coins on a Table 2",
     "category": "Brain Teaser",
     "difficulty": "medium",
@@ -97,6 +98,7 @@
   },
   {
     "id": 17,
+    "follows": 16,
     "title": "Lost in the Woods 2",
     "category": "Brain Teaser",
     "difficulty": "hard",
@@ -153,6 +155,7 @@
   },
   {
     "id": 30,
+    "follows": 29,
     "title": "Levine's Hat Puzzle · Part 2",
     "category": "Probability",
     "difficulty": "hard",

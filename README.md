@@ -7,6 +7,7 @@ Responsive research website built with React and deployed to GitHub Pages.
 - Add publications in `src/data/publications.js`. Each entry supports authors, venue, year, abstract, PDF, arXiv, slides, code, and BibTeX.
 - Add projects in `src/data/projects.js`.
 - Edit mathematical puzzles in `src/data/puzzles.json` and lateral thinking puzzles in `src/data/lateral-puzzles.json`. Keep IDs unique across both tables for permalinks and browser-local progress. The middle of the math list shuffles on each visit and remains stable while filtering. Use dollar signs for inline LaTeX, asterisks for italics and backticks for code.
+- For two-part math puzzles, set `follows` on Part 2 to the numeric ID of Part 1. They will shuffle together and keep their individual links and progress.
 - Lateral puzzles use `statement` for the exact opening, `facts` for the host, `hints` in increasing order of specificity, `solve` for required connections, and `answer` for the ending. Copy Prompt encodes the public puzzle data locally to conceal casual spoilers. Redeploy the puzzle Worker after changing the puzzles so the two copies agree.
 - Add updates to `src/data/news.js` in reverse date order. The homepage shows the first three.
 - Edit the bio in `src/pages/Home.js`, profile links in `src/components/Profile.js`, and courses in `src/components/Teaching.js`.
