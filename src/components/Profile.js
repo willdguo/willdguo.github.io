@@ -1,6 +1,6 @@
 import { PiEnvelopeSimple, PiGithubLogo, PiGraduationCap, PiLinkedinLogo } from 'react-icons/pi';
 import SiteLink from './SiteLink';
-import portrait from '../images/willguo6.png';
+import portrait from '../images/willguo6.jpg';
 
 const email = 'wig001@ucsd.edu';
 const profiles = [

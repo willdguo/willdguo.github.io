@@ -1,7 +1,7 @@
 [
   {
     "id": 31,
-    "title": "Going Home",
+    "title": "The Man in the Mask",
     "difficulty": "easy",
     "statement": "He could not go home, for the man in the mask was there.",
     "answer": "He’s a baseball runner. The catcher is waiting at home plate with the ball, ready to tag him out if he tries to score.",
@@ -61,23 +61,23 @@
     "title": "A Cabin on a Mountain",
     "category": "Lateral Puzzles",
     "difficulty": "medium",
-    "statement": "A cabin, locked from the inside, is perched on the side of a mountain. It is forced open, and thirty people are found dead inside. They had plenty of food and water.",
-    "answer": "It was the passenger cabin of a plane that crashed into the mountain. The impact killed everyone inside and jammed the door. Rescuers had to force their way in.",
+    "statement": "A cabin is perched on the side of a mountain. Inside are 50 people, all dead. The cabin has plenty of food, water, and oxygen. The cabin was locked from the inside.",
+    "answer": "It was the passenger cabin of a plane that crashed into the mountain. The impact killed everyone inside.",
     "facts": [
       "The cabin was the passenger compartment of an airplane, not a building. It had been in flight. Its door had been secured from inside before the crash.",
-      "All thirty died in the impact. The door jammed and rescuers forced entry. Food and water were incidental. There was no starvation, dehydration or foul play. The cause of the crash is unknown."
+      "All fifty died in the impact. The door jammed and rescuers forced entry. Food and water were incidental. There was no starvation, dehydration or foul play. The cause of the crash is unknown."
     ],
     "solve": "Identify an aircraft cabin and a crash on the mountain. Flight details, door mechanics and supplies are optional.",
     "hints": [
       "Did they have time to use those supplies?",
       "What makes you think the cabin was always there?",
       "The cabin was part of something larger.",
-      "Where might thirty people sit in rows inside a cabin?"
+      "Where might fifty people sit in rows inside a cabin?"
     ]
   },
   {
     "id": 33,
-    "title": "Broken Glass",
+    "title": "An Important Call",
     "difficulty": "hard",
     "statement": "The man was found unconscious in a pile of glass. A telephone is nearby.",
     "answer": "After fishing at a lake, he called his wife from a glass phone booth. “It was this big!” he said, spreading his hands to show the size of his catch. He hit the panes so hard that the booth collapsed on him and knocked him unconscious.",
@@ -102,7 +102,7 @@
     "category": "Lateral Puzzles",
     "difficulty": "hard",
     "statement": "If he saw the dust, he wouldn't have died.",
-    "answer": "A blind circus performer earned his living as the shortest man in the show. A rival sawed a piece off his wooden cane. When it no longer reached the ground as usual, he thought he’d grown taller. Fearing he’d lose his livelihood, he took his own life. The sawdust would have shown him what really changed.",
+    "answer": "The man was born blind and also suffers from dwarfism. He is a circus performer that earns a living by being the shortest man in the show. One night, a malicious coworker saws off part of his wooden walking stick. When he wakes up that morning and tries to use his walking stick, it doesn't reach the floor, and he erroneously believes he's grown taller. Fearing he'll lose his job, he takes his own life. The presence of sawdust would've alerted him to the fact that he was unchanged - it was the stick that was cut.",
     "facts": [
       "He was blind and earned his living as the shortest man in a circus. He believed growing taller would cost him his livelihood.",
       "A rival used a saw to secretly shorten the wooden walking stick he used every day. The dust was sawdust left from cutting the stick. It was a clue, not a poison or the physical cause of death.",
@@ -122,7 +122,7 @@
     "title": "Pelican Soup",
     "category": "Lateral Puzzles",
     "difficulty": "hard",
-    "statement": "A guy walks into a restaurant and asks for Pelican Soup. Soon afterwards, he is later pronounced dead. What happened?",
+    "statement": "A guy walks into a restaurant and asks for Pelican Soup. Soon afterwards, he is pronounced dead. What happened?",
     "answer": "Years earlier, after a shipwreck, another survivor had served him what he called pelican soup. The man had long wondered what he’d really eaten. At the restaurant, the first spoonful of genuine pelican soup tasted nothing like the meal he remembered. It convinced him that the other survivor had fed him the flesh of dead shipmates. Horrified by that realization, he took his own life soon afterward.",
     "facts": [
       "The restaurant served real, safe pelican soup. He tasted it. No poisoning, allergy, choking, accident, illness or attack caused his death. Did the soup physically kill him? No. Did tasting it set events in motion? Yes. If a question conflates these, ask for Rephrase.",

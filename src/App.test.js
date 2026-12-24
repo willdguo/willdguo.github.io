@@ -163,7 +163,6 @@ test('overall progress covers both collections even when filtered to one unsolve
     await screen.findByRole('searchbox');
     fireEvent.click(screen.getByRole('button', { name: 'Solved Heptominoes' }));
     fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
-    fireEvent.click(document.querySelector('.catalogue-expand summary'));
     fireEvent.click(screen.getByRole('button', { name: /Gunpoint, hard/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Solved Gunpoint' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Unsolved only' }));
@@ -198,18 +197,19 @@ test('the lateral puzzle opens with its statement only, and hints never reveal t
 const originalFetch = global.fetch;
 afterEach(() => { global.fetch = originalFetch; });
 
-test('the cabin round preserves history across catalogues and separates solutions from questions', async () => {
+test('the cabin round preserves history across puzzles and separates solutions from questions', async () => {
   global.fetch = jest.fn()
     .mockResolvedValueOnce({ ok: true, json: async () => ({ verdict: 'Yes' }) })
     .mockResolvedValueOnce({ ok: true, json: async () => ({ verdict: 'Correct' }) });
-  open('/puzzles?set=lateral&catalogue=k1');
+  open('/puzzles?set=lateral');
   const scene = await screen.findByRole('article', { name: 'A Cabin on a Mountain' });
   const round = within(scene);
   fireEvent.change(round.getByRole('textbox', { name: 'Your question' }), { target: { value: 'Was it a plane crash?' } });
   fireEvent.click(round.getByRole('button', { name: 'Ask' }));
   within(await round.findByRole('log')).getByText('Yes');
   expect(round.queryByText(/passenger cabin/)).toBeNull();
-  fireEvent.click(screen.getByRole('radio', { name: /K3/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^The Hotel,/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^A Cabin on a Mountain,/ }));
   within(round.getByRole('log')).getByText('Yes');
   fireEvent.click(round.getByRole('button', { name: 'Solve it' }));
   fireEvent.change(round.getByRole('textbox', { name: 'Your solution' }), { target: { value: 'A plane crashed.' } });
@@ -222,24 +222,20 @@ test('the cabin round preserves history across catalogues and separates solution
   screen.getByText('0 of 27 puzzles solved overall');
 });
 
-test.each(['k1', 'k2', 'k3', 'k4'])('catalogue %s highlights the cabin and switches games', async design => {
-  const { container } = open('/puzzles?set=lateral&catalogue=' + design);
+test('the visible catalogue highlights the cabin and switches games', async () => {
+  const { container } = open('/puzzles?set=lateral');
   const article = await screen.findByRole('article');
   expect(article.classList.contains('chosen')).toBe(true);
   const selected = () => container.querySelector('.catalogue-list button[aria-current="true"]').dataset.puzzleId;
   expect(selected()).toBe('3');
   expect(container.querySelectorAll('.catalogue-list button')).toHaveLength(7);
-  const dialog = container.querySelector('dialog');
-  if (dialog) {
-    dialog.showModal = () => dialog.setAttribute('open', '');
-    dialog.close = () => dialog.removeAttribute('open');
-    fireEvent.click(container.querySelector('.catalogue-open'));
-  }
-  if (design === 'k1') fireEvent.click(container.querySelector('.catalogue-expand summary'));
+  expect(container.querySelectorAll('.catalogue-preview')).toHaveLength(7);
+  expect(screen.queryByRole('radiogroup')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'View puzzle catalogue' }));
+  expect(document.activeElement.dataset.puzzleId).toBe('3');
   fireEvent.click(container.querySelector('[data-puzzle-id="31"]'));
   expect(article.id).toBe('puzzle-31');
   expect(selected()).toBe('31');
-  if (dialog) expect(dialog.hasAttribute('open')).toBe(false);
 });
 
 test('a quota error keeps the draft and suggests a friend or the copyable AI prompt', async () => {
@@ -254,7 +250,7 @@ test('a quota error keeps the draft and suggests a friend or the copyable AI pro
 });
 
 test('the lateral draft survives filtering to zero results or switching collections', async () => {
-  open('/puzzles?set=lateral&catalogue=k2');
+  open('/puzzles?set=lateral');
   const question = () => screen.getByRole('textbox', { name: 'Your question' });
   const search = await screen.findByRole('searchbox');
   fireEvent.change(question(), { target: { value: 'Was it an accident?' } });

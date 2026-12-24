@@ -170,7 +170,7 @@ export default function Puzzles() {
   return (
     <>
       <Title>Puzzles</Title>
-      <p className="puzzle-intro">I love puzzles, ranging from ones that highlight some underlying mathematical concept to ones which are comically pointless. Below are some of my favorites I've encountered throughout the years:</p>
+      <p className="puzzle-intro"> Over the years, I've collected a number of puzzles, ranging from ones rooted in some underlying concept to ones which are comically pointless. Below are my favorites.</p>
       <div className={'puzzle-browser' + (playing ? ' playing-lateral' : '') + (expanded ? ' expanded' : '')}>
         <Sidebar active={active} switchTo={switchTo} results={results}
           difficulty={difficulty} changeDifficulty={setDifficulty} unsolved={unsolved}

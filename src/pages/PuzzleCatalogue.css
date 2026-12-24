@@ -1,12 +1,5 @@
-.puzzle-catalogue { container-type: inline-size; }
-.catalogue-expand, .catalogue-below { margin-top: 1.25rem; }
-.catalogue-grid, .catalogue-drawer { margin-bottom: 1.15rem; }
-.catalogue-heading, .puzzle-catalogue summary, .puzzle-catalogue .catalogue-open {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-}
-.catalogue-heading { margin-bottom: .6rem; }
+.puzzle-catalogue { container-type: inline-size; margin-top: 1.25rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.catalogue-heading { display: flex; align-items: center; gap: .65rem; margin-bottom: .6rem; }
 .catalogue-progress {
   margin-left: auto;
   color: var(--muted);
@@ -15,21 +8,6 @@
   font-weight: 400;
   white-space: nowrap;
 }
-.puzzle-catalogue summary, .puzzle-catalogue .catalogue-open {
-  width: 100%;
-  min-height: 2.85rem;
-  padding: .55rem .85rem;
-  background: var(--soft);
-  color: var(--accent);
-  font-size: .94rem;
-  font-weight: 500;
-  border-radius: .45rem;
-  list-style: none;
-}
-.catalogue-expand summary::-webkit-details-marker { display: none; }
-.catalogue-expand summary:hover, .puzzle-catalogue .catalogue-open:hover { background: var(--tint); }
-.catalogue-expand[open] summary { margin-bottom: .4rem; }
-.catalogue-expand[open] summary svg:last-child { transform: rotate(180deg); }
 .catalogue-list { display: grid; gap: .15rem; }
 .catalogue-list li, .catalogue-title { min-width: 0; }
 .catalogue-list button {
@@ -55,7 +33,6 @@
 .catalogue-level { color: var(--muted); text-transform: capitalize; font-size: .79rem; }
 .catalogue-status { display: flex; color: #79827e; }
 .catalogue-status.done { color: var(--accent); }
-.catalogue-below { padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .catalogue-preview {
   display: block;
   overflow: hidden;
@@ -67,58 +44,7 @@
   color: var(--muted);
 }
 
-/* Keep a two-line tile layout for the shortest notebook columns. */
-.catalogue-grid .catalogue-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
-.catalogue-grid button {
-  grid-template-columns: auto 1fr auto;
-  gap: .28rem .5rem;
-  padding: .5rem .55rem;
-  height: 100%;
-  align-content: start;
-  border: 1px solid var(--line);
-  font-size: .85rem;
-}
-.catalogue-grid button[aria-current] { border-color: var(--accent); box-shadow: none; }
-.catalogue-grid .catalogue-title { grid-area: 2 / 1 / auto / -1; }
-@container (max-width: 600px) {
-  .catalogue-grid .catalogue-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @container (max-width: 355px) {
-  .puzzle-catalogue summary, .puzzle-catalogue .catalogue-open { gap: .4rem; font-size: .87rem; padding-inline: .55rem; }
   .catalogue-list button { padding-inline: .55rem; column-gap: .4rem; font-size: .85rem; }
   .catalogue-progress { font-size: .77rem; }
-}
-
-.catalogue-drawer dialog {
-  position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0;
-  width: min(26rem, 100vw);
-  max-width: 100vw;
-  height: 100%;
-  max-height: 100%;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 0;
-  overscroll-behavior: contain;
-}
-.catalogue-drawer dialog::backdrop { background: #0c1d1b52; }
-.catalogue-panel { min-height: 100%; padding: 1rem; container-type: inline-size; }
-.catalogue-panel .catalogue-close {
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: .35rem;
-  font-size: 1.1rem;
-}
-.catalogue-panel .catalogue-close:hover { background: var(--tint); }
-@media (max-width: 660px) {
-  .catalogue-drawer dialog {
-    width: 100%;
-    height: auto;
-    max-height: 86%;
-    inset: auto 0 0;
-    border-radius: .9rem .9rem 0 0;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
 }

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import {
   FiCheckCircle, FiChevronLeft, FiChevronRight, FiCircle, FiEdit3, FiFlag,
   FiHelpCircle, FiList, FiMessageCircle,
@@ -10,21 +9,7 @@ import { playTurn, starter } from './puzzleHost';
 import PuzzleCatalogue from './PuzzleCatalogue';
 import './LateralPlayer.css';
 
-const designs = { k1: 'Expand', k2: 'List', k3: 'Grid', k4: 'Drawer' };
 const empty = { turns: [], hint: 0, mode: 'ask', ask: '', solve: '', finished: false, pending: false, error: '' };
-
-function DesignPicker({ design, change }) {
-  return (
-    <div className="chat-picker" role="radiogroup" aria-label="Compare puzzle catalogues">
-      {Object.entries(designs).map(([key, label]) => (
-        <label key={key}>
-          <input type="radio" name="play-layout" checked={key === design} onChange={() => change(key)} />
-          {key.toUpperCase()} <span>{label}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
 
 function History({ turns }) {
   const log = useRef(null);
@@ -99,15 +84,11 @@ function Composer({ round, puzzle, update, submit }) {
 }
 
 export default function LateralPlayer({ puzzles, puzzle, choose, solved, onSolve, rounds, setRounds }) {
-  const { search, pathname, hash } = useLocation();
-  const navigate = useNavigate();
-  const requested = new URLSearchParams(search).get('catalogue');
-  const design = Object.hasOwn(designs, requested) ? requested : 'k1';
   const [confirm, setConfirm] = useState(null);
   const round = rounds[puzzle.id] || empty;
   const index = puzzles.indexOf(puzzle);
   const done = solved.has(puzzle.id);
-  const catalogue = { puzzles, puzzle, solved, design, choose: id => choose(id, true) };
+  const catalogue = useRef(null);
   const questions = round.turns.filter(t => t.mode === 'ask').length;
   const article = useRef(null);
   const previous = useRef({ id: puzzle.id, count: round.turns.length });
@@ -125,16 +106,8 @@ export default function LateralPlayer({ puzzles, puzzle, choose, solved, onSolve
     setRounds(old => ({ ...old, [puzzle.id]: { ...(old[puzzle.id] || empty), ...changes } }));
     setConfirm(null);
   }
-  function change(next) {
-    const params = new URLSearchParams(search);
-    params.set('set', 'lateral');
-    params.delete('chat');
-    params.set('catalogue', next);
-    navigate({ pathname, search: params.toString(), hash }, { replace: true });
-  }
   function browse() {
-    const list = article.current.nextElementSibling;
-    if (list.matches('details')) list.open = true;
+    const list = catalogue.current;
     list.querySelector('[aria-current]')?.focus({ preventScroll: true });
     list.scrollIntoView({ block: 'nearest' });
   }
@@ -161,25 +134,21 @@ export default function LateralPlayer({ puzzles, puzzle, choose, solved, onSolve
   }
   const status = <span className="turn-count">{questions} {questions === 1 ? 'question' : 'questions'}</span>;
   return (
-    <div className="play-area" data-chat="c3">
-      {(process.env.NODE_ENV === 'development' || Object.hasOwn(designs, requested)) &&
-        <DesignPicker design={design} change={change} />}
+    <div className="play-area">
       <div className="play-guide">
         <h2>How to play</h2>
         <p>Ask yes/no questions. Choose <strong>Solve it</strong> when you can explain what happened.</p>
         <p className="host-note">Cloudflare AI answers using your message and up to four recent questions and replies.</p>
       </div>
-      <PuzzleCatalogue {...catalogue} placement="before" />
       <article ref={article} id={'puzzle-' + puzzle.id} tabIndex={-1}
         className="play-round chosen"
         aria-label={puzzle.title}>
         <div className="play-select">
           <h2>{puzzle.title}</h2>
           <div className="stepper">
-            {(design === 'k1' || design === 'k2') &&
-              <button className="browse-all" type="button" onClick={browse} aria-label="View puzzle catalogue">
-                <FiList aria-hidden="true" /> <span>All puzzles</span>
-              </button>}
+            <button className="browse-all" type="button" onClick={browse} aria-label="View puzzle catalogue">
+              <FiList aria-hidden="true" /> <span>All puzzles</span>
+            </button>
             <button type="button" disabled={puzzles.length < 2} aria-label="Previous puzzle"
               onClick={() => choose(puzzles[(index + puzzles.length - 1) % puzzles.length].id)}><FiChevronLeft /></button>
             <span>{index + 1} / {puzzles.length}</span>
@@ -235,7 +204,8 @@ export default function LateralPlayer({ puzzles, puzzle, choose, solved, onSolve
           </details>
         </div>
       </article>
-      <PuzzleCatalogue {...catalogue} placement="after" />
+      <PuzzleCatalogue listRef={catalogue} puzzle={puzzle} puzzles={puzzles}
+        solved={solved} choose={id => choose(id, true)} />
     </div>
   );
 }

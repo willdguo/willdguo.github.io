@@ -6,13 +6,15 @@ export function HowToPlay() {
   return (
     <section className="how-to" aria-labelledby="play-heading">
       <h2 id="play-heading">How to play</h2>
-      <p>Ask a friend who knows the answer or an AI host one yes/no question at a time.
-        The host replies <em>Yes</em>, <em>No</em>, <em>Maybe</em> if it’s possible but uncertain,{' '}
+      <p>Ask a friend who knows the answer, or an AI host, yes/no questions to figure out the scenario.
+        The host can reply <em>Yes</em>, <em>No</em>, <em>Maybe</em> if it’s possible but uncertain,{' '}
         <em>Irrelevant</em> if it doesn’t matter, or <em>Rephrase</em> if your question is ambiguous.</p>
       <p>Playing solo? Choose <strong>Copy Prompt</strong> and paste it into a fresh AI chat.
         Ask for a <strong>Hint</strong>, type <strong>Solve:</strong> followed by your explanation,
         or type <strong>Give up</strong> to see the answer.</p>
-      <p className="claude-note">Using Claude? I recommend turning off Thinking, if available, before you paste. Its reasoning may spoil the solution.</p>
+      <p className="claude-note">
+        Turn off thinking/reasoning, if possible, before you paste. Most models will spoil the solution if reasoning is visible.
+      </p>
     </section>
   );
 }

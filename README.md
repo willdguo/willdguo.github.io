@@ -18,7 +18,7 @@ Responsive research website built with React and deployed to GitHub Pages.
 - External websites, the Quartz notes, project PDFs and publication slides open in new tabs. Local pages and section links open in the current tab.
 - Home includes the bio, news, publications and teaching. Projects includes category filters and an expandable gallery. Puzzles supports search and filtering by difficulty.
 - Open `/puzzles?set=lateral` for lateral thinking or `/puzzles` for mathematical puzzles. The sidebar filters each collection, selects a random matching puzzle, and tracks solved IDs locally.
-- Compare the four C3 notebook catalogues at `/puzzles?set=lateral&catalogue=k1` through `k4`. The switcher keeps drafts and history for each puzzle while the Puzzles page is open.
+- Select **All puzzles** to jump to the catalogue below the notebook. Each puzzle keeps its own drafts and history while the Puzzles page is open.
 - The progress gauge counts both collections independently of the active filters. The outer band shows difficulty and the inner band shows collection.
 - The F4 reading guide is retained in `src/components/Section.js`. Uncomment the Trail import and element on either page to restore it, plus the sections list on Home.
 - `npm test` runs the test suite.

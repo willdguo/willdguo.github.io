@@ -53,13 +53,13 @@
     "category": "Brain Teaser",
     "difficulty": "medium",
     "statement": "A hundred coins of radius $1$ cover a rectangular table. They can overlap and overhang the edges. Show that $400$ coins of radius $1/2$ can cover the same table.",
-    "answer": "Shrink the whole arrangement, table included, by a factor of $1/2$. The smaller coins now cover a quarter of the original table. Make four copies."
+    "answer": "Consider shrinking the table and coins by a factor of $1/2$. The shrunk coins, which now have radius 1/2, now cover a quarter of the original table. Copying this configuration $4$ times gives a feasible covering."
   },
   {
     "id": 12,
     "title": "Coins on a Table 2",
     "category": "Brain Teaser",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "statement": "100 identical coins of radius 1 are placed on a rectangular table without overlap such that there is no room for another coin to be placed without overlapping with an existing coin. Prove that the table can be covered by 400 coins of radius 1.",
     "answer": "A key component of this puzzle is to quantify what it means for there to be \"no room for another coin\". Ultimately, this condition can be quantified by the following observation: there is no point on the table that is greater than a distance of 1 from the edge of any coin around it, or a distance of 2 from any coin center. Now, consider a homothety of radius 1/2 about one of the corners of the table. Note that within the quarter rectangle created by this dilation, there is no point that is a distance greater than 1 away from the newly mapped coin centers. As such, all points within this quarter will be covered by coins of radius 1 placed on the images of the coin centers. Copying this quarter for all 4 quarters of the rectangle yields a rectangle fully covered by 400 coins of radius 1."
   },
@@ -84,7 +84,7 @@
     "title": "Heptominoes",
     "category": "Brain Teaser",
     "difficulty": "medium",
-    "statement": "There are 108 distinct *heptominoes* (like the four-square *tetrominoes* in Tetris, but with seven squares joined edge to edge), counting rotations and reflections as the same shape. Prove that you can’t tile a $7 \\times 108$ rectangle with one of each.",
+    "statement": "There are 108 distinct *heptominoes* (like the four-square *tetrominoes* in Tetris, but with seven squares joined edge to edge), counting rotations and reflections as the same shape. Prove that for every $m, n \\in \\mathbb{Z}$ with $mn = 7 \\times 108$, you can’t tile a $m \\times n$ rectangle with one of each heptomino.",
     "answer": "Take a $3 \\times 3$ square and remove the center and one corner. The center is still blocked on all four sides, so no other heptomino can reach it."
   },
   {
@@ -108,24 +108,24 @@
     "title": "Ctrl+C Ctrl+V",
     "category": "Brain Teaser",
     "difficulty": "medium",
-    "statement": "You cut a circular hole of radius $1$ cm in a square of side $100$ cm, but it’s off-center. Divide the remaining square into any number of pieces that can be rearranged such that the hole is centered. Can you do it with at most $2\\pi$ cm of additional cuts?",
-    "answer": "Cut around the circle where the hole should have been. Rotate the cutout halfway around the midpoint between the two centers to fill the old hole. If the circles overlap, the cutout is a crescent and the same half-turn still works. The cut is at most one circumference, $2\\pi$ cm."
+    "statement": "You cut a circular hole of radius $1$ cm in a square with side length $100$ cm, but it’s off-center. To fix this, you may cut the remaining square into various pieces that can be rearranged into a square of side length 100 cm with a 1 cm hole at its center. What's the minimum total length that you need to cut to accomplish this?",
+    "answer": "$2\\pi$. Cut around the circle where the hole should have been, and use what you've cut out to fill the off-center circle. Your total cut length is at most one circumference, or $2\\pi$ cm."
   },
   {
     "id": 20,
     "title": "A Simple Function",
     "category": "Coding",
     "difficulty": "easy",
-    "statement": "Write a function that swaps the characters `c` and `4`. Those are the only possible inputs. No conditionals, loops, or indexing.",
-    "answer": "In Python, use `return chr(151 - ord(x))`. The ASCII codes for `c` and `4` are 99 and 52. Subtracting either from their sum gives the other."
+    "statement": "Write a function that will be only be tested on two possible inputs: if the input is `c`, you should output `4`, and if the input is `4`, you should output `c`. You are not allowed to use conditionals, loops, or indexing.",
+    "answer": "Many cool solutions, perhaps the simplest of which is `return chr(151 - ord(x))`: the ASCII codes for `c` and `4` are 99 and 52, and subtracting one from their sum gives the other."
   },
   {
     "id": 21,
     "title": "Maximize P(red)",
     "category": "Brain Teaser",
     "difficulty": "hard",
-    "statement": "You shuffle a standard deck of 52 cards. At each turn, either bet that the top card is red and end the game, or reveal it and discard it. Discarding the entire deck loses. What’s the best strategy, and how often does it win?",
-    "answer": "Bet immediately and win with probability $1/2$. Why can’t waiting help? Whenever you decide to bet, the next card and the last card are equally likely to be red, given everything you’ve seen. So you might as well bet on the last card. Any strategy that always bets wins exactly half the time."
+    "statement": "You shuffle a standard deck of 52 cards. At each turn, you either bet that the top card is red, which ends the game, or reveal it and then discard it. Discarding the entire deck results in a loss. What’s the best strategy, and how often does it win?",
+    "answer": "Bet immediately and win with probability $1/2$. Note waiting can't help - whenever you decide to bet, the next card and the last card are equally likely to be red, given everything you’ve seen. Then, you may as well bet on the last card. Indeed, any strategy that always bets at a certain index wins with probability 1/2."
   },
   {
     "id": 22,
@@ -148,15 +148,15 @@
     "title": "Levine's Hat Puzzle · Part 1",
     "category": "Probability",
     "difficulty": "medium",
-    "statement": "Alice and Bob each wear an infinite stack of hats, numbered from the bottom up. Each hat is independently black or white with equal probability. They can agree on a strategy beforehand, then each sees only the other’s stack. Without communicating, they simultaneously point to one hat on their own head. Can they both pick black hats with probability greater than $1/4$?",
-    "answer": "Each picks the level of the first black hat on the other’s stack. They win exactly when the first black hats line up. Skip levels where both hats are white. Of the three equally likely pairs at the first remaining level, one is all black. So they win with probability $1/3$."
+    "statement": "Alice and Bob each wear an infinite stack of hats, numbered from the bottom up. Each hat is independently black or white with probability 1/2. They can agree on a strategy beforehand, then each sees only the other’s stack. Without communicating, they simultaneously choose one hat on their own head. Can they guarantee that they both pick black hats with probability greater than $1/4$?",
+    "answer": "Each picks the level of the first black hat on the other’s stack. They win exactly when the first black hats line up.  To see that this succeeds with probability 1/3, note the three possible events (1W1B, 2W, 2B) are equally likely."
   },
   {
     "id": 30,
     "title": "Levine's Hat Puzzle · Part 2",
     "category": "Probability",
     "difficulty": "hard",
-    "statement": "Now there are $n$ players. Each wears an infinite stack of independent fair black and white hats, sees every stack except their own, and simultaneously picks one of their own hats. They may plan beforehand but can’t communicate during the game. Find a strategy that makes everyone pick black with probability $\\Theta(1/\\log n)$.",
+    "statement": "Suppose there are $n$ players. Each player wears an infinite stack of hats, independently colored black or white w.p. 1/2. Each sees every stack except their own. When the game commences, all players simultaneously pick one of their own hats. They may plan beforehand but can’t communicate during the game. Find a strategy that guarantees everyone picks a black hat with probability $\\Theta(1/\\log n)$.",
     "answer": "Use Peter Winkler’s modular trick. Let $t=\\lceil\\log_2(2n)\\rceil$ and number the first $t$ hats on each stack from $0$ to $t-1$. Agree on a uniformly random residue $R$ modulo $t$ before the hats are dealt.\n\nLet $Y_j$ be the first black level on stack $j$. Player $i$ chooses the unique level $x_i$ with $x_i\\equiv R-\\sum_{j\\ne i}Y_j\\pmod t$. If a visible stack has no black hat in the block, choose level zero.\n\nBy a union bound, every block has a black hat with probability at least $1-n2^{-t}\\ge 1/2$. When $R\\equiv\\sum_jY_j\\pmod t$, everyone picks their first black hat. That gives at least $1/(2t)$.\n\nIf any block is all white, we lose. Otherwise, condition on the first black levels. A wrong residue shifts every choice by the same nonzero offset. If any choice wraps around, it lands before the first black hat. Otherwise the chosen hats are independent fair draws. Thus the win probability is at most $1/t+2^{-n}$.\n\nNo shared randomness? Have Alice always pick her bottom hat. The others can read a uniform $R$ from the rest of her stack and use the strategy among themselves. This costs only a constant factor.",
     "source": {
       "label": "Winkler’s strategy, Theorem 7",
