@@ -1,0 +1,29 @@
+{
+  "files": {
+    "main.css": "/static/css/main.347bf4c2.css",
+    "main.js": "/static/js/main.36e726a1.js",
+    "static/css/940.b23fbb33.chunk.css": "/static/css/940.b23fbb33.chunk.css",
+    "static/js/940.8453b8ab.chunk.js": "/static/js/940.8453b8ab.chunk.js",
+    "static/js/400.50211199.chunk.js": "/static/js/400.50211199.chunk.js",
+    "static/media/Levine-Hat-Game.pdf": "/static/media/Levine-Hat-Game.a918e57c96bcecf277bd.pdf",
+    "static/media/willguo6.jpg": "/static/media/willguo6.a7f05bcae890963d9588.jpg",
+    "static/media/ohq.png": "/static/media/ohq.ea84bc69e45a4cd3b112.png",
+    "static/media/DIMACS_slides.pdf": "/static/media/DIMACS_slides.bb4b82ebf9385119d26d.pdf",
+    "static/media/levine-first-page.png": "/static/media/levine-first-page.8b2b560134b8b50e4f74.png",
+    "static/media/Multicalib_CIS6200.pdf": "/static/media/Multicalib_CIS6200.3779e095154aec9c37c0.pdf",
+    "static/media/multicalib_thumb.png": "/static/media/multicalib_thumb.7c7b32365da375bb8b29.png",
+    "static/media/STAT_9310_Project.pdf": "/static/media/STAT_9310_Project.2b89ee9944c16096935b.pdf",
+    "static/media/stat9310_thumb.png": "/static/media/stat9310_thumb.77b91f804a2b70584763.png",
+    "static/media/cowork2.png": "/static/media/cowork2.5a42afc46f6024558cd9.png",
+    "index.html": "/index.html",
+    "main.347bf4c2.css.map": "/static/css/main.347bf4c2.css.map",
+    "main.36e726a1.js.map": "/static/js/main.36e726a1.js.map",
+    "940.b23fbb33.chunk.css.map": "/static/css/940.b23fbb33.chunk.css.map",
+    "940.8453b8ab.chunk.js.map": "/static/js/940.8453b8ab.chunk.js.map",
+    "400.50211199.chunk.js.map": "/static/js/400.50211199.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.347bf4c2.css",
+    "static/js/main.36e726a1.js"
+  ]
+}
