@@ -14,7 +14,7 @@ Responsive research website built with React and deployed to GitHub Pages.
 ## Local development
 
 - `npm start` starts the development server.
-- Each visit to Projects starts one to three random walks in the side margins. The probabilities are 98%, 1.98%, and 0.02%, giving a mean of 1.0202. Each path retains the last 100 steps and keeps moving. Motion pauses in hidden tabs and stops for reduced motion.
+- Each visit to Projects starts random walks in the side margins. One walk has probability 59.5%, two have 38.5%, and three have 1%. The remaining 1% is split between four or more walks, halving at each count. After 100 steps the tail retracts in sync with the growing head. Motion pauses in hidden tabs and when reduced motion is enabled.
 - External websites, the Quartz notes and project PDFs open in new tabs. Local pages, section links and publication slides open in the current tab.
 - Home includes the bio, news, publications and teaching. Projects includes category filters and an expandable gallery. Puzzles supports search and filtering by difficulty.
 - Open `/puzzles?set=lateral` for lateral thinking or `/puzzles` for mathematical puzzles. The sidebar filters each collection, selects a random matching puzzle, and tracks solved IDs locally.

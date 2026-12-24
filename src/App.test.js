@@ -41,33 +41,55 @@ test('walks start only on entering Projects and ignore ordinary clicks', () => {
   expect(walks()).toHaveLength(0);
 });
 
-test('the walk count stays in range with a small, rapidly falling tail', () => {
-  const counts = [0, 0, 0, 0];
-  for (let i = 0; i < 10000; i++) counts[walkCount((i + .5) / 10000)]++;
-  expect(counts).toEqual([0, 9800, 198, 2]);
+test('walk counts reserve one percent for four or more, halving at each count', () => {
+  const counts = new Map();
+  for (let i = 0; i < 100000; i++) {
+    const n = walkCount((i + .5) / 100000);
+    counts.set(n, (counts.get(n) || 0) + 1);
+  }
+  expect([1, 2, 3, 4, 5, 6].map(n => counts.get(n))).toEqual([59500, 38500, 1000, 500, 250, 125]);
+  expect(walkCount(0)).toBe(1);
+  expect(Number.isFinite(walkCount(1 - Number.EPSILON))).toBe(true);
 });
 
-test('after 100 steps a walk drops the oldest segment and keeps extending its head', () => {
-  jest.useFakeTimers();
+test('the tail and its marker retract in sync with the head after 100 steps', () => {
+  let frame;
+  const raf = jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    frame = callback;
+    return 1;
+  });
   const { container, unmount } = open('/projects');
   try {
     const walk = container.querySelector('.random-walk-layer g');
-    const vertices = () => {
-      const line = walk.querySelector('line');
-      return [...walk.querySelector('polyline').getAttribute('points').split(' '),
-        [line.getAttribute('x2'), line.getAttribute('y2')].join(',')];
-    };
-    act(() => { jest.advanceTimersByTime(15000); });
-    const first = vertices();
-    expect(first).toHaveLength(101);
-    act(() => { jest.advanceTimersByTime(150); });
-    expect(vertices().slice(0, -1)).toEqual(first.slice(1));
-    act(() => { jest.advanceTimersByTime(30000); });
-    expect(vertices()).toHaveLength(101);
-    expect(vertices()).not.toEqual(first);
+    const path = walk.querySelector('polyline');
+    const marker = walk.querySelector('circle');
+    const vertices = () => path.getAttribute('points').trim().split(/\s+/)
+      .map(pair => pair.split(',').map(Number));
+    const tick = ms => act(() => frame(ms));
+    const start = ['cx', 'cy'].map(attr => Number(marker.getAttribute(attr)));
+    for (let i = 0; i <= 99; i++) tick(150 * i);
+    tick(14950);
+    expect(vertices()[0]).toEqual(start);
+    tick(15000);
+    const before = vertices();
+    tick(15075);
+    const halfway = vertices();
+    expect(['cx', 'cy'].map(attr => Number(marker.getAttribute(attr)))).toEqual(halfway[0]);
+    tick(15150);
+    const after = vertices();
+    for (const axis of [0, 1]) {
+      expect(halfway[0][axis]).toBeCloseTo((before[0][axis] + after[0][axis]) / 2);
+      expect(halfway.at(-1)[axis]).toBeCloseTo((before.at(-1)[axis] + after.at(-1)[axis]) / 2);
+    }
+    expect(after[0]).toEqual(before[1]);
+    expect(halfway.slice(1, -1)).toEqual(before.slice(1, -1));
+    for (let i = 102; i <= 301; i++) tick(150 * i);
+    // At the boundary the next tip coincides with the last completed vertex.
+    expect(vertices().slice(0, -1)).toHaveLength(101);
+    expect(vertices()).not.toEqual(before);
   } finally {
     unmount();
-    jest.useRealTimers();
+    raf.mockRestore();
   }
 });
 
@@ -132,7 +154,7 @@ test('the sidebar keeps search and difficulty across collections and restricts r
 
 test('the lateral puzzle opens with its statement only, and hints never reveal the answer', async () => {
   open('/puzzles#puzzle-31');
-  const game = await screen.findByRole('row', { name: /Going Home/ });
+  const game = await screen.findByRole('row', { name: /He could not go home/ });
   const row = within(game);
   expect(game.textContent).not.toMatch(/baseball|catcher/i);
   fireEvent.click(row.getByRole('button', { name: 'Hint' }));

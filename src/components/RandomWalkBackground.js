@@ -1,14 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './RandomWalkBackground.css';
 
 const MAX_STEPS = 100;
 const STEP_MS = 150;
 
-// P(N >= 2) = .02, P(N >= 3) = .0002, P(N >= 4) = 0.
+// The final 2% starts at three walks, halving for each additional walk.
 export function walkCount(draw) {
-  if (draw < .0002) return 3;
-  if (draw < .02) return 2;
-  return 1;
+  if (draw < .595) return 1;
+  if (draw < .98) return 2;
+  let count = 3;
+  for (let tail = .01; draw >= 1 - tail && tail > Number.EPSILON / 4; tail /= 2) {
+    count++;
+  }
+  return count;
 }
 
 function startWalk(width, height) {
@@ -16,75 +20,104 @@ function startWalk(width, height) {
   const inset = gutter * (.15 + .7 * Math.random());
   const x = Math.random() < .5 ? inset : width - inset;
   const y = height * (.16 + .72 * Math.random());
-  return { points: [[x, y]], hue: Math.floor(Math.random() * 360) };
+  return { start: [x, y], hue: Math.floor(Math.random() * 360) };
 }
 
 function initialScene() {
   const { innerWidth: width, innerHeight: height } = window;
   const walks = Array.from({ length: walkCount(Math.random()) }, () => startWalk(width, height));
-  return { width, height, walks, step: 0 };
+  return { width, height, walks };
 }
 
-function advance(scene, displacements) {
-  const { width, height, walks } = scene;
-  const next = walks.map(({ points, hue }, i) => {
-    const [x, y] = points[points.length - 1];
-    const [dx, dy] = displacements[i];
-    const head = [
-      Math.max(2, Math.min(width - 2, x + dx)),
-      Math.max(2, Math.min(height - 2, y + dy)),
+function interpolate([x, y], [toX, toY], fraction) {
+  return [x + (toX - x) * fraction, y + (toY - y) * fraction];
+}
+
+function createTrail(group, start, width, height) {
+  const dot = group.querySelector('circle');
+  const path = group.querySelector('polyline');
+  const size = Math.min(42, width * .052);
+  const points = [start];
+  let head = start;
+  let middle = '';
+
+  function nextPoint([x, y]) {
+    return [
+      Math.max(2, Math.min(width - 2, x + (Math.random() - .5) * size)),
+      Math.max(2, Math.min(height - 2, y + (Math.random() - .5) * size)),
     ];
-    // A path of 100 segments has 101 vertices, including the new head.
-    return { points: [...points.slice(-MAX_STEPS), head], hue };
-  });
-  return { ...scene, step: scene.step + 1, walks: next };
+  }
+  let target = nextPoint(head);
+
+  return {
+    advance() {
+      head = target;
+      target = nextPoint(head);
+      points.push(head);
+      if (points.length > MAX_STEPS + 1) points.shift();
+      // Reuse the stationary portion between frames.
+      middle = points.slice(1).join(' ');
+    },
+    draw(fraction) {
+      // After step 100, the two partial segments together account for one step.
+      const tail = points.length > MAX_STEPS
+        ? interpolate(points[0], points[1], fraction)
+        : start;
+      const tip = interpolate(head, target, fraction);
+      dot.setAttribute('cx', tail[0]);
+      dot.setAttribute('cy', tail[1]);
+      path.setAttribute('points', `${tail} ${middle} ${tip}`);
+    },
+  };
 }
 
 export default function RandomWalkBackground() {
-  const [scene, setScene] = useState(initialScene);
-  const { width, height, walks, step } = scene;
-  const count = walks.length;
+  const [{ width, height, walks }] = useState(initialScene);
+  const layer = useRef(null);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    const size = Math.min(42, width * .052);
-    let timer;
+    const trails = walks.map(({ start }, i) => createTrail(layer.current.children[i], start, width, height));
+    let frame;
+    let previous = null;
+    let elapsed = 0;
+
+    function animate(now) {
+      // A stalled frame should never cause a burst of skipped steps.
+      if (previous !== null) elapsed += Math.min(now - previous, STEP_MS);
+      previous = now;
+      if (elapsed >= STEP_MS) {
+        elapsed -= STEP_MS;
+        trails.forEach(trail => trail.advance());
+      }
+      trails.forEach(trail => trail.draw(elapsed / STEP_MS));
+      frame = requestAnimationFrame(animate);
+    }
+
     function update() {
-      clearInterval(timer);
-      if (document.hidden || media?.matches) return;
-      timer = setInterval(() => {
-        const deltas = Array.from({ length: count }, () =>
-          [(Math.random() - .5) * size, (Math.random() - .5) * size]);
-        setScene(old => advance(old, deltas));
-      }, STEP_MS);
+      cancelAnimationFrame(frame);
+      previous = null;
+      if (!document.hidden && !media?.matches) frame = requestAnimationFrame(animate);
     }
     update();
     media?.addEventListener('change', update);
     document.addEventListener('visibilitychange', update);
     return () => {
-      clearInterval(timer);
+      cancelAnimationFrame(frame);
       media?.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [count, width]);
+  }, [walks, width, height]);
 
   return (
-    <svg className="random-walk-layer" viewBox={`0 0 ${width} ${height}`}
+    <svg ref={layer} className="random-walk-layer" viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none" aria-hidden="true">
-      {walks.map(({ points, hue }, i) => {
-        const tip = points[points.length - 1];
-        const previous = points[points.length - 2];
-        return (
-          <g key={i} color={`hsl(${hue} 52% 39%)`}>
-            <circle cx={points[0][0]} cy={points[0][1]} r="2" fill="currentColor" />
-            <polyline points={points.slice(0, -1).join(' ')} fill="none" stroke="currentColor"
-              strokeWidth="1.5" strokeLinejoin="round" />
-            {previous && <line key={step} className="draw-line" pathLength="1"
-              x1={previous[0]} y1={previous[1]} x2={tip[0]} y2={tip[1]}
-              style={{ animationDuration: STEP_MS + 'ms' }} />}
-          </g>
-        );
-      })}
+      {walks.map(({ start, hue }, i) => (
+        <g key={i} color={`hsl(${hue} 52% 39%)`}>
+          <circle cx={start[0]} cy={start[1]} r="2" fill="currentColor" />
+          <polyline fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+        </g>
+      ))}
     </svg>
   );
 }
