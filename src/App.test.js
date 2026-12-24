@@ -12,7 +12,7 @@ function open(path) {
 }
 
 test('the combined homepage and projects are reachable from the same two links', () => {
-  open('/?compare=c4');
+  open('/');
   const nav = within(screen.getByRole('navigation'));
   expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Projects']);
   expect(screen.getAllByRole('heading').map(heading => heading.textContent)).toEqual([
