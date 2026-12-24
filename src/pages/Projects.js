@@ -1,5 +1,5 @@
 import projects from '../data/projects';
-import SiteLink from '../components/SiteLink';
+import { Profiles } from '../components/Profile';
 
 function ProjectList({ items }) {
   return (
@@ -18,22 +18,19 @@ function ProjectList({ items }) {
   );
 }
 
-export default function Projects({ layout, notesOnly = false }) {
+export default function Projects() {
   const notes = projects.filter(item => item.note);
   return (
     <>
-      <h1>{notesOnly ? 'Notes' : layout.separateNotes ? 'Projects' : 'Projects & notes'}</h1>
-      {(notesOnly || !layout.separateNotes) &&
-        <section className="row" id="notes"><h2>Course notes</h2><ProjectList items={notes} /></section>}
-      {!notesOnly && <>
-        {['Software', 'Writing'].map(kind => (
-          <section key={kind} className="row">
-            <h2>{kind}</h2>
-            <ProjectList items={projects.filter(project => project.kind === kind)} />
-          </section>
-        ))}
-        {layout.separateNotes && <p><SiteLink to="/notes">Course notes</SiteLink></p>}
-      </>}
+      <h1>Projects</h1>
+      <section className="row" id="notes"><h2>Course notes</h2><ProjectList items={notes} /></section>
+      {['Software', 'Writing'].map(kind => (
+        <section key={kind} className="row">
+          <h2>{kind}</h2>
+          <ProjectList items={projects.filter(project => project.kind === kind)} />
+        </section>
+      ))}
+      <footer><Profiles /></footer>
     </>
   );
 }
