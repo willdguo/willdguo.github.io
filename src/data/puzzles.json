@@ -49,7 +49,7 @@
   },
   {
     "id": 11,
-    "title": "Coins on a Table",
+    "title": "Coins on a Table 1",
     "category": "Brain Teaser",
     "difficulty": "medium",
     "statement": "A hundred coins of radius $1$ cover a rectangular table. They can overlap and overhang the edges. Show that $400$ coins of radius $1/2$ can cover the same table.",
@@ -90,7 +90,7 @@
   },
   {
     "id": 16,
-    "title": "Lost in the Woods",
+    "title": "Lost in the Woods 1",
     "category": "Brain Teaser",
     "difficulty": "hard",
     "statement": "Adam is stuck in an unknown location at an unknown orientation within a circular forest of radius 1 mile. He has enough stamina to walk exactly 1.99 miles, at which point he will collapse from exhaustion and be unable to move. The forest is in the middle of a large clearing where he will be able to get help. However, the trees are extremely dense, meaning Adam won't be able to see outside the forest even if he is mere feet from its edge. Can Adam guarantee his escape, and if so, how?",
@@ -147,7 +147,7 @@
   },
   {
     "id": 29,
-    "title": "Levine's Hat Puzzle · Part 1",
+    "title": "Levine's Hat Puzzle 1",
     "category": "Probability",
     "difficulty": "medium",
     "statement": "Alice and Bob each wear an infinite stack of hats, numbered from the bottom up. Each hat is independently black or white with probability 1/2. They can agree on a strategy beforehand, then each sees only the other’s stack. Without communicating, they simultaneously choose one hat on their own head. Can they guarantee that they both pick black hats with probability greater than $1/4$?",
@@ -156,7 +156,7 @@
   {
     "id": 30,
     "follows": 29,
-    "title": "Levine's Hat Puzzle · Part 2",
+    "title": "Levine's Hat Puzzle 2",
     "category": "Probability",
     "difficulty": "hard",
     "statement": "Suppose there are $n$ players. Each player wears an infinite stack of hats, independently colored black or white w.p. 1/2. Each sees every stack except their own. When the game commences, all players simultaneously pick one of their own hats. They may plan beforehand but can’t communicate during the game. Find a strategy that guarantees everyone picks a black hat with probability $\\Theta(1/\\log n)$.",
