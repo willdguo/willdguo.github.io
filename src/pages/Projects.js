@@ -1,2 +1,39 @@
 import projects from '../data/projects';
-export default function Projects() { return <div className="page-shell interior-page"><header className="page-heading"><p className="eyebrow">Projects / Notes</p><h1>Things I’ve explored.</h1><p>Course notes, software, and writing from the path to theoretical computer science.</p></header><section className="project-grid">{projects.map(project => <article className="project-card" key={project.title}><a className="project-image" href={project.link} target="_blank" rel="noreferrer"><img src={project.image} alt="" /></a><div className="project-meta"><span>{project.kind}</span><span>{project.date}</span></div><h2>{project.title}</h2><p>{project.description}</p><a className="text-link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <span aria-hidden="true">↗</span></a></article>)}</section></div>; }
+import SiteLink from '../components/SiteLink';
+
+function ProjectList({ items }) {
+  return (
+    <ul className="projects">
+      {items.map(project => (
+        <li key={project.title}>
+          <div className="project-heading">
+            <a href={project.link}>{project.title}</a>
+            <span className="meta">{project.date}</span>
+          </div>
+          {project.course && <div className="meta">{project.course} · PDF</div>}
+          <p>{project.description}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function Projects({ layout, notesOnly = false }) {
+  const notes = projects.filter(item => item.note);
+  return (
+    <>
+      <h1>{notesOnly ? 'Notes' : layout.separateNotes ? 'Projects' : 'Projects & notes'}</h1>
+      {(notesOnly || !layout.separateNotes) &&
+        <section className="row" id="notes"><h2>Course notes</h2><ProjectList items={notes} /></section>}
+      {!notesOnly && <>
+        {['Software', 'Writing'].map(kind => (
+          <section key={kind} className="row">
+            <h2>{kind}</h2>
+            <ProjectList items={projects.filter(project => project.kind === kind)} />
+          </section>
+        ))}
+        {layout.separateNotes && <p><SiteLink to="/notes">Course notes</SiteLink></p>}
+      </>}
+    </>
+  );
+}

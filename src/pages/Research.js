@@ -1,52 +1,27 @@
-import { useState } from 'react';
 import publications from '../data/publications';
+import Paper from '../components/Paper';
+import SiteLink from '../components/SiteLink';
 
-function Publication({ publication }) {
-  const [abstractOpen, setAbstractOpen] = useState(false);
-  const resources = [
-    ['PDF', publication.pdf], ['arXiv', publication.arxiv], ['Slides', publication.slides],
-    ['Code', publication.code], ['BibTeX', publication.bibtex],
-  ].filter(([, link]) => link);
-
+export default function Research({ layout }) {
   return (
-    <article className="publication">
-      <div className="publication-year">{publication.year}</div>
-      <div>
-        <p className="venue">{publication.venue}</p>
-        <h2>{publication.title}</h2>
-        <p className="authors">{publication.authors.join(', ')}</p>
-        <div className="resource-links">
-          {resources.map(([label, link]) => <a key={label} href={link} target="_blank" rel="noreferrer">{label}</a>)}
-          {publication.abstract && <button onClick={() => setAbstractOpen(!abstractOpen)} aria-expanded={abstractOpen}>Abstract {abstractOpen ? '−' : '+'}</button>}
+    <>
+      <h1>Research</h1>
+      <section className="row">
+        <h2>Interests</h2>
+        <div>
+          <p>I study randomized and approximation algorithms. I’m interested in when a little
+            randomness can make an algorithm faster, and how to prove that its answer will be close
+            to the best possible one.</p>
+          <p>For example, if a dataset arrives one item at a time and is too large to store,
+            which information should we keep? What can we still estimate from that summary?</p>
+          <p>My earlier work involved stochastic processes, including learning in networks.
+            I’ve also written <SiteLink to={layout.separateNotes ? '/notes' : '/projects'}>notes on online learning</SiteLink>.</p>
         </div>
-        {abstractOpen && <p className="abstract">{publication.abstract}</p>}
-      </div>
-    </article>
-  );
-}
-
-export default function Research() {
-  return (
-    <div className="page-shell interior-page narrow-page">
-      <header className="page-heading">
-        <h1>Research</h1>
-        <p>I am broadly interested in theoretical computer science, with a focus on randomized and approximation algorithms.</p>
-      </header>
-
-      <section className="research-section" aria-labelledby="interests-title">
-        <h2 id="interests-title">Interests</h2>
-        <dl className="research-interests">
-          <div><dt>Randomized algorithms</dt><dd>Using controlled randomness to design efficient algorithms with rigorous guarantees.</dd></div>
-          <div><dt>Approximation algorithms</dt><dd>Efficiently finding solutions of provable quality when exact optimization is computationally expensive.</dd></div>
-          <div><dt>Large-scale computation</dt><dd>Streaming and high-dimensional settings where time, memory, or access to data is limited.</dd></div>
-          <div><dt>Stochastic processes</dt><dd>Earlier work on online learning and sequential learning in networks.</dd></div>
-        </dl>
       </section>
-
-      <section className="research-section" aria-labelledby="publications-title">
-        <h2 id="publications-title">Publications</h2>
-        <div className="publication-list">{publications.map(publication => <Publication key={publication.id} publication={publication} />)}</div>
+      <section className="row" id="publications">
+        <h2>Publications</h2>
+        <div>{publications.map(paper => <Paper key={paper.id} paper={paper} full />)}</div>
       </section>
-    </div>
+    </>
   );
 }
