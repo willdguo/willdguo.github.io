@@ -12,6 +12,7 @@ Responsive research website built with React and deployed to GitHub Pages.
 ## Local development
 
 - `npm start` starts the development server.
+- The preview opens with a detail selector. Choose D1–D4 or use the arrow keys with the selector focused. Links such as `/?compare=d2` and `/projects?compare=d3` open a specific option. The production site defaults to D1 and hides the selector on plain URLs.
 - Home includes the bio, news, publications and teaching. Projects includes course notes, software and writing. Earlier page URLs redirect to the corresponding content.
 - `npm test` runs the test suite.
 - `npm run build` creates a production build.

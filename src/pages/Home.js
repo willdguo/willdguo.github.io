@@ -26,8 +26,8 @@ function Bio() {
   return (
     <div className="bio">
       <p>I’m a first-year CS PhD student at UC San Diego, advised by{' '}
-        <a href="https://barnasaha.net/">Barna Saha</a>. I study randomized and approximation algorithms.</p>
-      <p>How much time or memory can we save if we allow a small error? I’m especially interested
+        <a href="https://barnasaha.net/">Barna Saha</a>. I study <span className="topic">randomized and approximation algorithms</span>.</p>
+      <p><span className="question">How much time or memory can we save if we allow a small error?</span> I’m especially interested
         in this question for streams of data and high-dimensional problems.</p>
       <p>I studied computer science and statistics at Penn, where I worked with{' '}
         <a href="https://sites.google.com/site/erikwaing/home?authuser=0">Erik Waingarten</a> on

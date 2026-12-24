@@ -1,5 +1,4 @@
 import projects from '../data/projects';
-import { Profiles } from '../components/Profile';
 
 function ProjectList({ items }) {
   return (
@@ -30,7 +29,6 @@ export default function Projects() {
           <ProjectList items={projects.filter(project => project.kind === kind)} />
         </section>
       ))}
-      <footer><Profiles /></footer>
     </>
   );
 }
