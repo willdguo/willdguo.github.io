@@ -55,14 +55,31 @@
   vertical-align: .075rem;
   letter-spacing: -.04em;
 }
-main::after {
+.proof-mark {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  margin: .4rem 0 0 auto;
+  color: var(--muted);
+}
+.proof-mark span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.proof-mark::after {
   content: "";
-  display: block;
-  margin: 1.4rem 0 0 auto;
   width: .55rem;
   height: .55rem;
-  border: 1px solid var(--muted);
+  border: 1px solid currentColor;
 }
+.proof-mark:is(:hover, :focus-visible)::after { background: var(--accent); }
+#top:focus { outline: none; }
 main > h1 .type-name { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
 
 /* Trail — a compact reading guide, with motion tied to the reader's position. */

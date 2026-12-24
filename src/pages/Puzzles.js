@@ -1,71 +1,66 @@
 import { useState } from 'react';
 import { FiChevronDown, FiSearch } from 'react-icons/fi';
 import Title from '../components/Title';
+import SiteLink from '../components/SiteLink';
 import puzzles from '../data/puzzles.json';
+// import lateralPuzzles from '../data/lateral-puzzles.json';
+import PuzzleText from './PuzzleText';
 import './Puzzles.css';
 
-const categories = [...new Set(puzzles.map(puzzle => puzzle.category))];
+const collection = [
+  ...puzzles,
+  // ...lateralPuzzles,
+];
+const categories = [...new Set(collection.map(puzzle => puzzle.category))].sort();
 const difficulties = ['easy', 'medium', 'hard'];
 
-function Puzzle({ puzzle, number }) {
+function orderPuzzles() {
+  const byId = new Map(collection.map(puzzle => [puzzle.id, puzzle]));
+  const first = [15, 21, 11];
+  const last = 14;
+  const middle = collection.filter(p => !first.includes(p.id) && p.id !== last);
+
+  for (let i = middle.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [middle[i], middle[j]] = [middle[j], middle[i]];
+  }
+  // Keep the two parts in sequence without fixing their position in the shuffle.
+  const part1 = middle.findIndex(p => p.id === 29);
+  const part2 = middle.findIndex(p => p.id === 30);
+  if (part1 > part2) [middle[part1], middle[part2]] = [middle[part2], middle[part1]];
+
+  return [...first.map(id => byId.get(id)), ...middle, byId.get(last)]
+    .map((puzzle, index) => ({ ...puzzle, number: index + 1 }));
+}
+
+function Puzzle({ puzzle }) {
   return (
     <li className="puzzle" id={'puzzle-' + puzzle.id}>
       <div className="puzzle-label">
         <h2>
           <a className="index-link" href={'#puzzle-' + puzzle.id} aria-label={'Link to ' + puzzle.title}>
-            [{String(number).padStart(2, '0')}]
+            [{String(puzzle.number).padStart(2, '0')}]
           </a>
           {puzzle.title}
         </h2>
         <span className="meta">{puzzle.category} · {puzzle.difficulty}</span>
       </div>
       <div className="puzzle-body">
-        <p>{puzzle.statement}</p>
-        {puzzle.hint && <details><summary>Hint <FiChevronDown /></summary><p>{puzzle.hint}</p></details>}
+        <PuzzleText text={puzzle.statement} />
         <details>
           <summary>Answer <FiChevronDown aria-hidden="true" /></summary>
-          <p>{puzzle.answer}</p>
+          <div className="answer">
+            <PuzzleText text={puzzle.answer} />
+            {puzzle.source && <p><SiteLink href={puzzle.source.href}>{puzzle.source.label}</SiteLink></p>}
+          </div>
         </details>
       </div>
     </li>
   );
 }
 
-function AddPuzzle({ onAdd }) {
-  const [message, setMessage] = useState('');
-  function submit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const fields = Object.fromEntries(new FormData(form));
-    for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
-    if (!fields.title || !fields.statement || !fields.answer) {
-      setMessage('Enter a title, problem and answer.');
-      return;
-    }
-    onAdd(fields);
-    form.reset();
-    setMessage('Added to this page until you leave or reload it.');
-  }
-  return (
-    <details className="add-puzzle">
-      <summary>Add a puzzle <FiChevronDown aria-hidden="true" /></summary>
-      <p className="meta">Try out a puzzle here. It stays on this page until you leave or reload it.</p>
-      <form onSubmit={submit}>
-        <label>Title<input name="title" required /></label>
-        <label>Category<select name="category">{categories.map(c => <option key={c}>{c}</option>)}</select></label>
-        <label>Difficulty<select name="difficulty">{difficulties.map(d => <option key={d}>{d}</option>)}</select></label>
-        <label>Problem<textarea rows="3" name="statement" required /></label>
-        <label>Hint (optional)<input name="hint" /></label>
-        <label>Answer<textarea rows="3" name="answer" required /></label>
-        <button type="submit">Add puzzle</button>
-        <span role="status" className="meta">{message}</span>
-      </form>
-    </details>
-  );
-}
-
 export default function Puzzles() {
-  const [list, setList] = useState(puzzles);
+  const [list] = useState(orderPuzzles);
   const [query, setQuery] = useState('');
   const [difficulty, setDifficulty] = useState('');
   const [category, setCategory] = useState('');
@@ -85,6 +80,7 @@ export default function Puzzles() {
   return (
     <>
       <Title>Puzzles</Title>
+      <p className="puzzle-intro">I love puzzles, ranging from ones that highlight some underlying mathematical concept to ones which are comically pointless. Below are some of my favorites I've encountered throughout the years:</p>
       <div className="puzzle-filters" role="search" aria-label="Find puzzles">
         <label className="search-puzzles">
           <FiSearch aria-hidden="true" />
@@ -106,13 +102,9 @@ export default function Puzzles() {
         {(query || category || difficulty) && <button type="button" onClick={reset}>Clear filters</button>}
       </div>
       <ul className="puzzle-list">
-        {matches.map(puzzle => <Puzzle key={puzzle.id} puzzle={puzzle} number={list.indexOf(puzzle) + 1} />)}
+        {matches.map(puzzle => <Puzzle key={puzzle.id} puzzle={puzzle} />)}
       </ul>
       {!matches.length && <p>No puzzles match those filters.</p>}
-      <AddPuzzle onAdd={fields => {
-        setList(old => [...old, { ...fields, id: 'local-' + old.length }]);
-        reset();
-      }} />
     </>
   );
 }

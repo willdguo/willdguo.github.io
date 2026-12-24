@@ -1,9 +1,10 @@
+.puzzle-intro { max-width: 74ch; margin: -.75rem 0 1.65rem; }
 .puzzle-filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: .75rem;
 }
-.puzzle-filters :is(input, select), .add-puzzle :is(input, select, textarea) {
+.puzzle-filters :is(input, select) {
   font: inherit;
   color: inherit;
   min-width: 0;
@@ -17,7 +18,7 @@
 .search-puzzles svg { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .search-puzzles input { padding-left: 2.5rem; }
 .puzzle-count { display: flex; justify-content: space-between; align-items: center; margin: .8rem 0; min-height: 1.75rem; }
-.puzzle-count button, .add-puzzle button {
+.puzzle-count button {
   background: none;
   color: var(--accent);
   cursor: pointer;
@@ -36,7 +37,7 @@
 .puzzle .meta { display: block; margin-top: .35rem; font-size: .85rem; }
 .puzzle p { white-space: pre-wrap; }
 .puzzle details { margin-top: .6rem; }
-.puzzle summary, .add-puzzle summary {
+.puzzle summary {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
@@ -46,13 +47,12 @@
   cursor: pointer;
   list-style: none;
 }
-.puzzle summary::-webkit-details-marker, .add-puzzle summary::-webkit-details-marker { display: none; }
+.puzzle summary::-webkit-details-marker { display: none; }
 details[open] > summary svg { transform: rotate(180deg); }
-.puzzle details p { border-left: 2px solid var(--line); margin-top: .5rem; padding-left: 1rem; }
-.add-puzzle { border-top: 1px solid var(--line); padding-top: 1rem; }
-.add-puzzle form { margin-top: 1rem; display: grid; gap: .8rem; max-width: 36rem; }
-.add-puzzle textarea { resize: vertical; }
-.add-puzzle button { justify-self: start; background: var(--accent); color: white; border-radius: 4px; padding: .5rem .9rem; }
+.puzzle .answer { border-left: 2px solid var(--line); margin-top: .5rem; padding-left: 1rem; }
+.puzzle-body { min-width: 0; }
+.puzzle code { border-radius: 3px; padding: .08em .25em; background: var(--tint); font-size: .9em; }
+.puzzle math { font-size: 1.08em; }
 @media (max-width: 700px) {
   .puzzle-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .search-puzzles { grid-column: 1 / -1; }

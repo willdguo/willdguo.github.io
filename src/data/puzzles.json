@@ -8,38 +8,6 @@
     "answer": "7. Test all three possible pairs within two separate triads, then test the final pair. It is guaranteed that at least one of these tests will come up positive."
   },
   {
-    "id": 1,
-    "title": "Seeing Dust",
-    "category": "Lateral Puzzles",
-    "difficulty": "hard",
-    "statement": "If he saw the dust, he wouldn't have died.",
-    "answer": "The man is a blind midget. Due to his height, he works as a circus freak, but when an enemy saws his wooden walking stick, he falsely assumes he's grown, causing him to commit suicide in fear of losing his source of income."
-  },
-  {
-    "id": 2,
-    "title": "Pelican Soup",
-    "category": "Lateral Puzzles",
-    "difficulty": "hard",
-    "statement": "A guy walks into a restaurant and asks for Pelican Soup. He then kills himself. Why did he kill himself?",
-    "answer": "The guy, formerly a sailor, had shipwrecked years ago on an abandoned island where only he and one other coworker survived. His coworker secretly used the meat of the other sailors to sustain them both, but lied and said that it was \"pelican soup\". They were eventually rescued. When the man tasted actual pelican soup, however, he realized he had eaten his friends, and cannot live knowing this."
-  },
-  {
-    "id": 3,
-    "title": "A Cabin on a Mountain",
-    "category": "Lateral Puzzles",
-    "difficulty": "medium",
-    "statement": "A cabin, locked from the inside, is perched on the side of a mountain. It is forced open, and thirty people are found dead inside. They had plenty of food and water.",
-    "answer": "It's an airplane cabin, crashed into the side of the mountain."
-  },
-  {
-    "id": 4,
-    "title": "Unfair Coins",
-    "category": "Probability",
-    "difficulty": "easy",
-    "statement": "You have an unfair two-sided coin. Find a way to simulate a fair coin.",
-    "answer": "Note that the sequences HT and TH have equal probability of occuring. Then, assign either to H or T respectively, and flip the coin twice. If the coin comes up either HT or TH, you are done. If the coin comes up HH or TT, repeat the process."
-  },
-  {
     "id": 5,
     "title": "Unfair Coins 2",
     "category": "Probability",
@@ -52,8 +20,8 @@
     "title": "The Sultans and the Ward",
     "category": "Brain Teaser",
     "difficulty": "medium",
-    "statement": "50 sultans are locked up in a prison. The ward gives them an opportunity to escape with a game involving their vase, which is known to be facing down at first. The sultans are allowed to briefly discuss a strategy before being isolated in their respective cells. Then, every few minutes, the ward will discretely bring exactly one sultan up to the main room where the vase is. The sultan can choose to either flip the vase or do nothing, and will then be sent back to their individual cell. The ward can bring up sultans in any order, meaning some sultans might not be picked for extended periods of time while others might be picked consecutively on end. If, after some time - perhaps even an infinite amount of time - one of the sultans called up can accurately proclaim that all sultans have visited the main room at least once, they will all be released. If this proclamation is false, however, the sultans will all be executed. What is a winning strategy for the sultans?",
-    "answer": "The sultans should dedicate one sultan to be the leader. The leader should be given the privilege of flipping the vase only when it is facing down, while all other sultans will flip the vase only when it is facing up the first time they ever see it facing up. Given this, at the start, no sultan will touch the vase until the leader sees it, at which point they flip it facing up. The next new sultan to see this vase then flips it down. Since all other sultans after this see it facing down, they cannot flip it back up except the leader, who will keep note of this and flip it back up. Now, when a new sultan that isn't the first one sees the vase flipped up, they will flip the vase back down. If the leader sees the vase while it is up, they cannot flip it down. Eventually, the leader will see the vase in a down state, which they will take note of. Once the leader has seen the vase in a down position 50 times (including their first visit), they will know that every sultan has seen the vase."
+    "statement": "Fifty sultans agree on a plan before being isolated. The ward brings them one at a time to a room with a vase, initially upside down. Each visitor may flip it or leave it alone. The order is arbitrary, but everyone visits infinitely often. How can one sultan eventually announce, with certainty, that everyone has visited?",
+    "answer": "Choose a counter. Each other sultan turns the vase upright just once, the first time they find it upside down. Only the counter turns it back. After 49 resets, the counter has heard from everyone."
   },
   {
     "id": 7,
@@ -64,20 +32,12 @@
     "answer": "9. This can be done by covering two entire edges of the 15x15 to leave a 12x12 that can be tesselated by 2x2s. Note that any number of 3x3s not 1 mod 4 will not leave an area divisible by 4 uncovered, making it impossible to cover with only 2x2s. This leaves 1 and 5 as the final values to check. However, assuming a configuration exists for either of these values, there are two key observations that can be made once the 3x3s are placed. First, any given row/column must have an even number of uncovered squares for it to be coverable by 2x2s. Next, for rows/columns intersecting with a 3x3, it must be split into even values (e.g. 4 and 8, 2 and 10) to be coverable by 2x2s. One 3x3 isn't enough to meet the first criterion, as there will always be 2 rows and 2 columns that have 15 uncovered squares. Five 3x3s can cover all rows/columns, but in doing so there will always be exactly 2 rows and 2 columns split into 3 and 9, which violates the second condition. Because of this, 9 is the minimal number of 3x3s."
   },
   {
-    "id": 8,
-    "title": "A Lightbulb in the Basement",
-    "category": "Brain Teaser",
-    "difficulty": "medium",
-    "statement": "There is a lightbulb in the basement which is controlled by exactly one of four light switches upstairs (the other three light switches don't do anything). You cannot see the lightbulb from upstairs and don't want to make many trips downstairs. What is the minimum number of trips you need to take to determine which light switch controls the lightbulb?",
-    "answer": "1. You may have heard of the variation with 3 light bulbs, which uses the thermal energy of the lightbulb as an additional bit of information. This problem uses similar logic. We have two binary variables: 1) whether the lightbulb is on or off, and 2) whether the lightbulb is hot or cold. With this as motivation, consider a procedure where we can trace each state we witness in our single visit in the basement (on + hot, on + cold, off + hot, off + cold) to exactly one of the switches upstairs. One such procedure is flipping light switches 1 and 2 on, leaving them to sit for a while, then turning 2 off and 3 on before going to check on the lightbulb. If the light switch is on and hot, it must be 1, which is the only light switch that has been on for a while and is still on. Conversely, if it is hot and off, it must be 2, and if it is cold and on it must be 3. Then, if it is cold and off it must be 4."
-  },
-  {
     "id": 9,
     "title": "The King's Assistant",
     "category": "Brain Teaser",
     "difficulty": "easy",
-    "statement": "You, the king's assistant, have been duped! Upon collecting taxes from a village of 14 households, where each person owes 1 gold coin, you find that 7 of the coins are fake. Indeed, upon overhearing a conversation at the local pub, you learn the exact 7 households that are frauds. You also overhear that they all got the coins from the same producer. This has happened before at different villages, and you and the rest of the kingdom know that the coins from this producer have the exact same weight - slightly lighter than standard gold coins. Fortunately, each coin has the family name on it, so you quickly identify the fake coins. Unfortunately, the bureaucracy (which inconveniently happens to be controlled by the fake coin producer) dictates that to prove to the king that there are 7 underweight coins, you will only be given the chance to weigh one or more coins against each other at most 3 times on a weighing scale. The scale doesn't show the exact weight of the coins - only which side is heavier. Now, you are sitting in front of a court with the basket of 14 coins, the king eagerly watching you. What 3 weighs will you do to reveal the 7 fakes?",
-    "answer": "To start, weigh one real vs one fake coin. The fake will be lighter, showing to everyone that it is indeed fake. Next, weigh these two coins against two other fake coins. Since everyone knows the heavier side is one real and one fake coin, the lighter side must be two fakes. Finally, weigh all four of these coins against the final four fakes. Again, since everyone knows the heavier side is one real and three fakes, the four coins on the other side of the scale will be revealed as fakes."
+    "statement": "The king knows that seven of his 14 coins are fake. You know which seven. All genuine coins weigh the same, and all fakes share a lighter weight. How can you prove which are fake in three weighings on a balance scale?",
+    "answer": "Weigh a genuine coin against a fake. Then weigh those two against two new fakes, and finally all four against four new fakes. Each time, your side has exactly one genuine coin. The lighter side must have none. That certifies all $1+2+4=7$ fakes."
   },
   {
     "id": 10,
@@ -92,8 +52,8 @@
     "title": "Coins on a Table",
     "category": "Brain Teaser",
     "difficulty": "medium",
-    "statement": "100 identical coins of radius 1 are placed on a rectangular table with overlap such that they cover the entire table. Show that the table can be covered by 400 coins of radius 1/2.",
-    "answer": "Consider a homothety of radius 1/2 about one of the corners of the table. Evidently, the post-image of this homothety will be a quarter of the table covered by 100 coins of radius 1/2. Copying this corner 4 times yields full coverage of the entire table with 400 coins of radius 1/2."
+    "statement": "A hundred coins of radius $1$ cover a rectangular table. They can overlap and overhang the edges. Show that $400$ coins of radius $1/2$ can cover the same table.",
+    "answer": "Shrink the whole arrangement, table included, by a factor of $1/2$. The smaller coins now cover a quarter of the original table. Make four copies."
   },
   {
     "id": 12,
@@ -113,19 +73,19 @@
   },
   {
     "id": 14,
-    "title": "The Wrong FLT",
+    "title": "William's Last Puzzle",
     "category": "Brain Teaser",
     "difficulty": "easy",
-    "statement": "Prove that if 2k^3 + 6k is a perfect cube, then k is a perfect cube.",
-    "answer": "The equation simplifies to (k - 1)^3 + (k + 1)^3 = n^3. By Fermat's Last Theorem, this has no solutions for |k - 1|, |k + 1|, |n| > 0. By inspection, k = 0, k = 1, and k = -1 all work, and each of which are perfect cubes."
+    "statement": "Let $k$ be an integer. Prove that if $2k^3+6k$ is a perfect cube, then $k$ is a perfect cube.",
+    "answer": "Notice that $2k^3+6k=(k-1)^3+(k+1)^3$. If $|k| \\ge 2$, taking absolute values would give two positive cubes whose sum is a cube, contradicting Fermat’s Last Theorem. That leaves $-1$, $0$, and $1$, all cubes."
   },
   {
     "id": 15,
     "title": "Heptominoes",
     "category": "Brain Teaser",
     "difficulty": "medium",
-    "statement": "There are 108 distinct heptominoes after accounting for rotations & reflections: dominoes with 7 squares (or, if it makes it easier, \"tetrominoes\" from Tetris but with 7 squares instead of 4). Prove that this set of heptominoes cannot be used to tesselate a 7x108 rectangle.",
-    "answer": "The most trivial proof is that there exists a heptomino with a hole in the center - that is, a 3x3 square with the centerpiece and one corner missing. The hole in the center cannot be filled by any other heptomino."
+    "statement": "There are 108 distinct *heptominoes* (like the four-square *tetrominoes* in Tetris, but with seven squares joined edge to edge), counting rotations and reflections as the same shape. Prove that you can’t tile a $7 \\times 108$ rectangle with one of each.",
+    "answer": "Take a $3 \\times 3$ square and remove the center and one corner. The center is still blocked on all four sides, so no other heptomino can reach it."
   },
   {
     "id": 16,
@@ -144,36 +104,28 @@
     "answer": "Yes, she can. One such strategy involves walking in one direction for a distance d, turning a certain angle, then walking until exhaustion. Consider forming a triangle with these two side lengths and a line connecting the starting/ending points. Now, consider trying to fit a line segment with length 1 inside this triangle: no matter its orientation, it should be able to fit. The bottleneck for such a triangle is its altitudes, each of which must be greater than or equal to 1. A minimal such triangle is an equilateral triangle with altitude 1 and thus side length 2/sqrt(3). Two of these side lengths have length 4/sqrt(3) ~ 2.31, which is less than 2.4. Hence, Alice's winning strategy is to walk 2/sqrt(3) miles in one direction in a straight line, turn 60 degrees, and walk 2/sqrt(3) miles in a straight line or until she reaches the edge of the forest. As it turns out, a trajectory of 2 straight lines isn't optimal; the best path and minimum walking distance are left as an exercise for the reader."
   },
   {
-    "id": 18,
-    "title": "Defective Ball",
-    "category": "Brain Teaser",
-    "difficulty": "hard",
-    "statement": "You have 12 identical balls, all of which have the same weight except one that is known to be heavier or lighter than the rest. You have a weighing scale that only shows if one tray is heavier/lighter/balanced. In 3 weighs, can you determine which ball is the defective one, and whether it is heavier or lighter?",
-    "answer": "Label the balls 1 through 12. At the start, you have 24 possibilities: one of the balls 1 through 12 could be heavier or lighter than the rest. Our goal is to bring this down to 1 possibility in 3 weighs. We can break this problem down by noting that if we have 4 balls labeled a, b, c, and d (8 possibilities - either can be heavier or lighter), we can weigh a+b vs c + one of the other 8 balls we know to be safe. If the scale is equal, we'll know d is the bad one and can use one weigh to see if it's heavier or lighter than the rest. If the scale favors a+b, we'll know either a is heavier, b is heavier, or c is lighter. Weighing a against b will tell us if a is heavier, b is heavier, or if a=b so c is lighter. Hence, if we have 4 balls left, we only need 2 weighs to find the defective ball. Now, weigh balls 1-4 vs 5-8. If the scale is equal, we know the defective ball is in 9-12, and we do 2 more weighs as described above. If balls 1-4 come back heavier, we again have 8 possibilities to evaluate (one of 1-4 is heavier or one of 5-8 is lighter) in 2 weighs. Here, we can weigh 1, 2, and 5 vs 3, 6, and any one of 9-12. If 1+2+5 is heavier, then either 1 is heavy, 2 is heavy, or 6 is light; weighing 1 vs 2 will then get us the answer. If 3+6+9 is heavier, then either 5 is lighter, 3 is heavier, or 6 is lighter; weighing 5 vs 6 will get us the answer. If they are equal, then either 4 is heavier, 7 is lighter, or 8 is lighter. Weighing 7 against 8 will get us the answer."
-  },
-  {
     "id": 19,
     "title": "Ctrl+C Ctrl+V",
     "category": "Brain Teaser",
     "difficulty": "medium",
-    "statement": "You want to cut a circle of radius 1cm at the center of a square with side length 100cm. However, you accidentally cut the hole off center. What's the minimum length you need to cut to divide the remaining square into two pieces that can be rearranged such that the hole moves to the center?",
-    "answer": "2pi cm. You can just cut another hole at the center, moving the material you cut to cover up the off-center hole."
+    "statement": "You cut a circular hole of radius $1$ cm in a square of side $100$ cm, but it’s off-center. Divide the remaining square into any number of pieces that can be rearranged such that the hole is centered. Can you do it with at most $2\\pi$ cm of additional cuts?",
+    "answer": "Cut around the circle where the hole should have been. Rotate the cutout halfway around the midpoint between the two centers to fill the old hole. If the circles overlap, the cutout is a crescent and the same half-turn still works. The cut is at most one circumference, $2\\pi$ cm."
   },
   {
     "id": 20,
     "title": "A Simple Function",
     "category": "Coding",
     "difficulty": "easy",
-    "statement": "Code a function that takes in a character as a parameter. The function will only ever be tested on two input values: \"5\" with an expected return value of \"4\", and \"4\" with an expected return value of \"5\". You are not allowed to use conditionals (\"while\" and \"if\" statements) or indexing (retrieving an index of an array/string).",
-    "answer": "Plenty of ways to do this one. Here's the easiest method:\npseudocode get_answer (char x) -> int: \n    return (9 - Integer.parseInt(x))\n\nAnother solution involves flipping the units digit of the input in binary."
+    "statement": "Write a function that swaps the characters `c` and `4`. Those are the only possible inputs. No conditionals, loops, or indexing.",
+    "answer": "In Python, use `return chr(151 - ord(x))`. The ASCII codes for `c` and `4` are 99 and 52. Subtracting either from their sum gives the other."
   },
   {
     "id": 21,
     "title": "Maximize P(red)",
     "category": "Brain Teaser",
     "difficulty": "hard",
-    "statement": "You have a 52-card deck. You can either guess that the top card is red or decide to look at and discard the top card. If you discard all cards, you lose. What is the optimal strat and highest probability of guessing red correctly?",
-    "answer": "The best odds are 1/2. Notice that at any given point, the probability that the top card is red is equal to the probability that the last card is red, as all cards are identical. Hence, all strategies are equivalent in probability to waiting until the last card and then guessing red, which has a 1/2 probability of success."
+    "statement": "You shuffle a standard deck of 52 cards. At each turn, either bet that the top card is red and end the game, or reveal it and discard it. Discarding the entire deck loses. What’s the best strategy, and how often does it win?",
+    "answer": "Bet immediately and win with probability $1/2$. Why can’t waiting help? Whenever you decide to bet, the next card and the last card are equally likely to be red, given everything you’ve seen. So you might as well bet on the last card. Any strategy that always bets wins exactly half the time."
   },
   {
     "id": 22,
@@ -184,43 +136,31 @@
     "answer": "This can be solved with induction, a recursive argument, and/or probably a lot of other different ways. One of the least computational proofs is to notice that by the 99th passenger, one seat will remain. This seat must be either the 100th seat or the 1st seat; if either of these seats are taken at any time, all other passengers will be able to take their own seat. Then, any previous passenger that ends up having to pick a random seat has two possible options: 1) pick seat 100 or 1, thereby sealing your fate, or 2) deferring the decision to a different passenger down the line. However, for any given passenger that ends up sealing your fate, randomly picking seat 100 and seat 1 are indistinguishable and have identical probabilities. Thus, the probability that seat 100 is taken by the time you get to your seat is equal to the probability that seat 1 is taken, implying the desired probability is 1/2."
   },
   {
-    "id": 23,
-    "title": "The Basement",
-    "category": "Lateral Puzzles",
-    "difficulty": "easy",
-    "statement": "Suzie is told by her parents to never open the basement door.",
-    "answer": "Suzie lives in the basement and isn't let out by her parents."
-  },
-  {
-    "id": 24,
-    "title": "Gunpoint",
-    "category": "Lateral Puzzles",
-    "difficulty": "hard",
-    "statement": "A man walks into a bar and asks for a drink. The bartender points a gun at the man. The man says thank you and leaves.",
-    "answer": "The man had a case of hiccups and needed a drink to resolve it. The bartender pulled out a gun to scare the man, which resolved his hiccups."
-  },
-  {
-    "id": 26,
-    "title": "New Toys",
-    "category": "Probability",
-    "difficulty": "medium",
-    "statement": "Donald's has 5 distinct types of toys that they sell as a part of their Joyful Meals. Each Joyful Meal has exactly 1 toy that is drawn randomly from the different toys mutually independent from other Joyful Meals. You buy 7 Joyful Meals; how many of the distinct toy types do you expect to get?",
-    "answer": "Each toy type has a 1 - (4/5)^7 probability of being included at least once among your 7 Joyful Meals. Then, the expected number of toy types you'll get is 5 * (1 - (4/5)^7) = 61741/15625 ~ 3.95."
-  },
-  {
-    "id": 27,
-    "title": "Median of Binary Tree",
-    "category": "Coding",
-    "difficulty": "easy",
-    "statement": "You are given an unknown full binary tree (each node has either 0 or 2 children) T with size n > 1. Let f be a function that takes in a node u and outputs the median size of the subtrees from u if T were rooted at u. For example, in the tree with root node (1) and children (2) and (3), f((1)) = 1 and f((2)) = 2 (there would only be 1 subtree from (2) with size 2). A random set S (v_1, v_2, ..., v_m) consisting of m distinct nodes in T (n/2 < m <= n) are selected. You are given the list {f(v_1), f(v_2), ..., f(v_m)}. Return a boolean that is true when the root of T is included within S.",
-    "answer": "Observe that f((x)) = n - 1 for any node (x) that is a leaf node, and f((r)) = (n - 1)/2. Any full binary tree is at least half leaf nodes, so there will always be at least 1 leaf node in S given n/2 < m. Evidently, n - 1 is the maximum possible output of f. Then, given output list arr, as long as max(arr)/2 is in arr, we should return true and false otherwise."
-  },
-  {
     "id": 28,
     "title": "Monkeys and Typewriters",
     "category": "Probability",
     "difficulty": "medium",
     "statement": "You have two monkeys, both typing letters uniformly at random on identical typewriters. One monkey will stop typing when it types the letters \"ABRACADABRA\" consecutively, and the other will stop when it types \"ABRACADABRX\". Both monkeys type at the same speed. Which monkey do you expect to stop typing first?",
     "answer": "It is expected that \"ABRACADABRX\" will come before \"ABRACADABRA\". The intuition is that every time we reach the state \"ABRACADABR\", there is an equal chance (1/26) for either monkey to get the final letter they need. The trick is that if the monkey that wants \"...X\" types an \"A\" at this stage, they have functionally repeated back to the \"ABRA\" state, functionally giving them a head start on the next sequence of letters. The exact difference between these two monkeys should be 26^4 + 26 letters for this reason.\n\nFull explanation: https://martingalemeasure.wordpress.com/2014/02/02/monkey-typing-abracadabra-14/"
+  },
+  {
+    "id": 29,
+    "title": "Levine's Hat Puzzle · Part 1",
+    "category": "Probability",
+    "difficulty": "medium",
+    "statement": "Alice and Bob each wear an infinite stack of hats, numbered from the bottom up. Each hat is independently black or white with equal probability. They can agree on a strategy beforehand, then each sees only the other’s stack. Without communicating, they simultaneously point to one hat on their own head. Can they both pick black hats with probability greater than $1/4$?",
+    "answer": "Each picks the level of the first black hat on the other’s stack. They win exactly when the first black hats line up. Skip levels where both hats are white. Of the three equally likely pairs at the first remaining level, one is all black. So they win with probability $1/3$."
+  },
+  {
+    "id": 30,
+    "title": "Levine's Hat Puzzle · Part 2",
+    "category": "Probability",
+    "difficulty": "hard",
+    "statement": "Now there are $n$ players. Each wears an infinite stack of independent fair black and white hats, sees every stack except their own, and simultaneously picks one of their own hats. They may plan beforehand but can’t communicate during the game. Find a strategy that makes everyone pick black with probability $\\Theta(1/\\log n)$.",
+    "answer": "Use Peter Winkler’s modular trick. Let $t=\\lceil\\log_2(2n)\\rceil$ and number the first $t$ hats on each stack from $0$ to $t-1$. Agree on a uniformly random residue $R$ modulo $t$ before the hats are dealt.\n\nLet $Y_j$ be the first black level on stack $j$. Player $i$ chooses the unique level $x_i$ with $x_i\\equiv R-\\sum_{j\\ne i}Y_j\\pmod t$. If a visible stack has no black hat in the block, choose level zero.\n\nBy a union bound, every block has a black hat with probability at least $1-n2^{-t}\\ge 1/2$. When $R\\equiv\\sum_jY_j\\pmod t$, everyone picks their first black hat. That gives at least $1/(2t)$.\n\nIf any block is all white, we lose. Otherwise, condition on the first black levels. A wrong residue shifts every choice by the same nonzero offset. If any choice wraps around, it lands before the first black hat. Otherwise the chosen hats are independent fair draws. Thus the win probability is at most $1/t+2^{-n}$.\n\nNo shared randomness? Have Alice always pick her bottom hat. The others can read a uniform $R$ from the rest of her stack and use the strategy among themselves. This costs only a constant factor.",
+    "source": {
+      "label": "Winkler’s strategy, Theorem 7",
+      "href": "https://arxiv.org/pdf/1407.4711#page=25"
+    }
   }
 ]

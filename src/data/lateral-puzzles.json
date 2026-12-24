@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Seeing Dust",
+    "category": "Lateral Puzzles",
+    "difficulty": "hard",
+    "statement": "If he saw the dust, he wouldn't have died.",
+    "answer": "The man is a blind midget. Due to his height, he works as a circus freak, but when an enemy saws his wooden walking stick, he falsely assumes he's grown, causing him to commit suicide in fear of losing his source of income."
+  },
+  {
+    "id": 2,
+    "title": "Pelican Soup",
+    "category": "Lateral Puzzles",
+    "difficulty": "hard",
+    "statement": "A guy walks into a restaurant and asks for Pelican Soup. He then kills himself. Why did he kill himself?",
+    "answer": "The guy, formerly a sailor, had shipwrecked years ago on an abandoned island where only he and one other coworker survived. His coworker secretly used the meat of the other sailors to sustain them both, but lied and said that it was \"pelican soup\". They were eventually rescued. When the man tasted actual pelican soup, however, he realized he had eaten his friends, and cannot live knowing this."
+  },
+  {
+    "id": 3,
+    "title": "A Cabin on a Mountain",
+    "category": "Lateral Puzzles",
+    "difficulty": "medium",
+    "statement": "A cabin, locked from the inside, is perched on the side of a mountain. It is forced open, and thirty people are found dead inside. They had plenty of food and water.",
+    "answer": "It's an airplane cabin, crashed into the side of the mountain."
+  },
+  {
+    "id": 23,
+    "title": "The Basement",
+    "category": "Lateral Puzzles",
+    "difficulty": "easy",
+    "statement": "Suzie is told by her parents to never open the basement door.",
+    "answer": "Suzie lives in the basement and isn't let out by her parents."
+  },
+  {
+    "id": 24,
+    "title": "Gunpoint",
+    "category": "Lateral Puzzles",
+    "difficulty": "hard",
+    "statement": "A man walks into a bar and asks for a drink. The bartender points a gun at the man. The man says thank you and leaves.",
+    "answer": "The man had a case of hiccups and needed a drink to resolve it. The bartender pulled out a gun to scare the man, which resolved his hiccups."
+  }
+]

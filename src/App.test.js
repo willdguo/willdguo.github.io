@@ -86,8 +86,9 @@ test('Projects keeps the dated notes link separate from previews and opens Quart
   screen.getByRole('heading', { name: 'William Guo' });
 });
 
-test.each(['/', '/projects', '/puzzles'])('external sites and project PDFs open in new tabs on %s', path => {
+test.each(['/', '/projects', '/puzzles'])('external sites and project PDFs open in new tabs on %s', async path => {
   open(path);
+  await screen.findByRole('heading', { level: 1 });
   for (const link of screen.getAllByRole('link')) {
     if ((link.protocol === 'https:' && link.origin !== window.location.origin) ||
         (path === '/projects' && link.pathname.endsWith('.pdf'))) {
@@ -97,6 +98,21 @@ test.each(['/', '/projects', '/puzzles'])('external sites and project PDFs open 
       expect(link.target).toBe('');
     }
   }
+});
+
+test('puzzle anchors and shuffled order survive filtering, with fixed opening and closing puzzles', async () => {
+  const { container } = open('/puzzles');
+  await screen.findByRole('searchbox');
+  const ids = () => Array.from(container.querySelectorAll('.puzzle'), item => item.id);
+  const ordered = ids();
+  expect(ordered.slice(0, 3)).toEqual(['puzzle-15', 'puzzle-21', 'puzzle-11']);
+  expect(ordered[ordered.length - 1]).toBe('puzzle-14');
+  expect(screen.queryByText('Lateral Puzzles')).toBeNull();
+  expect(screen.queryByText('Add a puzzle')).toBeNull();
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Levine' } });
+  expect(ids()).toEqual(['puzzle-29', 'puzzle-30']);
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  expect(ids()).toEqual(ordered);
 });
 
 test.each([
