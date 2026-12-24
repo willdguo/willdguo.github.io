@@ -4,6 +4,14 @@ import { hostPrompt } from './hostPrompt';
 
 beforeAll(() => { global.TextEncoder = TextEncoder; });
 
+test('Pelican Soup leaves the manner of death for the player to discover', () => {
+  const puzzle = puzzles.find(p => p.id === 2);
+  const [opening] = hostPrompt(puzzle).split('Rules for later turns');
+  expect(opening).toContain('pronounced dead');
+  expect([opening, ...puzzle.hints].join(' ')).not.toMatch(/suicide|own life|himself|human flesh/i);
+  expect(puzzle.solve).toMatch(/take his own life/);
+});
+
 test.each(puzzles)('$title keeps the opening intact and host details independently readable', puzzle => {
   const [opening, payload] = hostPrompt(puzzle).split('\nPrivate host data\n');
   expect(opening).toContain('\n\n' + puzzle.title + '\n\n' + puzzle.statement + '\n\n');

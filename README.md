@@ -18,6 +18,7 @@ Responsive research website built with React and deployed to GitHub Pages.
 - External websites, the Quartz notes and project PDFs open in new tabs. Local pages, section links and publication slides open in the current tab.
 - Home includes the bio, news, publications and teaching. Projects includes category filters and an expandable gallery. Puzzles supports search and filtering by difficulty.
 - Open `/puzzles?set=lateral` for lateral thinking or `/puzzles` for mathematical puzzles. The sidebar filters each collection, selects a random matching puzzle, and tracks solved IDs locally.
+- The wheel counts both collections independently of filters. Compare Rings, Ticks, Orbit, and Gauge with `/puzzles?compare=w1` through `/puzzles?compare=w4`. The selector appears in development and on comparison URLs.
 - The F4 reading guide is retained in `src/components/Section.js`. Uncomment the Trail import and element on either page to restore it, plus the sections list on Home.
 - `npm test` runs the test suite.
 - `npm run build` creates a production build.

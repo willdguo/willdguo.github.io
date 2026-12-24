@@ -148,8 +148,31 @@ test('the sidebar keeps search and difficulty across collections and restricts r
   expect(screen.getAllByRole('row')).toHaveLength(1);
   fireEvent.click(screen.getByRole('button', { name: 'Random puzzle' }));
   expect(document.activeElement.id).toBe('puzzle-2');
+  expect(document.activeElement.classList.contains('selected-puzzle')).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
   expect(screen.getAllByRole('row')).toHaveLength(7);
+});
+
+test('overall progress covers both collections even when filtered to one unsolved puzzle', async () => {
+  const { container } = open('/puzzles?compare=w1');
+  try {
+    await screen.findByRole('searchbox');
+    fireEvent.click(screen.getByRole('button', { name: 'Solved Heptominoes' }));
+    fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Solved Gunpoint' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Unsolved only' }));
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'hotel' } });
+    expect(container.querySelectorAll('.puzzle')).toHaveLength(1);
+    for (const option of screen.getAllByRole('radio')) {
+      fireEvent.click(option);
+      screen.getByText('2 of 27 puzzles solved overall');
+      const wheel = container.querySelector('.progress-wheel');
+      expect(wheel.textContent).toContain('1/20');
+      expect(wheel.textContent).toContain('1/7');
+    }
+  } finally {
+    localStorage.removeItem('willdguo.puzzles.solved');
+  }
 });
 
 test('the lateral puzzle opens with its statement only, and hints never reveal the answer', async () => {

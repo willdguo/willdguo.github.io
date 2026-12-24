@@ -1,4 +1,5 @@
 import { FiSearch, FiShuffle, FiX } from 'react-icons/fi';
+import { ProgressWheel } from './ProgressWheel';
 
 export const collections = { math: 'Mathematical Puzzles', lateral: 'Lateral Thinking Puzzles' };
 export const levels = { '': 'All difficulties', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
@@ -20,9 +21,10 @@ export function Search({ query, change, input }) {
 }
 
 export function Sidebar({ active, switchTo, results, difficulty, changeDifficulty,
-  unsolved, toggleUnsolved, solvedCount, total, surprise }) {
+  unsolved, toggleUnsolved, wheel, solved, surprise }) {
   return (
     <aside className="puzzle-sidebar">
+      <ProgressWheel design={wheel} solved={solved} />
       <h2>Collection</h2>
       <div role="group" aria-label="Puzzle collection" className="collections">
         {Object.entries(collections).map(([key, name]) => (
@@ -39,14 +41,12 @@ export function Sidebar({ active, switchTo, results, difficulty, changeDifficult
           </button>
         ))}
       </div>
-      <div className="puzzle-progress">
-        <span className="progress-count" aria-live="polite">{solvedCount} of {total} solved</span>
-        <progress value={solvedCount} max={total} aria-label="Solved in this collection" />
+      <div className="puzzle-actions-panel">
         <label><input type="checkbox" checked={unsolved} onChange={toggleUnsolved} /> Unsolved only</label>
+        <button type="button" className="random-puzzle" onClick={surprise} disabled={!results[active].length}>
+          <FiShuffle aria-hidden="true" /> Random puzzle
+        </button>
       </div>
-      <button type="button" className="random-puzzle" onClick={surprise} disabled={!results[active].length}>
-        <FiShuffle aria-hidden="true" /> Random puzzle
-      </button>
     </aside>
   );
 }

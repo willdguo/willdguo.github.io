@@ -122,20 +122,22 @@
     "title": "Pelican Soup",
     "category": "Lateral Puzzles",
     "difficulty": "hard",
-    "statement": "A guy walks into a restaurant and asks for Pelican Soup. He then kills himself. Why did he kill himself?",
-    "answer": "After a shipwreck, another survivor fed him meat and called it pelican soup. He suspected it came from dead shipmates. Years later he tasted real pelican soup at the restaurant. Its unfamiliar taste convinced him he’d eaten human flesh. Horrified, he took his own life.",
+    "statement": "A guy walks into a restaurant and asks for Pelican Soup. Soon afterwards, he is later pronounced dead. What happened?",
+    "answer": "Years earlier, after a shipwreck, another survivor had served him what he called pelican soup. The man had long wondered what he’d really eaten. At the restaurant, the first spoonful of genuine pelican soup tasted nothing like the meal he remembered. It convinced him that the other survivor had fed him the flesh of dead shipmates. Horrified by that realization, he took his own life soon afterward.",
     "facts": [
-      "He had survived a shipwreck and been stranded with another survivor. That person secretly fed him human flesh from dead shipmates and called it pelican soup. He did not know at the time.",
-      "Years later, he suspected the earlier meal was human flesh. He ordered and tasted genuine pelican soup at the restaurant to compare it with the earlier meal. Nothing was wrong with the restaurant’s soup.",
-      "The different taste convinced him his suspicion was true. The revelation led him to take his own life. Taste alone was not scientific proof. Nobody was killed to make either meal."
+      "The restaurant served real, safe pelican soup. He tasted it. No poisoning, allergy, choking, accident, illness or attack caused his death. Did the soup physically kill him? No. Did tasting it set events in motion? Yes. If a question conflates these, ask for Rephrase.",
+      "Years earlier he was stranded after a shipwreck. Another survivor served him flesh from dead shipmates, calling it pelican soup. He ate it unknowingly. Nobody was killed to make the meal.",
+      "He ordered the soup to test a suspicion about the earlier meal. The unfamiliar taste convinced him he had eaten human flesh. The taste triggered the realization but was not scientific proof.",
+      "He took his own life soon after that realization. This is a hidden fact, not a premise. Answer Yes if asked directly, but never volunteer it in a hint. He did not die of shock. The exact method, location of death and who pronounced him dead are irrelevant."
     ],
-    "solve": "The taste of genuine pelican soup made him realize a past meal called pelican was actually human flesh, explaining his suicide. The shipwreck, location, and identities are optional.",
+    "solve": "Require both links, including facts already confirmed during play. Tasting real pelican soup made him realize he had unknowingly eaten human flesh in an earlier meal, and that realization led him to take his own life. A guess that he died of shock, or that stops at the earlier meal, is incomplete. Do not require a method, the shipwreck, names, or exact timing.",
     "hints": [
-      "The restaurant served exactly what he ordered.",
-      "He was comparing the taste with a memory.",
-      "Two meals shared the same name. Only one was what it claimed to be.",
-      "The first time, he was stranded and had to trust the cook.",
-      "Some of his companions had not survived."
+      "What happened between placing the order and being pronounced dead?",
+      "The soup was safe. What mattered was what he learned from tasting it.",
+      "He’d ordered it to check a memory from years earlier.",
+      "Two meals had the same name. Only the restaurant served the real thing.",
+      "The first meal was served after a disaster that some of his companions didn’t survive.",
+      "Once he understood what he’d eaten back then, what did he do next?"
     ]
   }
 ]
