@@ -37,7 +37,7 @@ export default function App() {
   return (
     <div className="app-shell" data-motion={variant}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      {preview && <Comparison selected={variant} replay={() => setReplay(n => n + 1)} />}
+      {preview && <Comparison selected={variant} projects={projects} replay={() => setReplay(n => n + 1)} />}
       <PagePosition />
       <RandomWalkBackground />
       <div className="site">
@@ -50,7 +50,7 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home variant={variant} replay={replay} />} />
-            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects" element={<Projects variant={variant} replay={replay} />} />
             {/* Keep bookmarks to former pages working. */}
             <Route path="/home" element={<Navigate replace to="/" />} />
             <Route path="/about" element={<Navigate replace to="/" />} />
@@ -62,7 +62,7 @@ export default function App() {
         </main>
         {projects && (
           <footer id="profiles">
-            <Profiles key={variant + replay} variant={variant} inFooter />
+            <Profiles variant={variant} />
             <Link className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
           </footer>
         )}

@@ -1,12 +1,21 @@
 import projects from '../data/projects';
+import Title from '../components/Title';
+import { SectionHeading, Trail } from '../components/Section';
+import PreviewLink from '../components/PreviewLink';
 
-function ProjectList({ items }) {
+const sections = [['notes', 'Course notes'], ['software', 'Software'], ['writing', 'Writing']];
+
+function ProjectList({ items, variant }) {
   return (
     <ul className="projects">
       {items.map(project => (
         <li key={project.title}>
           <div className="project-heading">
-            <a href={project.link}>{project.title}</a>
+            {variant === 'f3' && project.image ? (
+              <PreviewLink href={project.link} label={project.title}>
+                <img src={project.image} alt="" />
+              </PreviewLink>
+            ) : <a href={project.link}>{project.title}</a>}
             <span className="meta">{project.date}</span>
           </div>
           {project.course && <div className="meta">{project.course}</div>}
@@ -17,16 +26,15 @@ function ProjectList({ items }) {
   );
 }
 
-export default function Projects() {
-  const notes = projects.filter(item => item.note);
+export default function Projects({ variant, replay }) {
   return (
     <>
-      <h1>Projects</h1>
-      <section className="row" id="notes"><h2>Course notes</h2><ProjectList items={notes} /></section>
-      {['Software', 'Writing'].map(kind => (
-        <section key={kind} className="row">
-          <h2>{kind}</h2>
-          <ProjectList items={projects.filter(project => project.kind === kind)} />
+      <Title variant={variant} replay={replay}>Projects</Title>
+      {variant === 'f4' && <Trail sections={sections} />}
+      {sections.map(([id, kind], index) => (
+        <section key={kind} className="row" id={id}>
+          <SectionHeading variant={variant} number={index + 1} id={id}>{kind}</SectionHeading>
+          <ProjectList variant={variant} items={projects.filter(project => id === 'notes' ? project.note : project.kind === kind)} />
         </section>
       ))}
     </>

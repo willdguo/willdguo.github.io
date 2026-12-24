@@ -1,4 +1,6 @@
-import { Name, Portrait, Profiles } from '../components/Profile';
+import { Portrait, Profiles } from '../components/Profile';
+import Title from '../components/Title';
+import { SectionHeading, Trail } from '../components/Section';
 import Paper from '../components/Paper';
 import Teaching from '../components/Teaching';
 import news from '../data/news';
@@ -6,10 +8,12 @@ import publications from '../data/publications';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-function News() {
+const sections = [['news', 'Recent News'], ['publications', 'Publications'], ['teaching', 'Teaching']];
+
+function News({ variant }) {
   return (
     <section className="row news" id="news">
-      <h2>Recent News</h2>
+      <SectionHeading variant={variant} number={1} id="news">Recent News</SectionHeading>
       <ul>
         {news.slice(0, 3).map(({ month, before, link, to, text }) => (
           <li key={month + text}>
@@ -42,19 +46,20 @@ export default function Home({ variant, replay }) {
   return (
     <div className="home">
       <div className="profile">
-        <Name key={'name' + variant + replay} variant={variant} />
-        <Portrait />
-        <Profiles key={variant + replay} variant={variant} />
+        <Title variant={variant} replay={replay}>William Guo</Title>
+        <div className="print"><Portrait /></div>
+        <Profiles variant={variant} />
+        {variant === 'f4' && <Trail sections={sections} />}
       </div>
       <div className="home-content">
         <Bio />
-        <News />
+        <News variant={variant} />
         <section className="row" id="publications">
-          <h2>Publications</h2>
-          {publications.map(paper => <Paper key={paper.id} paper={paper} />)}
+          <SectionHeading variant={variant} number={2} id="publications">Publications</SectionHeading>
+          {publications.map(paper => <Paper key={paper.id} paper={paper} variant={variant} />)}
         </section>
         <section className="row" id="teaching">
-          <h2>Teaching</h2>
+          <SectionHeading variant={variant} number={3} id="teaching">Teaching</SectionHeading>
           <Teaching />
         </section>
       </div>

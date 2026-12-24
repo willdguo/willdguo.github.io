@@ -12,7 +12,7 @@ Responsive research website built with React and deployed to GitHub Pages.
 ## Local development
 
 - `npm start` starts the development server.
-- The local preview has a motion selector and Replay button. Use `/?compare=e1` through `/?compare=e4` for the profile, or `/projects?compare=e2#profiles` for the Projects footer. The normal production URL hides these controls.
+- The local preview compares E1 (typed name) with F1 (proof), F2 (postcard), F3 (previews), and F4 (reading guide). Append `?compare=f1` through `?compare=f4` to either page for a specific draft. The normal production URL hides the controls.
 - Home includes the bio, news, publications and teaching. Projects includes course notes, software and writing. Earlier page URLs redirect to the corresponding content.
 - `npm test` runs the test suite.
 - `npm run build` creates a production build.

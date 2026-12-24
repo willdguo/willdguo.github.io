@@ -32,13 +32,21 @@
 .preview-bar label:has(:checked) { color: white; background: #26483d; }
 .preview-bar label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .preview-bar button { margin-left: .4rem; }
-.preview-bar button:active svg { transform: rotate(-60deg); }
-.preview-bar ~ .site .profile { top: 4.5rem; }
-html:has(.preview-bar) { scroll-padding-top: 4.5rem; }
-@media (max-width: 550px) {
+.preview-bar ~ .site .profile { top: 6rem; }
+html:has(.preview-bar) { scroll-padding-top: 6rem; }
+@media (max-width: 630px) {
   .preview-bar, .preview-bar > div { gap: .15rem; }
   .preview-bar label, .preview-bar button { padding-inline: .35rem; }
   .preview-bar label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+.preview-bar { flex-wrap: wrap; row-gap: .12rem; }
+.preview-bar .hint { flex-basis: 100%; text-align: center; font-size: .81rem; color: var(--muted); padding: .05rem .5rem .1rem; }
+.preview-bar button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 400px) {
+  .preview-bar label { min-width: 38px; }
+  .preview-bar button { margin-left: .1rem; }
+  html:has(.preview-bar) { scroll-padding-top: 7.5rem; }
 }
 
 /* Use the same contact controls under the portrait and in the Projects footer. */
@@ -53,9 +61,6 @@ html:has(.preview-bar) { scroll-padding-top: 4.5rem; }
   border-radius: 50%;
   font-size: 1.35rem;
 }
-.symbol { display: grid; place-items: center; flex: none; }
-.symbol svg { grid-area: 1 / 1; }
-.caption { font-size: .9rem; }
 @media (max-width: 820px) {
   .profile .profile-links { gap: 2px; }
 }
@@ -65,14 +70,13 @@ html:has(.preview-bar) { scroll-padding-top: 4.5rem; }
   .profile { column-gap: clamp(.75rem, 4vw, 1.4rem); }
 }
 
-/* E1 — typeset at full width first, then reveal each glyph without moving the photo. */
+/* Typeset at full width first, then reveal each glyph without moving the photo. */
 .type-name { white-space: pre; }
 .type-name > span { position: relative; }
-[data-motion="e1"] .profile-links a { background: var(--tint); }
-[data-motion="e1"] .profile-links a:is(:hover, :focus-visible) { color: var(--paper); background: var(--accent); }
+.profile-links a { background: var(--tint); }
+.profile-links a:is(:hover, :focus-visible) { color: var(--paper); background: var(--accent); }
 @keyframes type-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cursor { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
   .type-name > span { animation: type-in 1ms step-end calc(60ms * var(--i)) backwards; }
   .type-name > span::after {
@@ -85,115 +89,142 @@ html:has(.preview-bar) { scroll-padding-top: 4.5rem; }
     animation: cursor 60ms step-end calc(60ms * var(--i));
   }
   .type-name > span:last-child::after { animation-duration: 330ms; }
-  [data-motion="e1"] .profile-links a { animation: arrive .25s ease-out calc(55ms * var(--i)) backwards; }
-  [data-motion="e1"] .symbol { transition: transform .18s ease-out; }
-  [data-motion="e1"] a:is(:hover, :focus-visible) .symbol { transform: translateY(-2px); }
 }
 @media (max-width: 700px) {
-  [data-motion="e1"] .profile .profile-links { display: grid; grid-template-columns: repeat(2, 42px); gap: .65rem; justify-content: start; }
+  .profile .profile-links { display: grid; grid-template-columns: repeat(2, 42px); gap: .65rem; justify-content: start; }
 }
 
-/* E2 — an envelope opens and the address appears, ready to select or click. */
-[data-motion="e2"] .profile .profile-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; }
-[data-motion="e2"] .profile-links a { border-radius: 6px; }
-[data-motion="e2"] .profile-links a:not(:first-child):is(:hover, :focus-visible) { background: var(--tint); }
-[data-motion="e2"] .profile-links a:first-child { grid-column: 1 / -1; gap: .45rem; justify-content: flex-start; }
-[data-motion="e2"] .caption { font: .875rem/1.6 ui-monospace, Menlo, monospace; letter-spacing: -.035em; }
-[data-motion="e2"] .profile-links a:first-child svg:last-child { opacity: 0; }
-[data-motion="e2"] .profile-links a:first-child:is(:hover, :focus-visible) svg:first-child { opacity: 0; }
-[data-motion="e2"] .profile-links a:first-child:is(:hover, :focus-visible) svg:last-child { opacity: 1; }
-[data-motion="e2"] footer .profile-links { gap: .8rem; }
-@keyframes closed { 0%, 16%, 88%, 100% { opacity: 1; } 26%, 80% { opacity: 0; } }
-@keyframes opened { 0%, 16%, 88%, 100% { opacity: 0; } 26%, 80% { opacity: 1; } }
-@keyframes lift { 0%, 100% { transform: none; } 35% { transform: translateY(-3px) rotate(-8deg); } }
-@keyframes address { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="e2"] .profile-links a:first-child svg:first-child { animation: closed 1.35s; }
-  [data-motion="e2"] .profile-links a:first-child svg:last-child { animation: opened 1.35s; }
-  [data-motion="e2"] .profile-links a:first-child .symbol { animation: lift .7s ease-out; }
-  [data-motion="e2"] .caption { animation: address .65s steps(15) .25s backwards; }
-  [data-motion="e2"] .profile-links a:is(:hover, :focus-visible) .symbol { transform: translateY(-2px); }
-  [data-motion="e2"] .symbol, [data-motion="e2"] .symbol svg { transition: transform .2s ease-out, opacity .16s; }
+/* Proof — small section references and a closing proof mark. */
+.index-link {
+  display: inline-block;
+  font: .8rem/1.4 ui-monospace, Menlo, monospace;
+  margin-right: .7rem;
+  vertical-align: .075rem;
+  letter-spacing: -.04em;
 }
-@media (max-width: 700px) {
-  [data-motion="e2"] .caption { font-size: clamp(.78rem, 3.55vw, .875rem); }
-  [data-motion="e2"] .profile-links a:first-child { gap: .3rem; }
-  [data-motion="e2"] footer .profile-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; }
+.index-link:is(:hover, :focus-visible) { background: var(--tint); }
+[data-motion="f1"] .row:target { background: linear-gradient(90deg, var(--tint), transparent 75%); }
+[data-motion="f1"] main::after {
+  content: "";
+  display: block;
+  margin: 1.4rem 0 0 auto;
+  width: .55rem;
+  height: .55rem;
+  border: 1px solid var(--muted);
 }
+[data-motion="f1"] main > h1 .type-name { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
 
-/* E3 — a quick wave through the icons, with the active destination named below. */
-[data-motion="e3"] .profile-links {
-  position: relative;
-  justify-content: space-evenly;
-  gap: 0;
-  border-radius: 24px;
-  background: var(--tint);
-  padding: 3px;
-  margin-bottom: 1.9rem;
+/* Postcard — hover or focus to straighten the print. */
+[data-motion="f2"] .print {
+  padding: 6px 6px 15px;
+  background: white;
+  border: 1px solid #deded9;
+  border-radius: 3px;
+  box-shadow: 0 3px 9px #28333012, 0 1px 2px #2833300b;
+  transform: rotate(-2deg);
 }
-[data-motion="e3"] .profile-links a { font-size: 1.18rem; }
-[data-motion="e3"] .profile-links a:is(:hover, :focus-visible) { background: var(--paper); }
-[data-motion="e3"] .caption {
-  position: absolute;
-  top: calc(100% + .35rem);
-  left: 0;
-  width: 100%;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  font-size: .85rem;
-}
-[data-motion="e3"] .profile-links a:is(:hover, :focus-visible) .caption { opacity: 1; }
-[data-motion="e3"] .profile-links:has(a:hover) a:not(:hover) .caption { opacity: 0; }
-@keyframes wave { 0%, 100% { transform: none; } 45% { transform: translateY(-5px) scale(1.12); } }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="e3"] .symbol { animation: wave .38s ease-in-out calc(.1s * var(--i) + .1s); transition: transform .2s; }
-  [data-motion="e3"] .profile-links a:is(:hover, :focus-visible) .symbol { transform: translateY(-2px) scale(1.13); }
-  [data-motion="e3"] .caption { transition: opacity .15s, transform .2s; transform: translateY(-3px); }
-  [data-motion="e3"] .profile-links a:is(:hover, :focus-visible) .caption { transform: none; }
-}
-@media (max-width: 700px) {
-  [data-motion="e3"] .profile .profile-links { width: min(100%, 184px); }
-}
-@media (max-width: 340px) {
-  [data-motion="e3"] .profile .profile-links { display: grid; grid-template-columns: repeat(2, 42px); justify-content: center; width: 120px; }
-  [data-motion="e3"] .caption { font-size: .8rem; }
-}
-
-/* E4 — labeled rows and a small paper plane. */
-[data-motion="e4"] .profile .profile-links { flex-direction: column; align-items: stretch; gap: 0; }
-[data-motion="e4"] .profile-links a {
-  gap: .6rem;
-  justify-content: flex-start;
+[data-motion="f2"] .portrait { width: 100%; border-radius: 1px; }
+[data-motion="f2"] .profile:is(:hover, :focus-within) .print { transform: none; }
+[data-motion="f2"] .profile .contacts { margin-top: 1.1rem; }
+.copy-email { position: relative; display: flex; gap: .3rem; align-items: center; justify-content: center; margin-top: .3rem; }
+.copy-email > a { font: .84rem/1.5 ui-monospace, Menlo, monospace; letter-spacing: -.035em; }
+.copy-email button, .peek button {
+  background: transparent;
+  color: var(--accent);
+  border: 0;
   border-radius: 4px;
-  font-size: 1.18rem;
-  min-height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  font-size: 1.05rem;
+  cursor: pointer;
 }
-[data-motion="e4"] .outbound { opacity: 0; font-size: .9rem; margin-left: auto; }
-[data-motion="e4"] a:is(:hover, :focus-visible) .outbound { opacity: 1; }
-[data-motion="e4"] footer .profile-links { gap: .25rem 1.5rem; flex-wrap: wrap; }
-[data-motion="e4"] footer .outbound { display: none; }
-@keyframes slide-in { from { opacity: 0; transform: translateX(-7px); } to { opacity: 1; transform: none; } }
-@keyframes fly {
-  0%, 100% { transform: none; opacity: 1; }
-  40% { transform: translate(6px, -6px); opacity: 0; }
-  41% { transform: translate(-5px, 5px); opacity: 0; }
+.copy-email button:hover, .peek button:hover { background: var(--tint); }
+.copy-email [role="status"] {
+  position: absolute;
+  top: 100%;
+  font-size: .8rem;
+  color: var(--muted);
+  white-space: nowrap;
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="e4"] .profile-links a { animation: slide-in .28s ease-out calc(75ms * var(--i)) backwards; }
-  [data-motion="e4"] .profile-links a:first-child:is(:hover, :focus-visible) .symbol { animation: fly .45s ease-out; }
-  [data-motion="e4"] .outbound { transition: opacity .16s; }
-}
+[data-motion="f2"] footer .contacts { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
+[data-motion="f2"] footer .copy-email { margin: 0; }
 @media (max-width: 700px) {
-  [data-motion="e4"] .profile-links .caption { font-size: .85rem; }
-  [data-motion="e4"] .profile-links a { gap: .4rem; }
-  [data-motion="e4"] .profile .profile-links a { min-height: 34px; }
-  [data-motion="e4"] footer .profile-links { display: grid; grid-template-columns: auto auto; gap: .25rem 1rem; }
-}
-@media (max-width: 820px) {
-  [data-motion="e4"] .outbound { display: none; }
+  [data-motion="f2"] .profile .contacts { display: contents; }
+  .profile .copy-email { grid-column: 1/-1; justify-content: flex-start; margin-top: .75rem; }
+  [data-motion="f2"] .profile { margin-bottom: 1.65rem; }
 }
 
+/* Previews — load local images only when the visitor asks for a closer look. */
+.peek { position: relative; display: inline-flex; gap: .35rem; align-items: baseline; max-width: 100%; }
+.peek button { align-self: center; height: 25px; width: 27px; }
+.preview {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: 0;
+  width: min(310px, 100vw - 3rem);
+  padding: .45rem;
+  border-radius: 7px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #1729231c;
+  transform-origin: top left;
+}
+.preview.above { bottom: 100%; top: auto; transform-origin: bottom left; }
+.preview img { display: block; width: 100%; height: auto; max-height: 180px; object-fit: cover; object-position: top; }
+.citation { display: block; padding: .45rem; font: 400 .98rem/1.5 var(--display); }
+[data-motion="f3"] .project-heading a { font-weight: 500; }
+
+/* Trail — a compact reading guide, with motion tied to the reader's position. */
+.trail {
+  --step: 2.1rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 1.5rem 0 0 .35rem;
+  font-size: .88rem;
+}
+.trail::before, .trail::after { content: ""; position: absolute; pointer-events: none; }
+.trail::before { inset: calc(var(--step) / 2) auto calc(var(--step) / 2) 0; width: 1px; background: var(--line); }
+.trail::after {
+  top: calc(var(--step) / 2 - 4px);
+  left: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(calc(var(--active) * var(--step)));
+}
+.trail a { display: flex; align-items: center; height: var(--step); padding-left: 1rem; color: var(--muted); }
+.trail a:is(:hover, :focus-visible, [aria-current]) { color: var(--accent); }
+.trail a[aria-current] { font-weight: 500; }
+main > .trail { margin: -.8rem 0 1.25rem; }
+main > .trail, .profile .trail { gap: 0; }
+main > .trail { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.25rem; }
+main > .trail::before, main > .trail::after { display: none; }
+main > .trail a { padding: .18rem .5rem; border-radius: 4px; }
+main > .trail a[aria-current] { background: var(--tint); }
+@media (max-height: 650px) {
+  [data-motion="f4"] .profile { position: static; }
+}
+@media (max-width: 700px) {
+  .profile .trail { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: .2rem .6rem; margin: .85rem 0 0; }
+  .profile .trail::before, .profile .trail::after { display: none; }
+  .trail a, main > .trail a { padding: .18rem .3rem; font-size: .83rem; border-radius: 4px; }
+  .profile .trail a[aria-current] { background: var(--tint); }
+  main > .trail { gap: .2rem .65rem; }
+}
+@keyframes peek-in { from { transform: translateY(3px) scale(.98); } to { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  footer .profile-links.waiting * { animation-play-state: paused; }
+  [data-motion="f2"] .print { transition: transform .22s ease-out, box-shadow .22s; }
+  .preview { animation: peek-in .14s ease-out; }
+  .trail::after { transition: transform .18s ease-in-out; }
+  [data-motion="f4"] .type-name > span::after { display: none; }
+  [data-motion="f4"] .type-name > span { animation-delay: calc(32ms * var(--i)); }
 }
