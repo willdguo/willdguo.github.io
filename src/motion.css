@@ -86,7 +86,6 @@
 }
 .proof-mark:is(:hover, :focus-visible)::after { background: var(--accent); }
 #top:focus { outline: none; }
-main > h1 .type-name { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
 
 /* Trail — a compact reading guide, with motion tied to the reader's position. */
 .trail {

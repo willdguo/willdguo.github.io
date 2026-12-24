@@ -28,8 +28,9 @@ main :is(p, .news, h3, .resources, .project-heading) a:hover { background: var(-
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .skip-link { position: fixed; z-index: 20; top: -5rem; left: 1rem; padding: .6rem .9rem; color: white; background: var(--accent); border: 0; font: inherit; }
 .skip-link:focus { top: 1rem; }
+.skip-link:not(:focus) { clip-path: inset(50%); }
 h1, h2, h3, ul, p { margin: 0; }
-h1 { font: 400 2.2rem/1.2 var(--display); letter-spacing: -.025em; }
+h1 { font: 400 1.75rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: -.025em; }
 h2 { font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
 h3 { font-size: 1rem; font-weight: 500; line-height: 1.45; }
 ul { padding: 0; list-style: none; }
@@ -67,7 +68,7 @@ main > h1 { margin-bottom: 1.8rem; }
   align-items: start;
 }
 .profile { position: sticky; top: 2rem; }
-.profile h1 { font-size: 1.8rem; margin-bottom: 1rem; }
+.profile h1 { margin-bottom: 1rem; }
 .portrait {
   display: block;
   width: var(--column);

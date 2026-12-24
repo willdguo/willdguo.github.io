@@ -160,7 +160,11 @@ export default function Puzzles() {
 
   function selectGame(id, focus = false) {
     navigate({ pathname, search, hash: '#' + id }, { replace: true });
-    if (focus) requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
+    if (focus) requestAnimationFrame(() => {
+      const game = document.getElementById(id);
+      game?.focus({ preventScroll: true });
+      if (hash === '#' + id) game?.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   return (
@@ -190,8 +194,8 @@ export default function Puzzles() {
             {!shown.length ? (
               <p className="no-puzzles">No matching {playing ? 'lateral thinking' : 'mathematical'} puzzles.</p>
             ) : playing ? (
-              <LateralPlayer puzzles={shown} puzzle={selected} choose={id => selectGame('puzzle-' + id)}
-                rounds={rounds} setRounds={setRounds} solved={solved.has(selected.id)}
+              <LateralPlayer puzzles={shown} puzzle={selected} choose={(id, focus) => selectGame('puzzle-' + id, focus)}
+                rounds={rounds} setRounds={setRounds} solved={solved}
                 onSolve={() => toggleSolved(selected.id)} />
             ) : (
               <table className="puzzle-list" aria-label={collections[active]}>
