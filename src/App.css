@@ -26,7 +26,7 @@ a {
 a:hover { color: #003f35; }
 main :is(p, .news, h3, .resources, .project-heading) a:hover { background: var(--tint); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.skip-link { position: fixed; z-index: 20; top: -5rem; left: 1rem; padding: .6rem .9rem; color: white; background: var(--accent); }
+.skip-link { position: fixed; z-index: 20; top: -5rem; left: 1rem; padding: .6rem .9rem; color: white; background: var(--accent); border: 0; font: inherit; }
 .skip-link:focus { top: 1rem; }
 h1, h2, h3, ul, p { margin: 0; }
 h1 { font: 400 2.2rem/1.2 var(--display); letter-spacing: -.025em; }

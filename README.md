@@ -12,8 +12,9 @@ Responsive research website built with React and deployed to GitHub Pages.
 ## Local development
 
 - `npm start` starts the development server.
-- The local preview compares E1 (typed name) with F1 (proof), F2 (postcard), F3 (previews), and F4 (reading guide). Append `?compare=f1` through `?compare=f4` to either page for a specific draft. The normal production URL hides the controls.
-- Home includes the bio, news, publications and teaching. Projects includes course notes, software and writing. Earlier page URLs redirect to the corresponding content.
+- The local preview compares G1 (Proof), G2 (Margin), G3 (Links), and G4 (Focus). Append `?compare=g1` through `?compare=g4` to either page for a specific draft. The normal production URL hides the controls.
+- Home includes the bio, news, publications and teaching. Projects includes notes, course projects, software and writing. Earlier page URLs redirect to the corresponding content.
+- The F4 reading guide is retained in `src/components/Section.js`. Uncomment the Trail import and element on either page to restore it, plus the sections list on Home.
 - `npm test` runs the test suite.
 - `npm run build` creates a production build.
 

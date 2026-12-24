@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import './App.css';
+import { newTab } from './components/NewTab';
 import RandomWalkBackground from './components/RandomWalkBackground';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
@@ -30,21 +31,21 @@ function PagePosition() {
 export default function App() {
   const { pathname, search } = useLocation();
   const requested = new URLSearchParams(search).get('compare');
-  const variant = Object.hasOwn(variants, requested) ? requested : 'e1';
+  const variant = Object.hasOwn(variants, requested) ? requested : 'g1';
   const [replay, setReplay] = useState(0);
   const preview = process.env.NODE_ENV === 'development' || Object.hasOwn(variants, requested);
   const projects = /^\/projects\/?$/.test(pathname);
   return (
     <div className="app-shell" data-motion={variant}>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      {preview && <Comparison selected={variant} projects={projects} replay={() => setReplay(n => n + 1)} />}
+      <button className="skip-link" onClick={() => document.getElementById('main-content').focus()}>Skip to content</button>
+      {preview && <Comparison selected={variant} replay={() => setReplay(n => n + 1)} />}
       <PagePosition />
       <RandomWalkBackground />
       <div className="site">
         <header>
           <nav aria-label="Primary navigation">
-            <NavLink to={'/' + search} end>Home</NavLink>
-            <NavLink to={'/projects' + search}>Projects</NavLink>
+            <NavLink {...newTab} to={'/' + search} end>Home</NavLink>
+            <NavLink {...newTab} to={'/projects' + search}>Projects</NavLink>
           </nav>
         </header>
         <main id="main-content" tabIndex={-1}>
@@ -62,8 +63,8 @@ export default function App() {
         </main>
         {projects && (
           <footer id="profiles">
-            <Profiles variant={variant} />
-            <Link className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
+            <Profiles />
+            <Link {...newTab} className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
           </footer>
         )}
       </div>

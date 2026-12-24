@@ -2,27 +2,25 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FiRotateCcw } from 'react-icons/fi';
 
 export const variants = {
-  e1: ['Type', 'Only the name types in on Home. Projects opens with a static title.'],
-  f1: ['Proof', 'Try both page titles. Use the numbered section links to jump to a heading.'],
-  f2: ['Postcard', 'Hover over the portrait on Home. Try copying the email address.'],
-  f3: ['Previews', 'Hover or focus the paper or project titles. On a touch screen, tap the preview icon.'],
-  f4: ['Trail', 'Follow the marker as you scroll, or jump to a section using its label.'],
+  g1: ['Proof', 'Numbered headings and previews. Hover, focus or tap the eye on a touch screen.'],
+  g2: ['Margin', 'Section numbers sit in the margin, aligned with the headings.'],
+  g3: ['Links', 'Small arrows mark resource titles. Paper links have a subtle background.'],
+  g4: ['Focus', 'Hover over a row or tab to a link to highlight the entry you’re reading.'],
 };
 
-export function Comparison({ selected, replay, projects }) {
-  const { pathname, search } = useLocation();
+export function Comparison({ selected, replay }) {
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
-  const animated = !projects || selected === 'f1' || selected === 'f4';
 
   function show(key) {
     if (key) {
       const next = new URLSearchParams(search);
       next.set('compare', key);
-      navigate({ pathname, search: next.toString() }, { replace: true });
+      navigate({ pathname, search: next.toString(), hash }, { replace: true });
     } else {
       replay();
+      window.scrollTo(0, 0);
     }
-    window.scrollTo(0, 0);
   }
 
   return (
@@ -35,7 +33,7 @@ export function Comparison({ selected, replay, projects }) {
           </label>
         ))}
       </div>
-      <button type="button" onClick={() => show()} aria-label="Replay title animation" disabled={!animated}>
+      <button type="button" onClick={() => show()} aria-label="Replay title animation">
         <FiRotateCcw aria-hidden="true" /> Replay
       </button>
       <p className="hint">{variants[selected][1]}</p>
