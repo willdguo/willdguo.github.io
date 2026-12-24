@@ -1,4 +1,4 @@
-import { Portrait, Profiles } from '../components/Profile';
+import { Name, Portrait, Profiles } from '../components/Profile';
 import Paper from '../components/Paper';
 import Teaching from '../components/Teaching';
 import news from '../data/news';
@@ -38,13 +38,13 @@ function Bio() {
   );
 }
 
-export default function Home() {
+export default function Home({ variant, replay }) {
   return (
     <div className="home">
       <div className="profile">
-        <h1>William Guo</h1>
+        <Name key={'name' + variant + replay} variant={variant} />
         <Portrait />
-        <Profiles />
+        <Profiles key={variant + replay} variant={variant} />
       </div>
       <div className="home-content">
         <Bio />

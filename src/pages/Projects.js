@@ -9,7 +9,7 @@ function ProjectList({ items }) {
             <a href={project.link}>{project.title}</a>
             <span className="meta">{project.date}</span>
           </div>
-          {project.course && <div className="meta">{project.course} · PDF</div>}
+          {project.course && <div className="meta">{project.course}</div>}
           <p>{project.description}</p>
         </li>
       ))}
