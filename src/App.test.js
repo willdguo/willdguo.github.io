@@ -115,6 +115,22 @@ test('puzzle anchors and shuffled order survive filtering, with fixed opening an
   expect(ids()).toEqual(ordered);
 });
 
+test('switching puzzle layouts keeps the query and difficulty but separates both collections', async () => {
+  open('/puzzles?compare=p1');
+  const search = await screen.findByRole('searchbox');
+  expect(screen.queryByRole('combobox', { name: 'Category' })).toBeNull();
+  fireEvent.change(search, { target: { value: 'pelican' } });
+  fireEvent.change(screen.getByLabelText('Difficulty'), { target: { value: 'hard' } });
+  fireEvent.click(screen.getByRole('button', { name: /Lateral Thinking Puzzles/ }));
+  expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('radio', { name: /Stacked/ }));
+  expect(screen.getByRole('searchbox').value).toBe('pelican');
+  expect(screen.getByRole('button', { name: 'Hard' }).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  expect(within(screen.getByRole('table', { name: 'Mathematical Puzzles' })).getAllByRole('row')).toHaveLength(20);
+  expect(within(screen.getByRole('table', { name: 'Lateral Thinking Puzzles' })).getAllByRole('row')).toHaveLength(5);
+});
+
 test.each([
   ['/about', 'William Guo'],
   ['/research', 'Publications'],
