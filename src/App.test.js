@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 
@@ -21,21 +21,30 @@ test('the homepage links to Projects and retains numbered sections and paper res
   screen.getByText(/EAS 5160/);
 });
 
-test('Projects links to published lecture notes and their Quartz source separately from coursework', () => {
-  open('/projects');
-  expect(screen.getByRole('link', { name: /NETS 4120/ }).href)
-    .toBe('https://willdguo.github.io/quartz/NETS-4120-Lecture-Notes');
-  expect(screen.getByRole('link', { name: 'Quartz repository' }).href)
-    .toBe('https://github.com/willdguo/quartz');
+test('Projects keeps the dated notes link separate from previews and opens Quartz in a new tab', () => {
+  open('/');
+  fireEvent.click(screen.getByRole('link', { name: 'Projects' }));
+  const notes = screen.getByRole('link', { name: /NETS 4120/ });
+  expect(notes.href).toBe('https://willdguo.github.io/quartz/NETS-4120-Lecture-Notes');
+  expect(notes.target).toBe('_blank');
+  screen.getByText('April 2024');
+  expect(screen.queryByRole('link', { name: 'Quartz repository' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /Preview NETS/ })).toBeNull();
   screen.getByRole('heading', { name: 'Course projects' });
   screen.getByRole('link', { name: 'Online regret minimization' });
+  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
+  screen.getByRole('heading', { name: 'William Guo' });
 });
 
-test.each(['/', '/projects'])('links on %s open in a separate browsing context', path => {
+test.each(['/', '/projects'])('only outside web links open in a new tab on %s', path => {
   open(path);
   for (const link of screen.getAllByRole('link')) {
-    expect(link.target).toBe('_blank');
-    expect(link.relList.contains('noopener')).toBe(true);
+    if (link.protocol === 'https:' && link.origin !== window.location.origin) {
+      expect(link.target).toBe('_blank');
+      expect(link.relList.contains('noopener')).toBe(true);
+    } else {
+      expect(link.target).toBe('');
+    }
   }
 });
 

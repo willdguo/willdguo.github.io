@@ -2,10 +2,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FiRotateCcw } from 'react-icons/fi';
 
 export const variants = {
-  g1: ['Proof', 'Numbered headings and previews. Hover, focus or tap the eye on a touch screen.'],
-  g2: ['Margin', 'Section numbers sit in the margin, aligned with the headings.'],
-  g3: ['Links', 'Small arrows mark resource titles. Paper links have a subtle background.'],
-  g4: ['Focus', 'Hover over a row or tab to a link to highlight the entry you’re reading.'],
+  g1: ['Proof', 'The selected layout with a soft background behind each section number.'],
+  h1: ['Dates', 'A fine timeline connects dates in News and Teaching. Projects have a matching date column.'],
+  h2: ['Rules', 'Section titles sit in the divider lines for a more compact page.'],
+  h3: ['Copy', 'Copy a paper citation or a project link using the small copy control.'],
+  h4: ['Labels', 'Hover or focus a profile icon or paper resource to see its destination.'],
 };
 
 export function Comparison({ selected, replay }) {

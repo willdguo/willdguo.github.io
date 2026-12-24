@@ -3,8 +3,8 @@ import Title from '../components/Title';
 import { SectionHeading } from '../components/Section';
 // import { Trail } from '../components/Section';
 import PreviewLink from '../components/PreviewLink';
-import NewTab from '../components/NewTab';
-import { PiGithubLogo } from 'react-icons/pi';
+import SiteLink from '../components/SiteLink';
+import Copy from '../components/Copy';
 
 const sections = [
   ['notes', 'Notes'],
@@ -13,26 +13,25 @@ const sections = [
   ['writing', 'Writing'],
 ];
 
-function ProjectList({ items }) {
+function ProjectList({ items, variant }) {
   return (
     <ul className="projects">
       {items.map(project => (
         <li key={project.title}>
           <div className="project-heading">
-            <PreviewLink href={project.link} label={project.title}>
-              {project.image
-                ? <img src={project.image} alt="" />
-                : <span className="citation">{project.preview}</span>}
-            </PreviewLink>
+            <div className="project-title">
+              {project.image ? (
+                <PreviewLink href={project.link} label={project.title}>
+                  <img src={project.image} alt="" />
+                </PreviewLink>
+              ) : <SiteLink href={project.link}>{project.title}</SiteLink>}
+              {variant === 'h3' && <Copy label={'Copy link to ' + project.title}
+                value={new URL(project.link, window.location.href).href} />}
+            </div>
             {project.date && <span className="meta">{project.date}</span>}
           </div>
           {project.course && <div className="meta">{project.course}</div>}
           <p>{project.description}</p>
-          {project.repository && (
-            <div className="resources">
-              <NewTab href={project.repository}><PiGithubLogo aria-hidden="true" />Quartz repository</NewTab>
-            </div>
-          )}
         </li>
       ))}
     </ul>
@@ -47,7 +46,7 @@ export default function Projects({ variant, replay }) {
       {sections.map(([id, kind], index) => (
         <section key={id} className="row" id={id}>
           <SectionHeading number={index + 1} id={id}>{kind}</SectionHeading>
-          <ProjectList items={projects.filter(project => project.kind === kind)} />
+          <ProjectList variant={variant} items={projects.filter(project => project.kind === kind)} />
         </section>
       ))}
     </>

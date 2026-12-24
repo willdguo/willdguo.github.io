@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import NewTab from './NewTab';
+import SiteLink from './SiteLink';
 import { PiEye, PiX } from 'react-icons/pi';
 
 export default function PreviewLink({ href, label, children }) {
@@ -33,7 +33,11 @@ export default function PreviewLink({ href, label, children }) {
     <span className="peek" ref={anchor}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
       onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}>
-      <NewTab href={href} onFocus={event => { if (event.target.matches(':focus-visible')) show(); }} onPointerEnter={event => { if (event.pointerType === 'mouse') show(); }}>{label}</NewTab>
+      <SiteLink href={href}
+        onFocus={event => { if (event.target.matches(':focus-visible')) show(); }}
+        onPointerEnter={event => { if (event.pointerType === 'mouse') show(); }}>
+        {label}
+      </SiteLink>
       <button type="button" aria-label={'Preview ' + label} aria-expanded={open}
         aria-controls={open ? id : undefined} onClick={() => open ? setOpen(false) : show()}>
         {open ? <PiX aria-hidden="true" /> : <PiEye aria-hidden="true" />}

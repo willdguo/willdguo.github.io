@@ -8,11 +8,9 @@ import contraryImage from '../images/contraryresearch.png';
 
 const projects = [
   {
-    title: 'NETS 4120 · Algorithmic Game Theory', kind: 'Notes',
+    title: 'NETS 4120 · Algorithmic Game Theory', kind: 'Notes', date: 'April 2024',
     description: 'My lecture notes on equilibria, no-regret learning, matching, and auction design.',
-    preview: 'Selected lectures include congestion games, the price of anarchy, stable matchings, and posted prices.',
     link: 'https://willdguo.github.io/quartz/NETS-4120-Lecture-Notes',
-    repository: 'https://github.com/willdguo/quartz',
   },
   {
     title: 'Online regret minimization', kind: 'Course projects', date: 'Apr 2025',

@@ -1,9 +1,15 @@
 import { FiBookOpen, FiCode, FiFileText, FiMonitor } from 'react-icons/fi';
 import { SiArxiv } from 'react-icons/si';
-import NewTab from './NewTab';
+import SiteLink from './SiteLink';
 import PreviewLink from './PreviewLink';
+import Copy from './Copy';
 
-export default function Paper({ paper }) {
+function destination(href) {
+  const url = new URL(href, window.location.href);
+  return url.origin === window.location.origin ? 'Local PDF' : url.hostname;
+}
+
+export default function Paper({ paper, variant }) {
   const resources = [
     ['PDF', paper.pdf, FiFileText], ['arXiv', paper.arxiv, SiArxiv],
     [paper.slidesLabel || 'Slides', paper.slides, FiMonitor],
@@ -24,11 +30,14 @@ export default function Paper({ paper }) {
       )}
       <div className="resources">
         {resources.map(([label, href, Icon]) => href && (
-          <NewTab key={label} href={href}>
+          <SiteLink key={label} href={href}>
             <Icon aria-hidden="true" />
             {label}
-          </NewTab>
+            {variant === 'h4' && <span className="destination" aria-hidden="true">{destination(href)}</span>}
+          </SiteLink>
         ))}
+        {variant === 'h3' && <Copy label="Copy citation"
+          value={paper.authors.join(', ') + '. “' + paper.title + '.” ' + paper.venue + ', ' + paper.year + '.'} />}
       </div>
     </article>
   );

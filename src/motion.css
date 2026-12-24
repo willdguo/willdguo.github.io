@@ -98,12 +98,13 @@ html:has(.preview-bar) { scroll-padding-top: 6rem; }
   display: inline-block;
   white-space: nowrap;
   font: .8rem/1.4 ui-monospace, Menlo, monospace;
-  margin-right: .7rem;
+  margin-right: .55rem;
+  padding: .1rem .3rem;
+  border-radius: 4px;
+  background: var(--tint);
   vertical-align: .075rem;
   letter-spacing: -.04em;
 }
-.index-link:is(:hover, :focus-visible) { background: var(--tint); }
-.row:target { background: linear-gradient(90deg, var(--tint), transparent 75%); }
 main::after {
   content: "";
   display: block;
@@ -199,40 +200,94 @@ main > .trail a[aria-current] { background: var(--tint); }
   .trail::after { transition: transform .18s ease-in-out; }
 }
 
-/* G2 — keep the words aligned with the content column. */
-@media (min-width: 1000px) {
-  [data-motion="g2"] .row h2 { position: relative; }
-  [data-motion="g2"] .index-link { position: absolute; right: 100%; top: .27rem; margin-right: .85rem; }
+/* H1 — a fine rule joins dates without highlighting the full row. */
+[data-motion="h1"] .news ul,
+[data-motion="h1"] .courses { padding-left: 1rem; }
+[data-motion="h1"] :is(.news, .courses) li { position: relative; }
+[data-motion="h1"] :is(.news, .courses) li::before {
+  content: "";
+  position: absolute;
+  top: .56rem;
+  left: -1rem;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #768d86;
+  border-radius: 50%;
 }
-[data-motion="g2"] .row h2 { font: 400 1.22rem/1.35 var(--display); }
-[data-motion="g2"] .row { border-top-style: dashed; }
+[data-motion="h1"] :is(.news, .courses) li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(.56rem + 7px);
+  left: calc(-1rem + 3px);
+  height: calc(100% + .65rem - 7px);
+  border-left: 1px solid var(--line);
+}
+[data-motion="h1"] .project-heading > .meta { font: .84rem/1.8 ui-monospace, Menlo, monospace; }
+@media (min-width: 701px) {
+  [data-motion="h1"] :is(.news, .courses) li { grid-template-columns: calc(var(--date) - 1rem) 1fr; }
+  [data-motion="h1"] .projects li { display: grid; grid-template-columns: 6.1rem minmax(0, 1fr); gap: 0 1rem; }
+  [data-motion="h1"] .project-heading { display: contents; }
+  [data-motion="h1"] .project-heading > .meta { grid-area: 1 / 1; }
+  [data-motion="h1"] :is(.project-title, .projects li > .meta, .projects p) { grid-column: 2; }
+}
 
-/* G3 — distinguish links to papers and projects. */
-[data-motion="g3"] .peek > a::after {
-  content: "↗";
-  display: inline-block;
-  margin-left: .25em;
-  font-size: .83em;
-  font-weight: 400;
+/* H2 — keep the divider at the same height as the section title. */
+[data-motion="h2"] .row { border-top: 0; }
+[data-motion="h2"] .row h2 { display: flex; align-items: center; }
+[data-motion="h2"] .row h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+  margin-left: .9rem;
 }
-[data-motion="g3"] .resources { gap: .4rem .6rem; margin-top: .55rem; }
-[data-motion="g3"] .resources a { padding: .18rem .55rem; border-radius: 5px; background: var(--tint); }
-[data-motion="g3"] .resources a:is(:hover, :focus-visible) { color: var(--paper); background: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  [data-motion="g3"] .peek > a::after { transition: transform .16s; }
-  [data-motion="g3"] .peek > a:is(:hover, :focus-visible)::after { transform: translate(2px, -2px); }
+[data-motion="h2"] .home-content .row { padding-block: .65rem .95rem; }
+[data-motion="h2"] main > .row { padding-block: .6rem 1.6rem; }
+@media (min-width: 701px) {
+  [data-motion="h2"] main > .row h2 { margin-right: calc(-1 * var(--gap) + 1rem); }
 }
 
-/* G4 — track the row under the pointer without moving its contents. */
-[data-motion="g4"] :is(.row li, .paper) {
-  border-radius: 3px;
-  transition: background .15s, box-shadow .15s;
+/* H3 — small, explicit clipboard controls. */
+.copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
 }
-[data-motion="g4"] :is(.row li, .paper):is(:hover, :focus-within) {
-  background: var(--tint);
-  box-shadow: 0 0 0 .35rem var(--tint);
+.copy:is(:hover, :focus-visible) { color: var(--accent); background: var(--tint); }
+.copy [role="status"]:not(:empty), .destination {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + .35rem);
+  background: var(--ink);
+  color: white;
+  font: .82rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  border-radius: .3rem;
+  padding: .2rem .55rem;
+  pointer-events: none;
 }
-[data-motion="g4"] .index-link { margin-right: .55rem; padding: .1rem .3rem; border-radius: 4px; background: var(--tint); }
-@media (prefers-reduced-motion: reduce) {
-  [data-motion="g4"] :is(.row li, .paper) { transition: none; }
+.copy [role="status"] { right: 0; }
+
+/* H4 — show the destination beside the control that has focus. */
+[data-motion="h4"] :is(.profile-links, .resources) a { position: relative; }
+.destination { display: none; }
+a:is(:hover, :focus-visible) .destination { display: block; }
+.resources a .destination { top: calc(100% + .2rem); bottom: auto; }
+.profile-links a:first-child .destination { left: 0; }
+.profile-links a:last-child .destination { right: 0; }
+.resources a:first-child .destination { left: 0; }
+.resources a:last-child .destination { right: 0; }
+@media (max-width: 700px) {
+  .profile .profile-links a:last-child .destination { right: auto; }
+  [data-motion="h1"] .courses li + li { margin-top: .65rem; }
 }

@@ -85,6 +85,7 @@ main > h1 { margin-bottom: 1.8rem; }
 .news li + li, .courses li + li { margin-top: .65rem; }
 .projects li + li, .paper + .paper { margin-top: 1.5rem; }
 .project-heading { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; }
+.project-title { display: flex; align-items: center; gap: .45rem; min-width: 0; max-width: 100%; }
 .project-heading a { font-weight: 500; }
 .projects p { margin-top: .4rem; }
 .paper > :not(.venue) { grid-column: 2; }

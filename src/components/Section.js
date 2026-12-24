@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import NewTab from './NewTab';
 
 export function SectionHeading({ number, id, children }) {
   return (
     <h2 aria-label={children}>
-      <NewTab className="index-link" href={'#' + id} aria-label={'Link to ' + children}>
+      <a className="index-link" href={'#' + id} aria-label={'Link to ' + children}>
         [{String(number).padStart(2, '0')}]
-      </NewTab>
+      </a>
       {children}
     </h2>
   );
@@ -47,7 +46,7 @@ export function Trail({ sections }) {
   return (
     <div role="navigation" aria-label="On this page" className="trail" style={{ '--active': active }}>
       {sections.map(([id, label], i) => (
-        <NewTab key={id} href={'#' + id} aria-current={i === active ? 'location' : undefined}>{label}</NewTab>
+        <a key={id} href={'#' + id} aria-current={i === active ? 'location' : undefined}>{label}</a>
       ))}
     </div>
   );

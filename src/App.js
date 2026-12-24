@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import './App.css';
-import { newTab } from './components/NewTab';
 import RandomWalkBackground from './components/RandomWalkBackground';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
@@ -44,8 +43,8 @@ export default function App() {
       <div className="site">
         <header>
           <nav aria-label="Primary navigation">
-            <NavLink {...newTab} to={'/' + search} end>Home</NavLink>
-            <NavLink {...newTab} to={'/projects' + search}>Projects</NavLink>
+            <NavLink to={'/' + search} end>Home</NavLink>
+            <NavLink to={'/projects' + search}>Projects</NavLink>
           </nav>
         </header>
         <main id="main-content" tabIndex={-1}>
@@ -63,8 +62,8 @@ export default function App() {
         </main>
         {projects && (
           <footer id="profiles">
-            <Profiles />
-            <Link {...newTab} className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
+            <Profiles variant={variant} />
+            <Link className="return-home" to={'/' + search}><FiArrowLeft aria-hidden="true" /> Home</Link>
           </footer>
         )}
       </div>
