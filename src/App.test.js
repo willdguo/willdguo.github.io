@@ -35,7 +35,11 @@ test('the bio flashes the dots without unlocking them and only 1, 2, 3 reveals t
   expect(clue.closest('p').textContent).toContain('I enjoy bouldering, pickup soccer, playing the piano, and exchanging puzzles.');
   expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
   fireEvent.click(clue);
-  expect(container.querySelectorAll('.pips.pulsing')).toHaveLength(3);
+  const hint = container.querySelectorAll('.pips.pulsing');
+  expect(hint).toHaveLength(3);
+  for (const group of hint) expect(group.getAttribute('style')).toBeNull();
+  fireEvent.click(clue);
+  expect(container.querySelector('.pips.pulsing')).not.toBe(hint[0]);
   expect(Array.from(container.querySelectorAll('.pips'), p => p.children.length)).toEqual([1, 2, 3]);
   expect(container.querySelector('.die-stage')).toBeNull();
   clickDots(1, 3, 2, 3);
@@ -53,53 +57,75 @@ test('one has half the probability and two through six split the rest evenly', (
   expect(rollFace(() => 1 - Number.EPSILON)).toBe(6);
 });
 
-test.each(['r1', 'r2', 'r3', 'r4'])('%s resets after a miss and requires a click to follow a win', async egg => {
-  const { container } = open('/?egg=' + egg);
-  clickDots(1, 2, 3);
-  const button = screen.getByRole('button', { name: 'Roll die' });
-  const nav = within(screen.getByRole('navigation'));
-  jest.useFakeTimers();
-  const random = jest.spyOn(Math, 'random').mockReturnValue(.95);
-  try {
-    fireEvent.click(button);
-    expect(button.getAttribute('aria-disabled')).toBe('true');
-    fireEvent.click(button);
-    act(() => { jest.advanceTimersByTime(1100); });
-    expect(container.querySelector('.die-stage.miss')).not.toBeNull();
-    expect(screen.getByRole('status').textContent).toContain('Rolled 6');
-    expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
-    act(() => { jest.advanceTimersByTime(1000); });
-    expect(container.querySelector('.die-stage.ready')).not.toBeNull();
-    random.mockReturnValue(.1);
-    button.focus();
-    fireEvent.click(button);
-    act(() => { jest.advanceTimersByTime(1100); });
-  } finally {
-    random.mockRestore();
-    jest.useRealTimers();
-  }
-  const link = screen.getByRole('link', { name: 'Puzzles' });
-  expect(link.getAttribute('href')).toBe('/puzzles');
-  expect(document.activeElement).toBe(link);
-  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
-  expect(!!container.querySelector('.side-1 .engraving')).toBe(egg === 'r4');
-  fireEvent.click(link);
-  await screen.findByRole('heading', { name: 'Puzzles', level: 1 });
-  expect(nav.getByRole('link', { name: 'Puzzles' }).getAttribute('aria-current')).toBe('page');
-  fireEvent.click(nav.getByRole('link', { name: 'Home' }));
-  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
-  expect(container.querySelector('.die-stage')).toBeNull();
-});
+test.each([['s1', 1800], ['s2', 2200], ['s3', 2000], ['s4', 2400]])(
+  '%s holds each roll for %i ms before resetting or showing the link', async (egg, hold) => {
+    const { container } = open('/?egg=' + egg);
+    clickDots(1, 2, 3);
+    const button = screen.getByRole('button', { name: 'Roll die' });
+    const nav = within(screen.getByRole('navigation'));
+    jest.useFakeTimers();
+    const random = jest.spyOn(Math, 'random');
+    const tick = ms => act(() => { jest.advanceTimersByTime(ms); });
 
-test('switching dice preserves the unlock and starts a fresh roll', () => {
-  const { container } = open('/?egg=r1');
+    function checkRoll(draw, face) {
+      random.mockReturnValue(draw);
+      fireEvent.click(button);
+      expect(container.querySelector('.die-stage.rolling')).not.toBeNull();
+      tick(760);
+      expect(container.querySelector('.die-stage.result')).not.toBeNull();
+      expect(screen.getByRole('status').textContent).toBe('Rolled ' + face + '.');
+      expect(container.querySelectorAll('.orbit-die > svg:first-child circle')).toHaveLength(face);
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+      random.mockReturnValue(face === 1 ? .95 : .1);
+      fireEvent.click(button);
+      tick(hold - 1);
+      expect(container.querySelector('.die-stage.result')).not.toBeNull();
+      expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
+      tick(1);
+    }
+
+    try {
+      checkRoll(.95, 6);
+      expect(container.querySelector('.die-stage.ready')).not.toBeNull();
+      checkRoll(.85, 5);
+      button.focus();
+      checkRoll(.1, 1);
+    } finally {
+      random.mockRestore();
+      jest.useRealTimers();
+    }
+    const link = screen.getByRole('link', { name: 'Puzzles' });
+    expect(link.getAttribute('href')).toBe('/puzzles');
+    expect(document.activeElement).toBe(link);
+    expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
+    fireEvent.click(link);
+    await screen.findByRole('heading', { name: 'Puzzles', level: 1 });
+    expect(nav.getByRole('link', { name: 'Puzzles' }).getAttribute('aria-current')).toBe('page');
+    fireEvent.click(nav.getByRole('link', { name: 'Home' }));
+    expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
+    expect(container.querySelector('.die-stage')).toBeNull();
+  }
+);
+
+test('switching previews cancels a pending reveal and preserves the unlock', () => {
+  const { container } = open('/?egg=s1');
   clickDots(1, 2);
   fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
   expect(document.activeElement).toBe(screen.getByRole('button', { name: '3 dots' }));
   clickDots(3);
-  fireEvent.click(screen.getByRole('button', { name: 'Roll die' }));
-  fireEvent.click(screen.getByRole('radio', { name: 'R4' }));
-  expect(container.querySelector('.die-stage.r4.ready')).not.toBeNull();
+  jest.useFakeTimers();
+  const random = jest.spyOn(Math, 'random').mockReturnValue(.1);
+  try {
+    fireEvent.click(screen.getByRole('button', { name: 'Roll die' }));
+    act(() => { jest.advanceTimersByTime(760); });
+    fireEvent.click(screen.getByRole('radio', { name: 'S4' }));
+    act(() => { jest.advanceTimersByTime(3000); });
+    expect(container.querySelector('.die-stage.s4.ready')).not.toBeNull();
+    expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
+  } finally {
+    random.mockRestore();
+    jest.useRealTimers();
+  }
 });
 
 test('the tab is scoped to the puzzle route including direct links and trailing slashes', async () => {

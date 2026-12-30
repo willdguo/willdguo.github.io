@@ -60,38 +60,29 @@
 .pips.pulsing::before {
   content: "";
   position: absolute;
-  inset: -8px;
-  border-radius: 12px;
-  background: #009f79;
+  inset: -5px;
+  border-radius: 10px;
+  background: var(--accent);
   opacity: 0;
-  animation: dots-hint 1.2s ease var(--delay);
+  animation: dots-hint .78s ease-in-out;
 }
 @keyframes dots-hint {
   0%, 100% { opacity: 0; }
-  20%, 70% { opacity: .24; }
-  45% { opacity: .06; }
-}
-@keyframes word-hint {
-  40% { color: var(--accent); box-shadow: 0 0 0 3px var(--tint); background: var(--tint); }
+  42% { opacity: .13; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bio-clue:is(:hover, :focus-visible) { animation: word-hint .9s; }
-  .pips.pulsing { animation: pip-pop 1.2s ease var(--delay); }
-  @keyframes pip-pop {
-    20%, 70% { transform: scale(1.5); color: var(--accent); }
-  }
+  .bio-clue:is(:hover, :focus-visible) { animation: word-hint .8s ease; }
+  @keyframes word-hint { 45% { background: var(--tint); } }
 }
 
-/* Keep the roll area in the profile, with no extra space until unlocked. */
+/* All versions share the five-pip orbit and a fixed area for reading the result. */
 .die-stage {
-  --size: 26px;
-  --die: #165f51;
   display: grid;
   place-items: start center;
   position: relative;
-  color: var(--die);
+  color: #165f51;
   margin-top: .55rem;
-  min-height: 82px;
+  min-height: 68px;
   animation: die-arrive .58s ease-out;
 }
 .die-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -109,89 +100,14 @@
 .egg-located { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ready .die-control { opacity: .6; transition: opacity .18s ease; }
 .ready .die-control:is(:hover, :focus-visible) { opacity: 1; }
-.rolling .die-control { cursor: wait; }
-.die-link { gap: .5rem; }
-.die-label { font-size: .9rem; animation: die-arrive .36s ease; }
+.die-control[aria-disabled="true"] { cursor: wait; }
+.die-link { gap: .3rem; }
+.die-label { font: .88rem ui-monospace, Menlo, monospace; animation: die-arrive .36s ease; }
 .die-link:hover .die-label { color: #003f35; }
-.die-control svg { width: 100%; height: 100%; display: block; }
-.flat-die, .die-space { display: block; width: var(--size); height: var(--size); position: relative; }
-.flat-die svg { position: absolute; inset: 0; }
+.orbit-die { position: relative; width: 32px; height: 32px; display: grid; place-items: center; }
+.orbit-die svg { width: 100%; height: 100%; display: block; overflow: visible; }
 @keyframes die-arrive { from { opacity: 0; } to { opacity: 1; } }
-
-/* R1 — an ink outline, a half-turn and a quick shuffle of the pips. */
-.r1 .flat-die { border: 1.5px solid currentColor; border-radius: 22%; }
-.r1.ready .flat-die { transform: rotate(10deg); }
-.r1.rolling .flat-die { animation: die-flick var(--duration) cubic-bezier(.2,.6,.35,1); }
-.r1.rolling svg { animation: switch-pips .34s steps(1) infinite; }
-.r1.rolling svg + svg { animation-delay: -.17s; }
-@keyframes switch-pips { 50% { opacity: 0; } }
-@keyframes die-flick {
-  from { transform: rotate(10deg); }
-  55% { transform: translateY(-7px) rotate(166deg); }
-  80% { transform: translateY(1px) rotate(187deg); }
-  to { transform: rotate(180deg); }
-}
-
-/* R2 and R4 use actual cube faces, with the sampled rotation applied last. */
-.die-space { perspective: 260px; }
-.die-cube, .die-face { position: absolute; inset: 0; }
-.die-cube {
-  transform-style: preserve-3d;
-  transform: rotateX(var(--tilt)) rotateY(var(--turn)) rotateX(var(--x)) rotateY(var(--y));
-}
-.die-face {
-  display: grid;
-  place-items: center;
-  border: 1px solid #749e92;
-  border-radius: 15%;
-  background: #fafcf9;
-  backface-visibility: hidden;
-  transform: var(--plane) translateZ(calc(var(--size) / 2 - .25px));
-}
-.side-1 { --plane: rotateY(0deg); }
-.side-2 { --plane: rotateY(90deg); }
-.side-3 { --plane: rotateX(-90deg); }
-.side-4 { --plane: rotateX(90deg); }
-.side-5 { --plane: rotateY(-90deg); }
-.side-6 { --plane: rotateY(180deg); }
-.r2, .r4 { --tilt: -18deg; --turn: -26deg; padding-top: .65rem; }
-.r2 { --size: 33px; }
-.r2 .die-link { flex-direction: column; gap: .8rem; }
-.r2 .side-1, .r2 .side-6 { background: #d9ebe3; }
-.r2 .side-3, .r2 .side-4 { background: #eef7f1; }
-.r2 .die-space::after, .r4 .die-space::after {
-  content: "";
-  position: absolute;
-  bottom: -24%;
-  left: 3%;
-  width: 100%;
-  height: 14%;
-  z-index: -1;
-  border-radius: 50%;
-  background: #143c3240;
-  filter: blur(3px);
-}
-.r2.rolling .die-cube {
-  animation: die-toss var(--duration) linear;
-}
-@keyframes die-toss {
-  0% { transform: translateY(0) rotateX(-18deg) rotateY(64deg); }
-  12% { transform: translateY(-15px) rotateX(72deg) rotateY(125deg); }
-  25% { transform: translateY(-21px) rotateX(160deg) rotateY(191deg); }
-  38% { transform: translateY(-15px) rotateX(250deg) rotateY(257deg); }
-  50% { transform: translateY(1px) rotateX(342deg) rotateY(334deg); }
-  66% { transform: translateY(-7px) rotateX(360deg) rotateY(360deg) rotateX(calc(var(--x) * .58)) rotateY(calc(var(--y) * .58)); }
-  80% { transform: translateY(1px) rotateX(337deg) rotateY(330deg) rotateX(var(--x)) rotateY(var(--y)); }
-  90% { transform: translateY(-2px) rotateX(345deg) rotateY(336deg) rotateX(var(--x)) rotateY(var(--y)); }
-  100% { transform: translateY(0) rotateX(342deg) rotateY(334deg) rotateX(var(--x)) rotateY(var(--y)); }
-}
-
-/* R3 — the five loose dots orbit, then converge into the result. */
-.r3 { --size: 32px; }
-.r3 .flat-die svg { overflow: visible; }
-.r3 .die-link { gap: .3rem; }
-.r3 .die-label { font: .88rem ui-monospace, Menlo, monospace; }
-.r3.rolling circle {
+.rolling circle {
   transform-origin: 15px 15px;
   animation: pip-orbit calc(var(--duration) - 100ms) ease-in-out calc(var(--i) * 25ms) both;
 }
@@ -201,7 +117,9 @@
   86% { transform: rotate(355deg) scale(.15); }
   100% { transform: rotate(360deg) scale(.4); }
 }
-.r3.won .flat-die::after {
+.result .orbit-die > svg:first-child { animation: face-land .16s ease-out; }
+@keyframes face-land { from { transform: scale(.55); } }
+.won .orbit-die::after {
   content: "";
   position: absolute;
   inset: 5px;
@@ -211,35 +129,67 @@
 }
 @keyframes pip-ring { from { transform: scale(.35); opacity: 0; } }
 
-/* R4 — the winning link is printed directly on the one face. */
-.r4 { --size: 50px; --turn: -21deg; padding-top: 1rem; }
-.r4 .die-face { background: #115a4d; border-color: #438478; color: #f9fbf5; }
-.r4 .side-1, .r4 .side-6 { background: #084437; }
-.r4 .side-3, .r4 .side-4 { background: #357968; }
-.r4.rolling .die-cube { animation: die-turn var(--duration) cubic-bezier(.25,.6,.32,1); }
-.r4.won { --size: 68px; padding-top: .55rem; }
-.r4.won .die-space { perspective: none; }
-.r4.won .die-cube { transform: none; animation: face-settle .28s ease-out; }
-.r4.won .die-face { display: none; }
-.r4.won .side-1 { display: flex; flex-direction: column; justify-content: center; gap: .15rem; transform: none; }
-.r4.won .side-1 svg { width: 24px; height: 24px; }
-.engraving { font: 500 .84rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; animation: die-arrive .36s ease-out; }
-.r4.won .die-control:hover .side-1 { background: var(--accent); }
-@keyframes die-turn {
-  0% { transform: rotateX(-18deg) rotateY(69deg) rotateX(0) rotateY(0); }
-  55% { transform: rotateX(342deg) rotateY(339deg) rotateX(0) rotateY(0); }
-  85% { transform: rotateX(337deg) rotateY(333deg) rotateX(var(--x)) rotateY(var(--y)); }
-  100% { transform: rotateX(342deg) rotateY(339deg) rotateX(var(--x)) rotateY(var(--y)); }
+/* S1 — a slightly larger face with a fine baseline while the result is held. */
+.s1.result .orbit-die { width: 37px; height: 37px; }
+.s1.result .orbit-die::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1.6rem;
+  border-bottom: 1px solid #91b1a7;
 }
-@keyframes face-settle { from { transform: scale(.81) rotate(-4deg); } }
+
+/* S2 — the ring recedes over the entire reading interval. */
+.orbit-die .hold-ring {
+  width: 42px;
+  height: 42px;
+  position: absolute;
+  transform: rotate(-90deg);
+}
+.hold-ring circle {
+  fill: none;
+  stroke: #689e8c;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: read-time var(--hold) linear forwards;
+}
+@keyframes read-time { to { stroke-dashoffset: 1; } }
+
+/* S3 — repeat the face in the same notation as the section numbers. */
+.die-value {
+  position: absolute;
+  top: calc(100% + .15rem);
+  padding: .02rem .27rem;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 4px;
+  font: .84rem/1.45 ui-monospace, Menlo, monospace;
+  animation: die-arrive .2s ease-out;
+}
+.s3 .die-link { flex-direction: column; gap: .2rem; }
+
+/* S4 — the result fills in like one of the profile icons. */
+.s4.result .orbit-die {
+  color: var(--paper);
+  background: var(--accent);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 3px;
+  animation: coin-land .22s ease-out;
+}
+@keyframes coin-land { from { transform: scale(.72); } }
+.s4.won .orbit-die { background: var(--accent); color: var(--paper); border-radius: 50%; }
+.s4.won .orbit-die::after { content: none; }
+.s4 .die-link { gap: .5rem; }
 
 @media (max-width: 700px) {
   .profile-contacts { width: fit-content; }
-  .die-stage { min-height: 0; margin-top: .35rem; }
-  .die-stage.r4 { padding-block: .75rem; }
+  .die-stage { margin-top: .35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .die-stage *, .die-stage { animation: none !important; transition: none !important; }
-  .pips.pulsing::before { animation: steady-hint 1.5s; }
-  @keyframes steady-hint { from, to { opacity: .22; } }
+  .die-stage *, .die-stage, .won .orbit-die::after { animation: none !important; transition: none !important; }
+  .pips.pulsing::before { animation: steady-hint .78s; }
+  @keyframes steady-hint { from, to { opacity: .11; } }
 }
