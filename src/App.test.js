@@ -15,11 +15,42 @@ function open(path) {
 test('the homepage links to Projects and retains numbered sections and paper resources', () => {
   open('/');
   const nav = within(screen.getByRole('navigation'));
-  expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Projects', 'Puzzles']);
+  expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'Projects']);
   expect(nav.getByRole('link', { name: 'Projects' }).getAttribute('href')).toBe('/projects');
   expect(screen.getByRole('link', { name: 'Link to Publications' }).getAttribute('href')).toBe('#publications');
   screen.getByRole('link', { name: 'PDF' });
   screen.getByText(/EAS 5160/);
+});
+
+test.each(['x1', 'x2', 'x3', 'x4'])('homepage %s has a single puzzle link outside navigation', async egg => {
+  const { container } = open('/?egg=' + egg);
+  const entry = screen.getByRole('link', { name: /Puzzles/ });
+  expect(entry.classList.contains('egg-' + egg)).toBe(true);
+  expect(entry.getAttribute('href')).toBe('/puzzles');
+  expect(entry.target).toBe('');
+  expect(container.querySelectorAll('a[href="/puzzles"]')).toHaveLength(1);
+  expect(container.querySelector('nav a[href="/puzzles"]')).toBeNull();
+  expect(Boolean(screen.queryByRole('link', { name: 'Back to top' }))).toBe(egg !== 'x1');
+  fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
+  expect(document.activeElement).toBe(entry);
+  fireEvent.click(entry);
+  await screen.findByRole('heading', { name: 'Puzzles', level: 1 });
+  expect(container.querySelector('nav a[href="/puzzles"]')).toBeNull();
+  expect(screen.getByRole('link', { name: 'Back to top' }).getAttribute('href')).toBe('#top');
+  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
+  expect(container.querySelector('.egg-' + egg)).not.toBeNull();
+});
+
+test('switching previews replaces the previous egg and keeps Projects unchanged', () => {
+  const { container } = open('/?egg=x1');
+  fireEvent.click(screen.getByRole('radio', { name: 'X3' }));
+  expect(container.querySelector('.egg-x1')).toBeNull();
+  expect(container.querySelector('.courses .egg-x3')).not.toBeNull();
+  fireEvent.click(screen.getByRole('link', { name: 'Projects' }));
+  expect(screen.queryByRole('link', { name: /Puzzles/ })).toBeNull();
+  screen.getByRole('link', { name: 'Back to top' });
+  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
+  expect(container.querySelector('.egg-x3')).not.toBeNull();
 });
 
 test('walks start only on entering Projects and ignore ordinary clicks', () => {

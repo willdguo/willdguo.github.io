@@ -5,6 +5,7 @@ import SiteLink from '../components/SiteLink';
 // import { Trail } from '../components/Section';
 import Paper from '../components/Paper';
 import Teaching from '../components/Teaching';
+import { PuzzleEgg } from '../components/PuzzleEgg';
 import news from '../data/news';
 import publications from '../data/publications';
 
@@ -44,13 +45,16 @@ function Bio() {
   );
 }
 
-export default function Home() {
+export default function Home({ egg }) {
   return (
     <div className="home">
       <div className="profile">
         <Title>William Guo</Title>
         <Portrait />
-        <Profiles />
+        <div className="profile-contacts">
+          <Profiles />
+          {egg === 'x2' && <PuzzleEgg variant="x2" />}
+        </div>
         {/* F4, for longer pages: <Trail sections={sections} /> */}
       </div>
       <div className="home-content">
@@ -62,8 +66,9 @@ export default function Home() {
         </section>
         <section className="row" id="teaching">
           <SectionHeading number={3} id="teaching">Teaching</SectionHeading>
-          <Teaching />
+          <Teaching yearEgg={egg === 'x3' && <PuzzleEgg variant="x3" />} />
         </section>
+        {egg === 'x4' && <PuzzleEgg variant="x4" />}
       </div>
     </div>
   );

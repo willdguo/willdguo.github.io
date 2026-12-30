@@ -5,12 +5,14 @@ const courses = [
   ['Spring & Fall 2024', 'CIS 1600', 'Discrete Math', 'TA'],
 ];
 
-export default function Teaching() {
+export default function Teaching({ yearEgg }) {
   return (
     <ul className="courses">
       {courses.map(([term, code, course, detail]) => (
         <li key={code}>
-          <span className="meta">{term}</span>
+          <span className="meta">
+            {yearEgg && term === 'Spring 2025' ? <>Spring {yearEgg}</> : term}
+          </span>
           <div>{course}<div className="meta">{code} · {detail}</div></div>
         </li>
       ))}
