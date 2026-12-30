@@ -46,7 +46,7 @@ function Bio({ hint }) {
   );
 }
 
-export default function Home({ egg }) {
+export default function Home() {
   const { marker, hint, unlocked } = useDividerSequence();
   return (
     <div className="home">
@@ -55,7 +55,7 @@ export default function Home({ egg }) {
         <Portrait />
         <div className="profile-contacts">
           <Profiles />
-          {unlocked && <PuzzleDie key={egg} variant={egg} />}
+          {unlocked && <PuzzleDie />}
         </div>
         {/* F4, for longer pages: <Trail sections={sections} /> */}
       </div>

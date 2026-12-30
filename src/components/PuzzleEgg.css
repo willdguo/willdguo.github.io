@@ -1,34 +1,3 @@
-/* Preview controls sit outside the site's navigation. */
-#top { position: relative; }
-.egg-preview, .egg-preview [role="radiogroup"] { display: flex; align-items: center; gap: 2px; }
-.egg-preview { position: absolute; top: 50%; right: 0; transform: translateY(-50%); }
-.egg-preview label, .egg-preview button {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 2.2rem;
-  height: 2rem;
-  font: .8rem ui-monospace, Menlo, monospace;
-  color: var(--muted);
-  background: transparent;
-  border: none;
-  border-radius: .35rem;
-  cursor: pointer;
-}
-.egg-preview input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.egg-preview button { margin-left: .3rem; color: var(--accent); font-size: 1.05rem; }
-.egg-preview :is(label, button):hover { background: var(--tint); }
-.egg-preview label:has(:checked) { color: white; background: var(--accent); }
-.egg-preview label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 430px) {
-  .egg-preview label, .egg-preview button { width: 1.8rem; padding: 0; }
-  .egg-preview button { margin: 0; }
-}
-@media (max-width: 355px) {
-  #top:has(.egg-preview) nav { gap: 1rem; }
-  .egg-preview label, .egg-preview button { width: 1.5rem; font-size: .76rem; }
-}
-
 /* The word in the bio only hints at the sequence. */
 .bio-clue, .divider-dots, button.die-control {
   background: transparent;
@@ -75,11 +44,10 @@
   @keyframes word-hint { 45% { background: var(--tint); } }
 }
 
-/* All versions share the five-pip orbit and a fixed area for reading the result. */
+/* Give the orbit a fixed area so the rest of the profile stays put. */
 .die-stage {
   display: grid;
   place-items: start center;
-  grid-template-rows: 64px;
   position: relative;
   color: #165f51;
   margin-top: .55rem;
@@ -98,12 +66,11 @@
   color: var(--accent);
   text-align: center;
 }
-.egg-located { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ready .die-control { opacity: .6; transition: opacity .18s ease; }
 .ready .die-control:is(:hover, :focus-visible) { opacity: 1; }
 .die-control[aria-disabled="true"] { cursor: wait; }
 .die-link { gap: .3rem; --shift: calc(3.5ch + .15rem); font: .88rem ui-monospace, Menlo, monospace; }
-.die-label { font: .88rem ui-monospace, Menlo, monospace; animation: die-arrive .36s ease; }
+.die-label { animation: spell .49s steps(7) .1s both; }
 .die-link:hover .die-label { color: #003f35; }
 .orbit-die { position: relative; width: 32px; height: 32px; display: grid; place-items: center; }
 .orbit-die svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -120,54 +87,27 @@
 }
 .result .orbit-die > svg:first-child { animation: face-land .16s ease-out; }
 @keyframes face-land { from { transform: scale(.55); } }
-/* S2's timer is reserved for results. Keep the pips still and readable inside it. */
+
+/* Misses count down. A one ripples, slides left and reveals the link. */
 .orbit-die .hold-ring {
   width: 42px;
   height: 42px;
   position: absolute;
-  transform: rotate(-90deg);
+  transform: scaleX(-1) rotate(-90deg);
 }
 .hold-ring circle {
   fill: none;
   stroke: #689e8c;
   stroke-width: 1.5;
   stroke-linecap: round;
-}
-.hold-ring .timer {
   stroke-dasharray: 1;
   animation: read-time var(--hold) linear forwards;
 }
 @keyframes read-time { to { stroke-dashoffset: 1; } }
 
-/* T1 keeps the receding ring. The one slides just far enough to let the link in. */
-.t1.won .orbit-die, .t3.won .orbit-die { animation: make-room .4s ease-out; }
+.won .orbit-die { animation: make-room .4s ease-out; }
 @keyframes make-room { from { transform: translateX(var(--shift)); } }
-.t1.won .orbit-die::after, .t2.won .orbit-die::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  animation: pip-ring .36s ease-out;
-}
-@keyframes pip-ring { from { transform: scale(.35); opacity: 0; } }
-.t1 .die-label { animation: die-arrive .28s .13s both; }
-
-/* T2 fills the track, then keeps the one centered and tucks the link beneath it. */
-.t2 .hold-ring .track { stroke: var(--line); }
-.t2 .hold-ring .timer { stroke: var(--accent); animation-direction: reverse; }
-.t2 .die-link { flex-direction: column; padding-top: 6px; gap: 8px; }
-.t2.won .orbit-die::after {
-  animation: ring-settle .36s ease-out;
-  inset: 0;
-}
-@keyframes ring-settle { from { transform: scale(1.2); } }
-.t2 .die-label { animation: rise .38s ease-out; }
-@keyframes rise { from { transform: translateY(5px); opacity: 0; } }
-
-/* T3 pairs a reverse sweep on misses with a single ripple and the site's typing motif. */
-.t3 .hold-ring { transform: scaleX(-1) rotate(-90deg); }
-.t3.result[data-face="1"] .orbit-die::after {
+.result[data-face="1"] .orbit-die::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -179,61 +119,14 @@
   from { transform: scale(.3); opacity: .6; }
   to { transform: scale(1.32); opacity: 0; }
 }
-.t3 .die-label { animation: spell .49s steps(7) .1s both; }
 @keyframes spell {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
 }
 
-/* T4's two arcs retreat together. The winning pip expands to frame the word. */
-.t4 .hold-ring .timer { stroke-dasharray: .5 .5; animation-name: split-time; }
-@keyframes split-time { to { stroke-dasharray: 0 .5; stroke-dashoffset: -.25; } }
-.t4.result[data-face="1"] .orbit-die { animation: gather var(--hold) ease-in both; }
-@keyframes gather {
-  0%, 70% { transform: scale(1); }
-  to { transform: scale(1.7); }
-}
-.t4 .die-link { width: 90px; color: white; isolation: isolate; }
-.t4 .die-link .orbit-die { display: none; }
-.t4 .die-link::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  height: 32px;
-  width: 100%;
-  background: var(--accent);
-  border-radius: 20px;
-  animation: unfurl .38s cubic-bezier(.2,.72,.32,1);
-}
-@keyframes unfurl {
-  0% { width: 11px; height: 11px; }
-  35% { width: 32px; height: 32px; }
-}
-.t4 .die-label { animation: die-arrive .24s .17s both; }
-.t4 .die-link:hover::before { background: #003f35; }
-.t4 .die-link:hover .die-label { color: white; }
-
-/* Repeat either outcome during local comparison, without changing normal rolls. */
-.ending-samples { display: flex; justify-content: center; gap: .5rem; }
-.ending-samples button {
-  padding: .4rem .25rem;
-  color: var(--muted);
-  border: none;
-  border-radius: .3rem;
-  background: transparent;
-  line-height: 1.35;
-  font-family: inherit;
-  font-size: .77rem;
-  cursor: pointer;
-}
-.ending-samples button[aria-disabled="true"] { opacity: .55; cursor: wait; }
-.ending-samples button[aria-disabled="false"]:hover { color: var(--accent); background: var(--tint); }
-
 @media (max-width: 700px) {
   .profile-contacts { width: fit-content; }
   .die-stage { margin-top: .35rem; }
-  .ending-samples { gap: .15rem; }
-  .ending-samples button { padding-inline: .22rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .die-stage, .die-stage *, .die-stage *::before, .die-stage *::after {

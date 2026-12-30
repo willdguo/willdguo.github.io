@@ -7,7 +7,6 @@ import Home from './pages/Home';
 import Projects from './pages/Projects';
 import PageNotFound from './components/PageNotFound';
 import { Profiles } from './components/Profile';
-import { EggPicker, selectedEgg } from './components/PuzzleEgg';
 import './motion.css';
 
 const Puzzles = lazy(() => import('./pages/Puzzles'));
@@ -49,14 +48,7 @@ function ProofMark() {
 }
 
 export default function App() {
-  const { pathname, search } = useLocation();
-  const home = pathname === '/';
-  const egg = home && selectedEgg(search);
-  const [preview, setPreview] = useState(null);
-  useEffect(() => {
-    if (home) setPreview(new URLSearchParams(search).has('egg') ? egg : null);
-  }, [egg, home, search]);
-  const homePath = preview ? '/?egg=' + preview : '/';
+  const { pathname } = useLocation();
   const [visit, setVisit] = useState(0);
   const projects = /^\/projects\/?$/.test(pathname);
   const puzzles = /^\/puzzles\/?$/.test(pathname);
@@ -67,7 +59,7 @@ export default function App() {
       <div className="site">
         <header id="top" tabIndex={-1}>
           <nav aria-label="Primary navigation">
-            <NavLink to={homePath} end>Home</NavLink>
+            <NavLink to="/" end>Home</NavLink>
             <NavLink to="/projects" onClick={event => {
               if (projects && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                 setVisit(n => n + 1);
@@ -76,13 +68,12 @@ export default function App() {
             }}>Projects</NavLink>
             {puzzles && <NavLink to="/puzzles">Puzzles</NavLink>}
           </nav>
-          {home && <EggPicker egg={egg} />}
         </header>
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<p role="status">Loading puzzles…</p>}>
             <PagePosition />
             <Routes>
-              <Route path="/" element={<Home egg={egg} />} />
+              <Route path="/" element={<Home />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/puzzles" element={<Puzzles />} />
               {/* Keep bookmarks to former pages working. */}
@@ -99,7 +90,7 @@ export default function App() {
         {(projects || puzzles) && (
           <footer id="profiles">
             <Profiles />
-            <Link className="return-home" to={homePath}><FiArrowLeft aria-hidden="true" /> Home</Link>
+            <Link className="return-home" to="/"><FiArrowLeft aria-hidden="true" /> Home</Link>
           </footer>
         )}
       </div>

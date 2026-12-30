@@ -1,59 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FiCrosshair } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import './PuzzleEgg.css';
 
-// Milliseconds after the orbit. A reveal without a timer still holds the one.
-const endings = {
-  t1: { miss: 1200, win: 1200, countWin: true },
-  t2: { miss: 1500, win: 1500, countWin: true },
-  t3: { miss: 1650, win: 1000, countWin: false },
-  t4: { miss: 1900, win: 1150, countWin: false },
-};
-const variants = Object.keys(endings);
 const orbitTime = 760;
-
-export function selectedEgg(search) {
-  const value = new URLSearchParams(search).get('egg');
-  return variants.includes(value) ? value : variants[0];
-}
-
-export function EggPicker({ egg }) {
-  const { search, hash } = useLocation();
-  const navigate = useNavigate();
-  if (process.env.NODE_ENV !== 'development' && !new URLSearchParams(search).has('egg')) return null;
-
-  function change(value) {
-    const params = new URLSearchParams(search);
-    params.set('egg', value);
-    navigate({ search: params.toString(), hash }, { replace: true });
-  }
-
-  function find() {
-    const target = document.querySelector('[data-egg-target]');
-    if (!target) return;
-    target.focus({ preventScroll: true });
-    target.classList.add('egg-located');
-    target.addEventListener('blur', () => target.classList.remove('egg-located'), { once: true });
-    target.scrollIntoView({ block: 'center' });
-  }
-
-  return (
-    <div className="egg-preview">
-      <div role="radiogroup" aria-label="Compare die animations">
-        {variants.map(id => (
-          <label key={id}>
-            <input type="radio" name="egg" checked={egg === id} onChange={() => change(id)} />
-            {id.toUpperCase()}
-          </label>
-        ))}
-      </div>
-      <button type="button" onClick={find} title="Show the Easter egg" aria-label="Show the Easter egg">
-        <FiCrosshair aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
+const missTime = 1650;
+const winTime = 1000;
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -69,7 +20,7 @@ export function useDividerSequence() {
 
   function marker(value) {
     return (
-      <button type="button" className="divider-dots" data-egg-target={value === next || undefined}
+      <button type="button" className="divider-dots"
         aria-label={value + (value === 1 ? ' dot' : ' dots')} aria-pressed={value < next}
         aria-disabled={unlocked} onClick={() => choose(value)}>
         <span key={pulse} className={pulse ? 'pips pulsing' : 'pips'} aria-hidden="true">
@@ -82,9 +33,34 @@ export function useDividerSequence() {
   return { marker, unlocked, hint: () => setPulse(n => n + 1) };
 }
 
-// Every slot is equally likely. Repeat a face to give it more weight.
-const faces = [1, 1, 1, 1, 1, 2, 3, 4, 5, 6];
-export function rollFace(random = Math.random, slots = faces) {
+// The first completed miss is remembered independently of solved puzzles.
+const missKey = 'willdguo.puzzles.firstMissSeen';
+let memoryOnlyMiss = false;
+
+function hasSeenMiss() {
+  if (memoryOnlyMiss) return true;
+  try {
+    return localStorage.getItem(missKey) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function rememberMiss() {
+  try {
+    localStorage.setItem(missKey, '1');
+  } catch {
+    // Keep rerolls working even in a browser with storage disabled.
+    memoryOnlyMiss = true;
+  }
+}
+
+const misses = [2, 3, 4, 5, 6];
+// Ten of the fifteen equally likely slots are wins after the first miss.
+const faces = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...misses];
+
+export function rollFace(firstRoll, random = Math.random) {
+  const slots = firstRoll ? misses : faces;
   return slots[Math.floor(random() * slots.length)];
 }
 
@@ -102,15 +78,13 @@ function Pips({ face }) {
   );
 }
 
-function OrbitDie({ variant, phase, face }) {
-  const countdown = phase === 'result' && (face !== 1 || endings[variant].countWin);
+function OrbitDie({ phase, face }) {
   return (
     <span className="orbit-die" aria-hidden="true">
       <Pips face={phase === 'rolling' ? 5 : face} />
-      {countdown && (
+      {phase === 'result' && face !== 1 && (
         <svg className="hold-ring" viewBox="0 0 40 40">
-          {variant === 't2' && <circle className="track" cx="20" cy="20" r="18" />}
-          <circle className="timer" cx="20" cy="20" r="18" pathLength="1" />
+          <circle cx="20" cy="20" r="18" pathLength="1" />
         </svg>
       )}
     </span>
@@ -119,15 +93,12 @@ function OrbitDie({ variant, phase, face }) {
 
 const ready = { phase: 'ready', face: 5 };
 
-export function PuzzleDie({ variant }) {
-  const { search } = useLocation();
-  const preview = process.env.NODE_ENV !== 'production' && new URLSearchParams(search).has('egg');
+export function PuzzleDie() {
   const [roll, setRoll] = useState(ready);
   const { phase, face } = roll;
   const control = useRef(null);
   const focusLink = useRef(false);
-  const hold = face === 1 ? endings[variant].win : endings[variant].miss;
-  const busy = phase === 'rolling' || phase === 'result';
+  const hold = face === 1 ? winTime : missTime;
 
   useEffect(() => {
     const button = control.current;
@@ -146,6 +117,7 @@ export function PuzzleDie({ variant }) {
     }
     if (phase === 'result') {
       const timer = setTimeout(() => {
+        if (face !== 1 && !hasSeenMiss()) rememberMiss();
         focusLink.current = document.activeElement === control.current;
         setRoll(face === 1 ? { phase: 'won', face } : ready);
       }, hold);
@@ -154,33 +126,27 @@ export function PuzzleDie({ variant }) {
     if (phase === 'won' && focusLink.current) control.current.focus({ preventScroll: true });
   }, [phase, face, hold]);
 
-  function toss(sample) {
-    if (busy) return;
-    setRoll({ phase: reducedMotion() ? 'result' : 'rolling', face: sample ?? rollFace() });
+  function toss() {
+    if (phase !== 'ready') return;
+    setRoll({ phase: reducedMotion() ? 'result' : 'rolling', face: rollFace(!hasSeenMiss()) });
   }
 
-  const die = <OrbitDie variant={variant} phase={phase} face={face} />;
+  const die = <OrbitDie phase={phase} face={face} />;
   const status = {
     ready: 'Die ready.', rolling: 'Rolling…', result: 'Rolled ' + face + '.', won: 'Puzzles unlocked.',
   };
   return (
-    <div className={'die-stage ' + variant + ' ' + phase} data-face={phase === 'result' ? face : undefined}
+    <div className={'die-stage ' + phase} data-face={phase === 'result' ? face : undefined}
       style={{ '--duration': orbitTime + 'ms', '--hold': hold + 'ms' }}>
       <span className="die-status" role="status">{status[phase]}</span>
       {phase === 'won' ? (
-        <Link ref={control} to="/puzzles" className="die-control die-link" aria-label="Puzzles" data-egg-target>
+        <Link ref={control} to="/puzzles" className="die-control die-link" aria-label="Puzzles">
           {die}
           <span className="die-label">Puzzles</span>
         </Link>
       ) : (
-        <button type="button" ref={control} className="die-control" onClick={() => toss()} data-egg-target
+        <button type="button" ref={control} className="die-control" onClick={toss}
           aria-disabled={phase !== 'ready'} aria-label="Roll die">{die}</button>
-      )}
-      {preview && (
-        <div className="ending-samples" role="group" aria-label="Preview an outcome">
-          <button type="button" onClick={() => toss(6)} aria-disabled={busy}>Test miss</button>
-          <button type="button" onClick={() => toss(1)} aria-disabled={busy}>Test win</button>
-        </div>
       )}
     </div>
   );
