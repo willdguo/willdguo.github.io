@@ -7,7 +7,7 @@ import Home from './pages/Home';
 import Projects from './pages/Projects';
 import PageNotFound from './components/PageNotFound';
 import { Profiles } from './components/Profile';
-import { EggPicker, PuzzleEgg, selectedEgg } from './components/PuzzleEgg';
+import { EggPicker, selectedEgg } from './components/PuzzleEgg';
 import './motion.css';
 
 const Puzzles = lazy(() => import('./pages/Puzzles'));
@@ -59,6 +59,7 @@ export default function App() {
   const homePath = preview ? '/?egg=' + preview : '/';
   const [visit, setVisit] = useState(0);
   const projects = /^\/projects\/?$/.test(pathname);
+  const puzzles = /^\/puzzles\/?$/.test(pathname);
   return (
     <div className="app-shell">
       <button className="skip-link" onClick={() => document.getElementById('main-content').focus()}>Skip to content</button>
@@ -73,6 +74,7 @@ export default function App() {
                 window.scrollTo(0, 0);
               }
             }}>Projects</NavLink>
+            {puzzles && <NavLink to="/puzzles">Puzzles</NavLink>}
           </nav>
           {home && <EggPicker egg={egg} />}
         </header>
@@ -91,10 +93,10 @@ export default function App() {
               <Route path="/notes" element={<Navigate replace to="/projects#notes" />} />
               <Route path="*" element={<PageNotFound />} />
             </Routes>
-            {egg === 'x1' ? <PuzzleEgg variant="x1" /> : <ProofMark />}
+            <ProofMark />
           </Suspense>
         </main>
-        {/^\/(projects|puzzles)\/?$/.test(pathname) && (
+        {(projects || puzzles) && (
           <footer id="profiles">
             <Profiles />
             <Link className="return-home" to={homePath}><FiArrowLeft aria-hidden="true" /> Home</Link>

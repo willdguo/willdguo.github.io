@@ -20,66 +20,59 @@
 .egg-preview :is(label, button):hover { background: var(--tint); }
 .egg-preview label:has(:checked) { color: white; background: var(--accent); }
 .egg-preview label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 380px) {
-  .egg-preview label, .egg-preview button { width: 1.65rem; }
-  .egg-preview button { padding: 0; margin: 0; }
+@media (max-width: 430px) {
+  .egg-preview label, .egg-preview button { width: 1.8rem; padding: 0; }
+  .egg-preview button { margin: 0; }
+}
+@media (max-width: 355px) {
+  #top:has(.egg-preview) nav { gap: 1rem; }
+  .egg-preview label, .egg-preview button { width: 1.5rem; font-size: .76rem; }
 }
 
-.puzzle-egg { display: flex; position: relative; align-items: center; justify-content: center; color: var(--muted); }
-.puzzle-egg:is(:hover, :focus, :active) { color: var(--accent); }
-.egg-hint {
-  visibility: hidden;
-  position: absolute;
-  pointer-events: none;
-  font: .85rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  white-space: nowrap;
+/* Only keyboard focus and the preview locator draw an outline. */
+.puzzle-egg {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  color: #57776f;
 }
-.puzzle-egg:is(:hover, :focus, :active) .egg-hint { visibility: visible; pointer-events: auto; }
+button.puzzle-egg { border: 0; background: transparent; padding: 0; cursor: pointer; }
+.puzzle-egg:is(:focus-visible, .egg-located) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* X1. The closing square makes room for a puzzle piece. */
-.egg-x1 { width: 44px; height: 44px; margin: .4rem 0 0 auto; justify-content: flex-end; }
-.egg-x1::before { content: ""; position: absolute; width: .55rem; height: .55rem; border: 1px solid; }
-.egg-x1 svg { font-size: 1.35rem; opacity: 0; transform: scale(.5) rotate(-30deg); }
-.egg-x1:is(:hover, :focus, :active)::before { opacity: 0; }
-.egg-x1:is(:hover, :focus, :active) svg { opacity: 1; transform: none; }
-.egg-x1 .egg-hint { right: 1.7rem; }
-
-/* X2. Five pips tucked under the four profile links. */
-.egg-x2 { width: 44px; height: 44px; margin: .25rem auto 0; color: #66847b; }
-.egg-x2 svg { transform: scale(.75); }
-.egg-x2 rect { opacity: 0; }
-.egg-x2:is(:hover, :focus, :active) rect { opacity: 1; }
-.egg-x2:is(:hover, :focus, :active) svg { transform: rotate(15deg); }
-.egg-x2 .egg-hint { top: calc(100% - .25rem); }
+/* X2 keeps the die tilt. Y4 counts clicks without a timer. */
+.egg-x2, .egg-y4 { width: 44px; height: 44px; margin: .25rem auto 0; border-radius: 50%; }
+.egg-x2 svg, .egg-y4 svg { transform: scale(.75); }
+.egg-x2 rect, .egg-y4 rect { opacity: 0; }
+.egg-x2:is(:hover, :focus-visible) rect { opacity: 1; }
+.egg-x2:is(:hover, :focus-visible) svg { transform: rotate(15deg); }
+.egg-y4 svg { transform: scale(.9); }
+.egg-y4 circle[fill="currentColor"] { color: var(--accent); }
 @media (max-width: 700px) {
   .profile-contacts { width: fit-content; }
-  .egg-x2 { margin-top: 0; }
-  .egg-x2 .egg-hint { top: auto; left: calc(100% - .15rem); }
+  .egg-x2, .egg-y4 { margin-top: 0; }
 }
-
-/* X3. A dot under the five in the teaching timeline opens into a piece. */
-.egg-x3 { display: inline-flex; color: inherit; align-items: baseline; }
-.egg-x3::before { content: ""; position: absolute; inset: -.4rem -.25rem; }
-.egg-x3 > span:first-child { position: relative; }
-.egg-x3 > span:first-child::after {
-  content: ""; position: absolute; left: 50%; bottom: .02rem;
-  width: 3px; height: 3px; border-radius: 50%; background: var(--accent); transform: translateX(-50%);
-}
-.egg-x3 svg { position: absolute; left: 50%; top: 85%; font-size: 1rem; transform: translateX(-50%) scale(0); }
-.egg-x3:is(:hover, :focus, :active) svg { transform: translateX(-50%) scale(1); }
-.egg-x3:is(:hover, :focus, :active) > span:first-child::after { opacity: 0; }
-.egg-x3 .egg-hint { right: -.4rem; top: calc(100% + 1rem); }
-@media (max-width: 700px) {
-  .egg-x3 svg { left: calc(100% + .85rem); top: .2rem; }
-  .egg-x3 .egg-hint { left: calc(100% + 1.65rem); right: auto; top: .15rem; }
-}
-
-/* X4. The next section number appears without its title. */
-.egg-x4 { width: fit-content; min-height: 44px; margin-top: .3rem; color: var(--accent); }
-.egg-x4 .index-link { margin: 0; }
-.egg-x4::after { content: ""; position: absolute; inset: 0 -.4rem; }
-.egg-x4 .egg-hint { left: calc(100% + .55rem); font-size: 1.05rem; font-weight: 500; }
-.egg-x4:is(:hover, :focus, :active) .index-link { background: var(--accent); color: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
-  .puzzle-egg svg, .puzzle-egg rect, .egg-x1::before { transition: transform .2s ease, opacity .15s ease; }
+  .egg-x2 svg, .egg-x2 rect { transition: transform .2s ease, opacity .15s ease; }
 }
+
+/* Y1 uses the period itself. The larger hit area doesn't change the line break. */
+.bio p a.egg-y1, main .bio p a.egg-y1:hover {
+  display: inline;
+  color: var(--accent);
+  background: transparent;
+  font-weight: 600;
+}
+.egg-y1::after { content: ""; position: absolute; inset: -.32rem -1rem; }
+
+/* Y2 replaces the second news bullet with a square of the same size. */
+.news li:has(.egg-y2)::before { display: none; }
+.egg-y2 { position: absolute; left: calc(-1rem - 12px); top: calc(.56rem - 12px); width: 31px; height: 31px; z-index: 1; }
+.egg-y2::before { content: ""; width: 5px; height: 5px; border: 1px solid #768d86; background: var(--paper); }
+
+/* Y3 puts tiny groups of dots at the far ends of the rules. */
+.home-content .row h2:has(.egg-y3) { position: relative; }
+.home-content .row h2:has(.egg-y3)::after { margin-right: 1.45rem; }
+.egg-y3 { position: absolute; right: -8px; width: 36px; height: 36px; gap: 3px; border-radius: 50%; }
+.egg-y3 span { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.egg-y3[aria-pressed="true"] span { color: var(--accent); box-shadow: 0 0 0 1px currentColor; }

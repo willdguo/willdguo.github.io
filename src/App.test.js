@@ -22,35 +22,71 @@ test('the homepage links to Projects and retains numbered sections and paper res
   screen.getByText(/EAS 5160/);
 });
 
-test.each(['x1', 'x2', 'x3', 'x4'])('homepage %s has a single puzzle link outside navigation', async egg => {
+test.each(['x2', 'y1', 'y2'])('homepage %s has one discreet puzzle link', async egg => {
   const { container } = open('/?egg=' + egg);
-  const entry = screen.getByRole('link', { name: /Puzzles/ });
+  const entry = screen.getByRole('link', { name: 'Puzzles' });
+  const nav = within(screen.getByRole('navigation'));
   expect(entry.classList.contains('egg-' + egg)).toBe(true);
   expect(entry.getAttribute('href')).toBe('/puzzles');
   expect(entry.target).toBe('');
   expect(container.querySelectorAll('a[href="/puzzles"]')).toHaveLength(1);
-  expect(container.querySelector('nav a[href="/puzzles"]')).toBeNull();
-  expect(Boolean(screen.queryByRole('link', { name: 'Back to top' }))).toBe(egg !== 'x1');
+  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
+  expect(entry.hasAttribute('title')).toBe(false);
+  fireEvent.mouseOver(entry);
+  expect(entry.textContent).not.toMatch(/Puzzles/);
+  screen.getByRole('link', { name: 'Back to top' });
   fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
   expect(document.activeElement).toBe(entry);
   fireEvent.click(entry);
   await screen.findByRole('heading', { name: 'Puzzles', level: 1 });
-  expect(container.querySelector('nav a[href="/puzzles"]')).toBeNull();
-  expect(screen.getByRole('link', { name: 'Back to top' }).getAttribute('href')).toBe('#top');
-  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
+  expect(nav.getByRole('link', { name: 'Puzzles' }).getAttribute('aria-current')).toBe('page');
+  fireEvent.click(nav.getByRole('link', { name: 'Home' }));
+  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
   expect(container.querySelector('.egg-' + egg)).not.toBeNull();
 });
 
-test('switching previews replaces the previous egg and keeps Projects unchanged', () => {
-  const { container } = open('/?egg=x1');
-  fireEvent.click(screen.getByRole('radio', { name: 'X3' }));
-  expect(container.querySelector('.egg-x1')).toBeNull();
-  expect(container.querySelector('.courses .egg-x3')).not.toBeNull();
-  fireEvent.click(screen.getByRole('link', { name: 'Projects' }));
-  expect(screen.queryByRole('link', { name: /Puzzles/ })).toBeNull();
-  screen.getByRole('link', { name: 'Back to top' });
-  fireEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Home' }));
-  expect(container.querySelector('.egg-x3')).not.toBeNull();
+test('the tab is scoped to the puzzle route including direct links and trailing slashes', async () => {
+  open('/puzzles/?set=lateral#puzzle-3');
+  await screen.findByRole('article', { name: 'A Cabin on a Mountain' });
+  const nav = within(screen.getByRole('navigation'));
+  expect(nav.getByRole('link', { name: 'Puzzles' }).getAttribute('aria-current')).toBe('page');
+  fireEvent.click(nav.getByRole('link', { name: 'Projects' }));
+  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
+  fireEvent.click(nav.getByRole('link', { name: 'Home' }));
+  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
+});
+
+test('Y3 follows the pip counts and resets after a wrong move or preview change', async () => {
+  const { container } = open('/?egg=y3');
+  const step = n => fireEvent.click(screen.getByRole('button', { name: n === 1 ? '1 dot' : n + ' dots' }));
+  step(1);
+  step(3);
+  step(2);
+  step(3);
+  expect(container.querySelector('nav a[href="/puzzles"]')).toBeNull();
+  step(1);
+  fireEvent.click(screen.getByRole('radio', { name: 'Y1' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'Y3' }));
+  expect(screen.getByRole('button', { name: '1 dot' }).getAttribute('aria-pressed')).toBe('false');
+  step(1);
+  step(2);
+  fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: '3 dots' }));
+  step(3);
+  await screen.findByRole('heading', { level: 1, name: 'Puzzles' });
+});
+
+test('Y4 takes exactly five presses and resets after leaving the homepage', async () => {
+  open('/?egg=y4');
+  const nav = within(screen.getByRole('navigation'));
+  for (let i = 0; i < 5; i++) {
+    expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Fill the die, ' + i + ' of 5' }));
+  }
+  await screen.findByRole('heading', { level: 1, name: 'Puzzles' });
+  fireEvent.click(nav.getByRole('link', { name: 'Home' }));
+  screen.getByRole('button', { name: 'Fill the die, 0 of 5' });
+  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
 });
 
 test('walks start only on entering Projects and ignore ordinary clicks', () => {

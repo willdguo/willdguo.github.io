@@ -18,7 +18,8 @@ Responsive research website built with React and deployed to GitHub Pages.
 - Each visit to Projects starts random walks in the side margins. One walk has probability 59.5%, two have 38.5%, and three have 1%. The remaining 1% is split between four or more walks, halving at each count. After 100 steps the tail retracts in sync with the growing head. Motion pauses in hidden tabs and when reduced motion is enabled.
 - External websites, the Quartz notes, project PDFs and publication slides open in new tabs. Local pages and section links open in the current tab.
 - Home includes the bio, news, publications and teaching. Projects includes category filters and an expandable gallery. Puzzles supports search and filtering by difficulty.
-- Compare the homepage puzzle links at `/?egg=x1` through `/?egg=x4`. The crosshair reveals the selected link. The selector is shown during development or when the `egg` query is present. The default homepage uses the proof square.
+- Compare the default `/?egg=x2` die with `y1` through `y4`. The preview crosshair focuses the next target. The selector appears during development or with an explicit `egg` query. The Puzzles tab appears only on the puzzle page.
+- Y1 uses the period after “piano” and Y2 uses the square bullet in Recent News. For Y3, press the groups of dots at the ends of the dividers in ascending order. For Y4, press the die five times. Progress resets when you change previews or leave Home.
 - Open `/puzzles?set=lateral` for lateral thinking or `/puzzles` for mathematical puzzles. The sidebar filters each collection, selects a random matching puzzle, and tracks solved IDs locally.
 - Select **All puzzles** to jump to the catalogue below the notebook. Each puzzle keeps its own drafts and history while the Puzzles page is open.
 - The progress gauge counts both collections independently of the active filters. The outer band shows difficulty and the inner band shows collection.

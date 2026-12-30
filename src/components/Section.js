@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 
-export function SectionHeading({ number, id, children }) {
+export function SectionHeading({ number, id, children, marker }) {
   return (
     <h2 aria-label={children}>
       <a className="index-link" href={'#' + id} aria-label={'Link to ' + children}>
         [{String(number).padStart(2, '0')}]
       </a>
       {children}
+      {marker}
     </h2>
   );
 }
