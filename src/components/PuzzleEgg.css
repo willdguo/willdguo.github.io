@@ -79,6 +79,7 @@
 .die-stage {
   display: grid;
   place-items: start center;
+  grid-template-rows: 64px;
   position: relative;
   color: #165f51;
   margin-top: .55rem;
@@ -101,7 +102,7 @@
 .ready .die-control { opacity: .6; transition: opacity .18s ease; }
 .ready .die-control:is(:hover, :focus-visible) { opacity: 1; }
 .die-control[aria-disabled="true"] { cursor: wait; }
-.die-link { gap: .3rem; }
+.die-link { gap: .3rem; --shift: calc(3.5ch + .15rem); font: .88rem ui-monospace, Menlo, monospace; }
 .die-label { font: .88rem ui-monospace, Menlo, monospace; animation: die-arrive .36s ease; }
 .die-link:hover .die-label { color: #003f35; }
 .orbit-die { position: relative; width: 32px; height: 32px; display: grid; place-items: center; }
@@ -119,27 +120,7 @@
 }
 .result .orbit-die > svg:first-child { animation: face-land .16s ease-out; }
 @keyframes face-land { from { transform: scale(.55); } }
-.won .orbit-die::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  animation: pip-ring .44s ease-out;
-}
-@keyframes pip-ring { from { transform: scale(.35); opacity: 0; } }
-
-/* S1 — a slightly larger face with a fine baseline while the result is held. */
-.s1.result .orbit-die { width: 37px; height: 37px; }
-.s1.result .orbit-die::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 1.6rem;
-  border-bottom: 1px solid #91b1a7;
-}
-
-/* S2 — the ring recedes over the entire reading interval. */
+/* S2's timer is reserved for results. Keep the pips still and readable inside it. */
 .orbit-die .hold-ring {
   width: 42px;
   height: 42px;
@@ -151,45 +132,114 @@
   stroke: #689e8c;
   stroke-width: 1.5;
   stroke-linecap: round;
+}
+.hold-ring .timer {
   stroke-dasharray: 1;
   animation: read-time var(--hold) linear forwards;
 }
 @keyframes read-time { to { stroke-dashoffset: 1; } }
 
-/* S3 — repeat the face in the same notation as the section numbers. */
-.die-value {
+/* T1 keeps the receding ring. The one slides just far enough to let the link in. */
+.t1.won .orbit-die, .t3.won .orbit-die { animation: make-room .4s ease-out; }
+@keyframes make-room { from { transform: translateX(var(--shift)); } }
+.t1.won .orbit-die::after, .t2.won .orbit-die::after {
+  content: "";
   position: absolute;
-  top: calc(100% + .15rem);
-  padding: .02rem .27rem;
-  background: var(--tint);
-  color: var(--accent);
-  border-radius: 4px;
-  font: .84rem/1.45 ui-monospace, Menlo, monospace;
-  animation: die-arrive .2s ease-out;
-}
-.s3 .die-link { flex-direction: column; gap: .2rem; }
-
-/* S4 — the result fills in like one of the profile icons. */
-.s4.result .orbit-die {
-  color: var(--paper);
-  background: var(--accent);
-  width: 40px;
-  height: 40px;
+  inset: 5px;
   border-radius: 50%;
-  padding: 3px;
-  animation: coin-land .22s ease-out;
+  border: 1px solid currentColor;
+  animation: pip-ring .36s ease-out;
 }
-@keyframes coin-land { from { transform: scale(.72); } }
-.s4.won .orbit-die { background: var(--accent); color: var(--paper); border-radius: 50%; }
-.s4.won .orbit-die::after { content: none; }
-.s4 .die-link { gap: .5rem; }
+@keyframes pip-ring { from { transform: scale(.35); opacity: 0; } }
+.t1 .die-label { animation: die-arrive .28s .13s both; }
+
+/* T2 fills the track, then keeps the one centered and tucks the link beneath it. */
+.t2 .hold-ring .track { stroke: var(--line); }
+.t2 .hold-ring .timer { stroke: var(--accent); animation-direction: reverse; }
+.t2 .die-link { flex-direction: column; padding-top: 6px; gap: 8px; }
+.t2.won .orbit-die::after {
+  animation: ring-settle .36s ease-out;
+  inset: 0;
+}
+@keyframes ring-settle { from { transform: scale(1.2); } }
+.t2 .die-label { animation: rise .38s ease-out; }
+@keyframes rise { from { transform: translateY(5px); opacity: 0; } }
+
+/* T3 pairs a reverse sweep on misses with a single ripple and the site's typing motif. */
+.t3 .hold-ring { transform: scaleX(-1) rotate(-90deg); }
+.t3.result[data-face="1"] .orbit-die::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: ripple .75s .14s ease-out both;
+}
+@keyframes ripple {
+  from { transform: scale(.3); opacity: .6; }
+  to { transform: scale(1.32); opacity: 0; }
+}
+.t3 .die-label { animation: spell .49s steps(7) .1s both; }
+@keyframes spell {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* T4's two arcs retreat together. The winning pip expands to frame the word. */
+.t4 .hold-ring .timer { stroke-dasharray: .5 .5; animation-name: split-time; }
+@keyframes split-time { to { stroke-dasharray: 0 .5; stroke-dashoffset: -.25; } }
+.t4.result[data-face="1"] .orbit-die { animation: gather var(--hold) ease-in both; }
+@keyframes gather {
+  0%, 70% { transform: scale(1); }
+  to { transform: scale(1.7); }
+}
+.t4 .die-link { width: 90px; color: white; isolation: isolate; }
+.t4 .die-link .orbit-die { display: none; }
+.t4 .die-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  height: 32px;
+  width: 100%;
+  background: var(--accent);
+  border-radius: 20px;
+  animation: unfurl .38s cubic-bezier(.2,.72,.32,1);
+}
+@keyframes unfurl {
+  0% { width: 11px; height: 11px; }
+  35% { width: 32px; height: 32px; }
+}
+.t4 .die-label { animation: die-arrive .24s .17s both; }
+.t4 .die-link:hover::before { background: #003f35; }
+.t4 .die-link:hover .die-label { color: white; }
+
+/* Repeat either outcome during local comparison, without changing normal rolls. */
+.ending-samples { display: flex; justify-content: center; gap: .5rem; }
+.ending-samples button {
+  padding: .4rem .25rem;
+  color: var(--muted);
+  border: none;
+  border-radius: .3rem;
+  background: transparent;
+  line-height: 1.35;
+  font-family: inherit;
+  font-size: .77rem;
+  cursor: pointer;
+}
+.ending-samples button[aria-disabled="true"] { opacity: .55; cursor: wait; }
+.ending-samples button[aria-disabled="false"]:hover { color: var(--accent); background: var(--tint); }
 
 @media (max-width: 700px) {
   .profile-contacts { width: fit-content; }
   .die-stage { margin-top: .35rem; }
+  .ending-samples { gap: .15rem; }
+  .ending-samples button { padding-inline: .22rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .die-stage *, .die-stage, .won .orbit-die::after { animation: none !important; transition: none !important; }
+  .die-stage, .die-stage *, .die-stage *::before, .die-stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
   .pips.pulsing::before { animation: steady-hint .78s; }
   @keyframes steady-hint { from, to { opacity: .11; } }
 }

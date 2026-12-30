@@ -3,8 +3,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FiCrosshair } from 'react-icons/fi';
 import './PuzzleEgg.css';
 
-const holdTimes = { s1: 1800, s2: 2200, s3: 2000, s4: 2400 };
-const variants = Object.keys(holdTimes);
+// Milliseconds after the orbit. A reveal without a timer still holds the one.
+const endings = {
+  t1: { miss: 1200, win: 1200, countWin: true },
+  t2: { miss: 1500, win: 1500, countWin: true },
+  t3: { miss: 1650, win: 1000, countWin: false },
+  t4: { miss: 1900, win: 1150, countWin: false },
+};
+const variants = Object.keys(endings);
 const orbitTime = 760;
 
 export function selectedEgg(search) {
@@ -76,10 +82,10 @@ export function useDividerSequence() {
   return { marker, unlocked, hint: () => setPulse(n => n + 1) };
 }
 
-// Five equally likely slots for a one, one slot for each other face.
+// Every slot is equally likely. Repeat a face to give it more weight.
 const faces = [1, 1, 1, 1, 1, 2, 3, 4, 5, 6];
-export function rollFace(random = Math.random) {
-  return faces[Math.floor(random() * faces.length)];
+export function rollFace(random = Math.random, slots = faces) {
+  return slots[Math.floor(random() * slots.length)];
 }
 
 // The middle pip is number 4 in a three-by-three grid.
@@ -97,15 +103,16 @@ function Pips({ face }) {
 }
 
 function OrbitDie({ variant, phase, face }) {
+  const countdown = phase === 'result' && (face !== 1 || endings[variant].countWin);
   return (
     <span className="orbit-die" aria-hidden="true">
       <Pips face={phase === 'rolling' ? 5 : face} />
-      {phase === 'result' && variant === 's2' && (
+      {countdown && (
         <svg className="hold-ring" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="18" pathLength="1" />
+          {variant === 't2' && <circle className="track" cx="20" cy="20" r="18" />}
+          <circle className="timer" cx="20" cy="20" r="18" pathLength="1" />
         </svg>
       )}
-      {phase === 'result' && variant === 's3' && <span className="die-value">[{face}]</span>}
     </span>
   );
 }
@@ -113,11 +120,14 @@ function OrbitDie({ variant, phase, face }) {
 const ready = { phase: 'ready', face: 5 };
 
 export function PuzzleDie({ variant }) {
+  const { search } = useLocation();
+  const preview = process.env.NODE_ENV !== 'production' && new URLSearchParams(search).has('egg');
   const [roll, setRoll] = useState(ready);
   const { phase, face } = roll;
   const control = useRef(null);
   const focusLink = useRef(false);
-  const hold = holdTimes[variant];
+  const hold = face === 1 ? endings[variant].win : endings[variant].miss;
+  const busy = phase === 'rolling' || phase === 'result';
 
   useEffect(() => {
     const button = control.current;
@@ -144,9 +154,9 @@ export function PuzzleDie({ variant }) {
     if (phase === 'won' && focusLink.current) control.current.focus({ preventScroll: true });
   }, [phase, face, hold]);
 
-  function toss() {
-    if (phase !== 'ready') return;
-    setRoll({ phase: reducedMotion() ? 'result' : 'rolling', face: rollFace() });
+  function toss(sample) {
+    if (busy) return;
+    setRoll({ phase: reducedMotion() ? 'result' : 'rolling', face: sample ?? rollFace() });
   }
 
   const die = <OrbitDie variant={variant} phase={phase} face={face} />;
@@ -154,7 +164,7 @@ export function PuzzleDie({ variant }) {
     ready: 'Die ready.', rolling: 'Rolling…', result: 'Rolled ' + face + '.', won: 'Puzzles unlocked.',
   };
   return (
-    <div className={'die-stage ' + variant + ' ' + phase}
+    <div className={'die-stage ' + variant + ' ' + phase} data-face={phase === 'result' ? face : undefined}
       style={{ '--duration': orbitTime + 'ms', '--hold': hold + 'ms' }}>
       <span className="die-status" role="status">{status[phase]}</span>
       {phase === 'won' ? (
@@ -163,8 +173,14 @@ export function PuzzleDie({ variant }) {
           <span className="die-label">Puzzles</span>
         </Link>
       ) : (
-        <button type="button" ref={control} className="die-control" onClick={toss} data-egg-target
+        <button type="button" ref={control} className="die-control" onClick={() => toss()} data-egg-target
           aria-disabled={phase !== 'ready'} aria-label="Roll die">{die}</button>
+      )}
+      {preview && (
+        <div className="ending-samples" role="group" aria-label="Preview an outcome">
+          <button type="button" onClick={() => toss(6)} aria-disabled={busy}>Test miss</button>
+          <button type="button" onClick={() => toss(1)} aria-disabled={busy}>Test win</button>
+        </div>
       )}
     </div>
   );

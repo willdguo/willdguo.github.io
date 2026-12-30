@@ -49,16 +49,22 @@ test('the bio flashes the dots without unlocking them and only 1, 2, 3 reveals t
   expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
 });
 
-test('one has half the probability and two through six split the rest evenly', () => {
+test('the die samples its configured slots uniformly including repeated faces', () => {
+  const slots = [1, 1, 1, 1, 2, 3, 4, 5, 6];
   const counts = Array(7).fill(0);
-  for (let i = 0; i < 10000; i++) counts[rollFace(() => (i + .5) / 10000)]++;
-  expect(counts).toEqual([0, 5000, 1000, 1000, 1000, 1000, 1000]);
-  expect(rollFace(() => .5)).toBe(2);
-  expect(rollFace(() => 1 - Number.EPSILON)).toBe(6);
+  for (let i = 0; i < 9000; i++) counts[rollFace(() => (i + .5) / 9000, slots)]++;
+  expect(counts).toEqual([0, 4000, 1000, 1000, 1000, 1000, 1000]);
+  expect(rollFace(() => 0, slots)).toBe(1);
+  expect(rollFace(() => 1 - Number.EPSILON, slots)).toBe(6);
 });
 
-test.each([['s1', 1800], ['s2', 2200], ['s3', 2000], ['s4', 2400]])(
-  '%s holds each roll for %i ms before resetting or showing the link', async (egg, hold) => {
+test.each([
+  ['t1', 1200, 1200, true],
+  ['t2', 1500, 1500, true],
+  ['t3', 1650, 1000, false],
+  ['t4', 1900, 1150, false],
+])(
+  '%s holds the face and waits for a click to open puzzles', async (egg, miss, win, countWin) => {
     const { container } = open('/?egg=' + egg);
     clickDots(1, 2, 3);
     const button = screen.getByRole('button', { name: 'Roll die' });
@@ -78,7 +84,8 @@ test.each([['s1', 1800], ['s2', 2200], ['s3', 2000], ['s4', 2400]])(
       expect(button.getAttribute('aria-disabled')).toBe('true');
       random.mockReturnValue(face === 1 ? .95 : .1);
       fireEvent.click(button);
-      tick(hold - 1);
+      expect(!!container.querySelector('.hold-ring')).toBe(face !== 1 || countWin);
+      tick((face === 1 ? win : miss) - 1);
       expect(container.querySelector('.die-stage.result')).not.toBeNull();
       expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
       tick(1);
@@ -108,7 +115,7 @@ test.each([['s1', 1800], ['s2', 2200], ['s3', 2000], ['s4', 2400]])(
 );
 
 test('switching previews cancels a pending reveal and preserves the unlock', () => {
-  const { container } = open('/?egg=s1');
+  const { container } = open('/?egg=t1');
   clickDots(1, 2);
   fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
   expect(document.activeElement).toBe(screen.getByRole('button', { name: '3 dots' }));
@@ -118,12 +125,33 @@ test('switching previews cancels a pending reveal and preserves the unlock', () 
   try {
     fireEvent.click(screen.getByRole('button', { name: 'Roll die' }));
     act(() => { jest.advanceTimersByTime(760); });
-    fireEvent.click(screen.getByRole('radio', { name: 'S4' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'T4' }));
     act(() => { jest.advanceTimersByTime(3000); });
-    expect(container.querySelector('.die-stage.s4.ready')).not.toBeNull();
+    expect(container.querySelector('.die-stage.t4.ready')).not.toBeNull();
     expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
   } finally {
     random.mockRestore();
+    jest.useRealTimers();
+  }
+});
+
+test('preview controls replay a specific outcome without navigating or changing normal rolls', () => {
+  open('/?egg=t3');
+  clickDots(1, 2, 3);
+  jest.useFakeTimers();
+  try {
+    fireEvent.click(screen.getByRole('button', { name: 'Test win' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Test miss' }));
+    act(() => { jest.advanceTimersByTime(760); });
+    expect(screen.getByRole('status').textContent).toBe('Rolled 1.');
+    act(() => { jest.advanceTimersByTime(1000); });
+    screen.getByRole('link', { name: 'Puzzles' });
+    fireEvent.click(screen.getByRole('button', { name: 'Test miss' }));
+    act(() => { jest.advanceTimersByTime(760); });
+    expect(screen.getByRole('status').textContent).toBe('Rolled 6.');
+    act(() => { jest.advanceTimersByTime(1650); });
+    screen.getByRole('button', { name: 'Roll die' });
+  } finally {
     jest.useRealTimers();
   }
 });
