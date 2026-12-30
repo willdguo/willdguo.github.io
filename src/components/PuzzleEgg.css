@@ -29,50 +29,217 @@
   .egg-preview label, .egg-preview button { width: 1.5rem; font-size: .76rem; }
 }
 
-/* Only keyboard focus and the preview locator draw an outline. */
-.puzzle-egg {
-  display: flex;
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  color: #57776f;
+/* The word in the bio only hints at the sequence. */
+.bio-clue, .divider-dots, button.die-control {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
 }
-button.puzzle-egg { border: 0; background: transparent; padding: 0; cursor: pointer; }
-.puzzle-egg:is(:focus-visible, .egg-located) { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* X2 keeps the die tilt. Y4 counts clicks without a timer. */
-.egg-x2, .egg-y4 { width: 44px; height: 44px; margin: .25rem auto 0; border-radius: 50%; }
-.egg-x2 svg, .egg-y4 svg { transform: scale(.75); }
-.egg-x2 rect, .egg-y4 rect { opacity: 0; }
-.egg-x2:is(:hover, :focus-visible) rect { opacity: 1; }
-.egg-x2:is(:hover, :focus-visible) svg { transform: rotate(15deg); }
-.egg-y4 svg { transform: scale(.9); }
-.egg-y4 circle[fill="currentColor"] { color: var(--accent); }
-@media (max-width: 700px) {
-  .profile-contacts { width: fit-content; }
-  .egg-x2, .egg-y4 { margin-top: 0; }
+.bio-clue { border-radius: 3px; }
+.bio-clue:is(:hover, :focus-visible) { color: var(--accent); }
+.home-content .row h2:has(.divider-dots) { position: relative; }
+.home-content .row h2:has(.divider-dots)::after { margin-right: 1.45rem; }
+.divider-dots {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  color: #57776f;
+  border-radius: 50%;
+}
+.divider-dots[aria-disabled="true"] { cursor: default; }
+.pips { display: flex; gap: 3px; position: relative; align-items: center; }
+.pips i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.divider-dots[aria-pressed="true"] i { color: var(--accent); box-shadow: 0 0 0 1px currentColor; }
+.pips.pulsing::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 12px;
+  background: #009f79;
+  opacity: 0;
+  animation: dots-hint 1.2s ease var(--delay);
+}
+@keyframes dots-hint {
+  0%, 100% { opacity: 0; }
+  20%, 70% { opacity: .24; }
+  45% { opacity: .06; }
+}
+@keyframes word-hint {
+  40% { color: var(--accent); box-shadow: 0 0 0 3px var(--tint); background: var(--tint); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .egg-x2 svg, .egg-x2 rect { transition: transform .2s ease, opacity .15s ease; }
+  .bio-clue:is(:hover, :focus-visible) { animation: word-hint .9s; }
+  .pips.pulsing { animation: pip-pop 1.2s ease var(--delay); }
+  @keyframes pip-pop {
+    20%, 70% { transform: scale(1.5); color: var(--accent); }
+  }
 }
 
-/* Y1 uses the period itself. The larger hit area doesn't change the line break. */
-.bio p a.egg-y1, main .bio p a.egg-y1:hover {
-  display: inline;
+/* Keep the roll area in the profile, with no extra space until unlocked. */
+.die-stage {
+  --size: 26px;
+  --die: #165f51;
+  display: grid;
+  place-items: start center;
+  position: relative;
+  color: var(--die);
+  margin-top: .55rem;
+  min-height: 82px;
+  animation: die-arrive .58s ease-out;
+}
+.die-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.die-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 7px;
   color: var(--accent);
-  background: transparent;
-  font-weight: 600;
+  text-align: center;
 }
-.egg-y1::after { content: ""; position: absolute; inset: -.32rem -1rem; }
+.egg-located { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ready .die-control { opacity: .6; transition: opacity .18s ease; }
+.ready .die-control:is(:hover, :focus-visible) { opacity: 1; }
+.rolling .die-control { cursor: wait; }
+.die-link { gap: .5rem; }
+.die-label { font-size: .9rem; animation: die-arrive .36s ease; }
+.die-link:hover .die-label { color: #003f35; }
+.die-control svg { width: 100%; height: 100%; display: block; }
+.flat-die, .die-space { display: block; width: var(--size); height: var(--size); position: relative; }
+.flat-die svg { position: absolute; inset: 0; }
+@keyframes die-arrive { from { opacity: 0; } to { opacity: 1; } }
 
-/* Y2 replaces the second news bullet with a square of the same size. */
-.news li:has(.egg-y2)::before { display: none; }
-.egg-y2 { position: absolute; left: calc(-1rem - 12px); top: calc(.56rem - 12px); width: 31px; height: 31px; z-index: 1; }
-.egg-y2::before { content: ""; width: 5px; height: 5px; border: 1px solid #768d86; background: var(--paper); }
+/* R1 — an ink outline, a half-turn and a quick shuffle of the pips. */
+.r1 .flat-die { border: 1.5px solid currentColor; border-radius: 22%; }
+.r1.ready .flat-die { transform: rotate(10deg); }
+.r1.rolling .flat-die { animation: die-flick var(--duration) cubic-bezier(.2,.6,.35,1); }
+.r1.rolling svg { animation: switch-pips .34s steps(1) infinite; }
+.r1.rolling svg + svg { animation-delay: -.17s; }
+@keyframes switch-pips { 50% { opacity: 0; } }
+@keyframes die-flick {
+  from { transform: rotate(10deg); }
+  55% { transform: translateY(-7px) rotate(166deg); }
+  80% { transform: translateY(1px) rotate(187deg); }
+  to { transform: rotate(180deg); }
+}
 
-/* Y3 puts tiny groups of dots at the far ends of the rules. */
-.home-content .row h2:has(.egg-y3) { position: relative; }
-.home-content .row h2:has(.egg-y3)::after { margin-right: 1.45rem; }
-.egg-y3 { position: absolute; right: -8px; width: 36px; height: 36px; gap: 3px; border-radius: 50%; }
-.egg-y3 span { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.egg-y3[aria-pressed="true"] span { color: var(--accent); box-shadow: 0 0 0 1px currentColor; }
+/* R2 and R4 use actual cube faces, with the sampled rotation applied last. */
+.die-space { perspective: 260px; }
+.die-cube, .die-face { position: absolute; inset: 0; }
+.die-cube {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt)) rotateY(var(--turn)) rotateX(var(--x)) rotateY(var(--y));
+}
+.die-face {
+  display: grid;
+  place-items: center;
+  border: 1px solid #749e92;
+  border-radius: 15%;
+  background: #fafcf9;
+  backface-visibility: hidden;
+  transform: var(--plane) translateZ(calc(var(--size) / 2 - .25px));
+}
+.side-1 { --plane: rotateY(0deg); }
+.side-2 { --plane: rotateY(90deg); }
+.side-3 { --plane: rotateX(-90deg); }
+.side-4 { --plane: rotateX(90deg); }
+.side-5 { --plane: rotateY(-90deg); }
+.side-6 { --plane: rotateY(180deg); }
+.r2, .r4 { --tilt: -18deg; --turn: -26deg; padding-top: .65rem; }
+.r2 { --size: 33px; }
+.r2 .die-link { flex-direction: column; gap: .8rem; }
+.r2 .side-1, .r2 .side-6 { background: #d9ebe3; }
+.r2 .side-3, .r2 .side-4 { background: #eef7f1; }
+.r2 .die-space::after, .r4 .die-space::after {
+  content: "";
+  position: absolute;
+  bottom: -24%;
+  left: 3%;
+  width: 100%;
+  height: 14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: #143c3240;
+  filter: blur(3px);
+}
+.r2.rolling .die-cube {
+  animation: die-toss var(--duration) linear;
+}
+@keyframes die-toss {
+  0% { transform: translateY(0) rotateX(-18deg) rotateY(64deg); }
+  12% { transform: translateY(-15px) rotateX(72deg) rotateY(125deg); }
+  25% { transform: translateY(-21px) rotateX(160deg) rotateY(191deg); }
+  38% { transform: translateY(-15px) rotateX(250deg) rotateY(257deg); }
+  50% { transform: translateY(1px) rotateX(342deg) rotateY(334deg); }
+  66% { transform: translateY(-7px) rotateX(360deg) rotateY(360deg) rotateX(calc(var(--x) * .58)) rotateY(calc(var(--y) * .58)); }
+  80% { transform: translateY(1px) rotateX(337deg) rotateY(330deg) rotateX(var(--x)) rotateY(var(--y)); }
+  90% { transform: translateY(-2px) rotateX(345deg) rotateY(336deg) rotateX(var(--x)) rotateY(var(--y)); }
+  100% { transform: translateY(0) rotateX(342deg) rotateY(334deg) rotateX(var(--x)) rotateY(var(--y)); }
+}
+
+/* R3 — the five loose dots orbit, then converge into the result. */
+.r3 { --size: 32px; }
+.r3 .flat-die svg { overflow: visible; }
+.r3 .die-link { gap: .3rem; }
+.r3 .die-label { font: .88rem ui-monospace, Menlo, monospace; }
+.r3.rolling circle {
+  transform-origin: 15px 15px;
+  animation: pip-orbit calc(var(--duration) - 100ms) ease-in-out calc(var(--i) * 25ms) both;
+}
+@keyframes pip-orbit {
+  0% { transform: rotate(0) scale(1); }
+  48% { transform: rotate(205deg) scale(1.55); }
+  86% { transform: rotate(355deg) scale(.15); }
+  100% { transform: rotate(360deg) scale(.4); }
+}
+.r3.won .flat-die::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  animation: pip-ring .44s ease-out;
+}
+@keyframes pip-ring { from { transform: scale(.35); opacity: 0; } }
+
+/* R4 — the winning link is printed directly on the one face. */
+.r4 { --size: 50px; --turn: -21deg; padding-top: 1rem; }
+.r4 .die-face { background: #115a4d; border-color: #438478; color: #f9fbf5; }
+.r4 .side-1, .r4 .side-6 { background: #084437; }
+.r4 .side-3, .r4 .side-4 { background: #357968; }
+.r4.rolling .die-cube { animation: die-turn var(--duration) cubic-bezier(.25,.6,.32,1); }
+.r4.won { --size: 68px; padding-top: .55rem; }
+.r4.won .die-space { perspective: none; }
+.r4.won .die-cube { transform: none; animation: face-settle .28s ease-out; }
+.r4.won .die-face { display: none; }
+.r4.won .side-1 { display: flex; flex-direction: column; justify-content: center; gap: .15rem; transform: none; }
+.r4.won .side-1 svg { width: 24px; height: 24px; }
+.engraving { font: 500 .84rem/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; animation: die-arrive .36s ease-out; }
+.r4.won .die-control:hover .side-1 { background: var(--accent); }
+@keyframes die-turn {
+  0% { transform: rotateX(-18deg) rotateY(69deg) rotateX(0) rotateY(0); }
+  55% { transform: rotateX(342deg) rotateY(339deg) rotateX(0) rotateY(0); }
+  85% { transform: rotateX(337deg) rotateY(333deg) rotateX(var(--x)) rotateY(var(--y)); }
+  100% { transform: rotateX(342deg) rotateY(339deg) rotateX(var(--x)) rotateY(var(--y)); }
+}
+@keyframes face-settle { from { transform: scale(.81) rotate(-4deg); } }
+
+@media (max-width: 700px) {
+  .profile-contacts { width: fit-content; }
+  .die-stage { min-height: 0; margin-top: .35rem; }
+  .die-stage.r4 { padding-block: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .die-stage *, .die-stage { animation: none !important; transition: none !important; }
+  .pips.pulsing::before { animation: steady-hint 1.5s; }
+  @keyframes steady-hint { from, to { opacity: .22; } }
+}

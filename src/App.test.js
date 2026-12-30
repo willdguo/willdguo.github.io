@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import { rollFace } from './components/PuzzleEgg';
 import { walkCount } from './components/RandomWalkBackground';
 
 beforeAll(() => {
@@ -22,27 +23,83 @@ test('the homepage links to Projects and retains numbered sections and paper res
   screen.getByText(/EAS 5160/);
 });
 
-test.each(['x2', 'y1', 'y2'])('homepage %s has one discreet puzzle link', async egg => {
+function clickDots(...values) {
+  for (const n of values) {
+    fireEvent.click(screen.getByRole('button', { name: n === 1 ? '1 dot' : n + ' dots' }));
+  }
+}
+
+test('the bio flashes the dots without unlocking them and only 1, 2, 3 reveals the die', () => {
+  const { container } = open('/');
+  const clue = screen.getByRole('button', { name: 'puzzles' });
+  expect(clue.closest('p').textContent).toContain('I enjoy bouldering, pickup soccer, playing the piano, and exchanging puzzles.');
+  expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
+  fireEvent.click(clue);
+  expect(container.querySelectorAll('.pips.pulsing')).toHaveLength(3);
+  expect(Array.from(container.querySelectorAll('.pips'), p => p.children.length)).toEqual([1, 2, 3]);
+  expect(container.querySelector('.die-stage')).toBeNull();
+  clickDots(1, 3, 2, 3);
+  expect(container.querySelector('.die-stage')).toBeNull();
+  clickDots(1, 2, 3);
+  screen.getByRole('button', { name: 'Roll die' });
+  expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
+});
+
+test('one has half the probability and two through six split the rest evenly', () => {
+  const counts = Array(7).fill(0);
+  for (let i = 0; i < 10000; i++) counts[rollFace(() => (i + .5) / 10000)]++;
+  expect(counts).toEqual([0, 5000, 1000, 1000, 1000, 1000, 1000]);
+  expect(rollFace(() => .5)).toBe(2);
+  expect(rollFace(() => 1 - Number.EPSILON)).toBe(6);
+});
+
+test.each(['r1', 'r2', 'r3', 'r4'])('%s resets after a miss and requires a click to follow a win', async egg => {
   const { container } = open('/?egg=' + egg);
-  const entry = screen.getByRole('link', { name: 'Puzzles' });
+  clickDots(1, 2, 3);
+  const button = screen.getByRole('button', { name: 'Roll die' });
   const nav = within(screen.getByRole('navigation'));
-  expect(entry.classList.contains('egg-' + egg)).toBe(true);
-  expect(entry.getAttribute('href')).toBe('/puzzles');
-  expect(entry.target).toBe('');
-  expect(container.querySelectorAll('a[href="/puzzles"]')).toHaveLength(1);
+  jest.useFakeTimers();
+  const random = jest.spyOn(Math, 'random').mockReturnValue(.95);
+  try {
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(button);
+    act(() => { jest.advanceTimersByTime(1100); });
+    expect(container.querySelector('.die-stage.miss')).not.toBeNull();
+    expect(screen.getByRole('status').textContent).toContain('Rolled 6');
+    expect(container.querySelector('a[href="/puzzles"]')).toBeNull();
+    act(() => { jest.advanceTimersByTime(1000); });
+    expect(container.querySelector('.die-stage.ready')).not.toBeNull();
+    random.mockReturnValue(.1);
+    button.focus();
+    fireEvent.click(button);
+    act(() => { jest.advanceTimersByTime(1100); });
+  } finally {
+    random.mockRestore();
+    jest.useRealTimers();
+  }
+  const link = screen.getByRole('link', { name: 'Puzzles' });
+  expect(link.getAttribute('href')).toBe('/puzzles');
+  expect(document.activeElement).toBe(link);
   expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
-  expect(entry.hasAttribute('title')).toBe(false);
-  fireEvent.mouseOver(entry);
-  expect(entry.textContent).not.toMatch(/Puzzles/);
-  screen.getByRole('link', { name: 'Back to top' });
-  fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
-  expect(document.activeElement).toBe(entry);
-  fireEvent.click(entry);
+  expect(!!container.querySelector('.side-1 .engraving')).toBe(egg === 'r4');
+  fireEvent.click(link);
   await screen.findByRole('heading', { name: 'Puzzles', level: 1 });
   expect(nav.getByRole('link', { name: 'Puzzles' }).getAttribute('aria-current')).toBe('page');
   fireEvent.click(nav.getByRole('link', { name: 'Home' }));
   expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
-  expect(container.querySelector('.egg-' + egg)).not.toBeNull();
+  expect(container.querySelector('.die-stage')).toBeNull();
+});
+
+test('switching dice preserves the unlock and starts a fresh roll', () => {
+  const { container } = open('/?egg=r1');
+  clickDots(1, 2);
+  fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: '3 dots' }));
+  clickDots(3);
+  fireEvent.click(screen.getByRole('button', { name: 'Roll die' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'R4' }));
+  expect(container.querySelector('.die-stage.r4.ready')).not.toBeNull();
 });
 
 test('the tab is scoped to the puzzle route including direct links and trailing slashes', async () => {
@@ -53,39 +110,6 @@ test('the tab is scoped to the puzzle route including direct links and trailing 
   fireEvent.click(nav.getByRole('link', { name: 'Projects' }));
   expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
   fireEvent.click(nav.getByRole('link', { name: 'Home' }));
-  expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
-});
-
-test('Y3 follows the pip counts and resets after a wrong move or preview change', async () => {
-  const { container } = open('/?egg=y3');
-  const step = n => fireEvent.click(screen.getByRole('button', { name: n === 1 ? '1 dot' : n + ' dots' }));
-  step(1);
-  step(3);
-  step(2);
-  step(3);
-  expect(container.querySelector('nav a[href="/puzzles"]')).toBeNull();
-  step(1);
-  fireEvent.click(screen.getByRole('radio', { name: 'Y1' }));
-  fireEvent.click(screen.getByRole('radio', { name: 'Y3' }));
-  expect(screen.getByRole('button', { name: '1 dot' }).getAttribute('aria-pressed')).toBe('false');
-  step(1);
-  step(2);
-  fireEvent.click(screen.getByRole('button', { name: 'Show the Easter egg' }));
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: '3 dots' }));
-  step(3);
-  await screen.findByRole('heading', { level: 1, name: 'Puzzles' });
-});
-
-test('Y4 takes exactly five presses and resets after leaving the homepage', async () => {
-  open('/?egg=y4');
-  const nav = within(screen.getByRole('navigation'));
-  for (let i = 0; i < 5; i++) {
-    expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Fill the die, ' + i + ' of 5' }));
-  }
-  await screen.findByRole('heading', { level: 1, name: 'Puzzles' });
-  fireEvent.click(nav.getByRole('link', { name: 'Home' }));
-  screen.getByRole('button', { name: 'Fill the die, 0 of 5' });
   expect(nav.queryByRole('link', { name: 'Puzzles' })).toBeNull();
 });
 
